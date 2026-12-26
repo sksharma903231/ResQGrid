@@ -1,0 +1,2 @@
+# Benchmark laboratory (planned; NO measured results)
+Future runner, versioned dev and registered holdout configs, paired manifests and raw JSON/CSV. Include seed/scenario/exogenous input hash, strategy/version, config revision, code revision/dirty status, environment, command, actual latency/status, slot/served/unserved/partial counts, coverage and civilian delay, conflicts, failures and raw events. A/B offline only, C strong baseline, D and ablations. No dummy results or performance figures. See methodology and RTM.

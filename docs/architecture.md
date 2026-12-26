@@ -1,0 +1,94 @@
+# System architecture (proposed for review)
+
+Status: design, no dependencies installed or code implemented. ADRs in decision-log.md. One deployable local web app + one Python core/API, not microservices. Synthetic default works without external services. Use repository-root versioned JSON fixtures/configs, deterministic core, API adapters, then UI; do not build UI before a tested domain slice.
+
+## Module map and dependency rules
+
+| Path/module (planned) | Responsibilities | Depends on / must not know |
+|---|---|---|
+| services/core/resqgrid/domain | Immutable value objects, validation, event types, enums, transition guards | Standard library or schema boundary only; no UI/network/DB |
+| .../simulation | Scenario truth, clock/event scheduler, proxy progression, sensor/equipment observation generation | domain, fixture interfaces, PRNG; no dispatcher decisions except admitted simulated actions |
+| .../intelligence | Evidence reducer, provenance/freshness, derived hypotheses + policy view | observation types and admitted preplan; never ground truth, future evidence or evaluator |
+| .../resources | Registry, vehicle readiness, count-slot eligibility | domain + evidence-derived requirement policy; no real equipment advice |
+| .../routing | H3 cell index, road graph, costs, path solver & reachability | graph and public/synthetic routing snapshot; no map API |
+| .../dispatch | A/B/C/D, eligibility, objective, explanations and solver status | immutable DecisionSnapshot only, routing/resource ports; no direct mutable store/engine |
+| .../traffic | Simulated phase/queue FSM and local virtual requests | abstract graph/movements, approved simulated route/reservation; no actual controller protocol |
+| .../application | Clock/scenario orchestration, event store, role projections, recommendation and confirmation transaction | domain modules, repo lock; only app updates state |
+| .../api | FastAPI boundary, validated request DTOs, schemas, response/redaction, session scope, run bounds | application ports; no business decisions |
+| .../evaluation | Controlled runs, canonical input/outcomes, post-hoc truth scorer, metrics/raw export | app orchestration and evaluator-only truth port; never sends truth to strategies |
+| apps/web | Next.js TypeScript UI: map, passport, status/dispatch, traffic, responder, experiment | validated role-specific API only, no truth in dispatcher JSON/DOM, no map-driven ETA |
+| datasets / simulations / benchmarks | Manifested JSON graph/preplan/resources/parameters/scenarios & experiment plans, raw runs | no actual person/unit/infra info; read-only fixture input |
+
+Data flow:
+```text
+fixture + version + seed --> scenario engine (hidden truth) --> observable event scheduler
+                                    |                               |
+                                    |                               v
+                                    |                    validated event journal
+                                    |                               |
+                                    |                    evidence reducer / passport
+                                    |                               |
+                                    |                     policy slot requirements
+                                    |                               v
+                                    |    registry + graph snapshot -> decision snapshot
+                                    |                               |
+                                    |                       strategy A/B/C/D
+                                    |                               |
+                                    |                   recommendation + explanation
+                                    |                               |
+                                    |                   simulated review / compare-and-set
+                                    |                               |
+                                    |           confirmed assignment --> simulated traffic queue
+                                    |                               |
+                                    +--> evaluator only <--- outcome + audit / travel state
+                                                       --> benchmark raw export / report
+```
+UI reads state/projections and sends explicit commands; no direct truth, signal-state writes, or external traffic endpoints. Evaluator UI isolated session/role; any privileged projection is unavailable from dispatcher API. Benchmark worlds isolated from main demo and each other. Same exogenous inputs, endogenous differences allowed. Review events after confirmation can flag unmet extra need and offer reassessment, not remove confirmed allocation automatically.
+
+## Contract conventions and data dictionary
+JSON schema version and enums; all IDs fictional opaque strings; coordinate system WGS84 lon/lat (GeoJSON [lon,lat]; H3 binding takes lat,lon as documented version); distance m, simulated time integer s since scenario epoch, wall timestamps UTC ISO 8601, runtime ms monotonic, dimensionless scores labeled. All numeric fields finite, bounds validated, counts nonnegative integers. Distinguish absent/not sensed, stale, reported, suspected, contradictory, simulated-confirmed, known zero; no confidence probability without calibration. Error reply: code, message, field errors, current revision if conflict, correlation event ID; never expose truth/secret stack.
+
+| Domain record | Minimum fields / invariants |
+|---|---|
+| ScenarioSpec | scenario_id, schema/config/graph/policy versions, seed, epoch, horizon_s, step_s, entity declarations, manifest IDs; exogenous event schedule immutable |
+| HiddenState (evaluator only) | compartment_id, fictional origin, mechanism/fuel categories, geometry/connectivity, dimensionless hazard x, occupancy context, synthetic ventilation/power/suppression states, equipment truth; no public references to hidden truth objects |
+| Observation | event_id, scenario_id, source_id/type, occurred_s, received_s (>= occurred), target_id, field, typed value or quality/status, units, evidence class, provenance ref, schema_version; append-only; future received events inaccessible |
+| Assertion | field, value/range or null, status (UNKNOWN/REPORTED/SUSPECTED/CONFIRMED_BY_SIM_REPORT/CONTRADICTED), freshness state, evidence_ids, method_version, as_of_s; null never known zero; no confirmation from detector alone |
+| IncidentPassport | incident_id, source/time, location or unknown, fictional building/floor/zone + preplan version, separate cause/material/power assertions, scale/severity trend and hazard flags, assistance count/range or unknown, alarm/suppression/pump/water status, current slots/review flags, state, assignment/timeline; each field sourced, timestamps and freshness |
+| ResourceUnit | unit_id, station_id, node/coordinates, state AVAILABLE/RESERVED/ASSIGNED/BUSY/OUT_OF_SERVICE, capabilities and readiness known/unknown, allowed access tags, turnout_s, synthetic crew capacity optional, last_observed_s and assignment_id; one active assignment max |
+| RequirementSet | incident_id, policy_version, requirement_revision, list of slots {slot_id, capability_predicate, criticality}, evidence_refs, review_needed; fixture-policy only, unknown hard prerequisite blocks confirmation |
+| GraphSnapshot | graph_revision, directed nodes and edges with length_m, base_travel_s, congestion multiplier >= 1, restrictions, signal_movement or none, open/closed, observed_s; nonnegative weights |
+| DecisionSnapshot | scenario_id, state_revision, sim_s, evidence cutoff, passport projection, known registry, graph and coverage policy version, confirmed assignments; immutable, no hidden truth, no future evidence |
+| Recommendation | rec_id deterministic from snapshot/strategy/config, state_rev, policy_rev, slot matches, path(s), estimated arrival_s, rejected reasons, unmet slot IDs, coverage/cost components, status OPTIMAL_BOUNDED_SCOPE / FEASIBLE_LIMIT / NO_ELIGIBLE / REVIEW_REQUIRED, expiry_s; A/B nonconfirmable |
+| Assignment/Confirm | confirmation key, rec_id, expected_rev, reviewer fictional role/id, reason, units+incident+slot IDs, approved_s, audit ID, state; compare-and-set all matched units or reject whole request, partial plan explicit |
+| Junction / Request | junction_id, conflict graph, phase/state and time entered, queue per movement, downstream capacity, pedestrian active/clearance lock, request ID, assignment ID, movement, predicted arrival_s, deadline/expiry, decision/result; synthetic only |
+| RunManifest / RunResult | config+scenario+observations+graph hashes, seed list, strategy/solver/version, exogenous event manifest, run limit, code revision/dirty status, environment, paired ID, slot-level outcome (served/partial/unserved/invalid/horizon), timeline, metrics and actual runtime ms or error |
+
+Optional numerical readings only with defined model, quantity, units and range. Detector event category differs from measurement. Building dimensions/material, occupancy/weather/preplan only from admitted source records; if unknown report UNKNOWN. Schema generation from API spec + fixture contract tests prevent Python/TS drift; exact tooling after spike.
+
+## API contract (proposed)
+
+Namespace /api under simulated session context; each write requires scoped fictional session and expected revision except initial ingest; client retries use idempotency key, request bytes canonicalized. Max sizes and bounds configured/tested; unknown role denied. Session-local default loopback; public hosting gated.
+| Method/path | Input → result | Behavior |
+|---|---|---|
+| POST /api/incidents | event_id, source, occurred_s, optional location/evidence → passport + rev | 201 new, 200 identical retry, 409 same ID different hash; 422 invalid; no optional field prevents valid case |
+| GET /api/incidents/{id}; GET /api/units | scoped read → evidence-only DTO + rev + sim_s | 404 unknown; projection allowlist |
+| POST /api/scenarios/{id}/reset | config_id, seed, expected_rev → scenario projection | creates fresh isolated run/revision to prevent old confirms; reject unregistered config |
+| POST /api/scenarios/{id}/step | expected_rev, bounded seconds → state | monotonic tick, deterministic event order; repeat key does not advance twice |
+| GET /api/scenarios/{id} | snapshot metadata | sim time, event revision, pause state, source flags |
+| POST /api/dispatch/recommend | expected_rev, strategy C/D, incident IDs → explanation & status | read-only strategy logic, cache by rev/config; A/B evaluator-only; unknown location/requirements review required |
+| POST /api/dispatch/confirm | rec_id, expected_rev, confirmation_key, reviewer/reason → assignment(s), new rev | 409 stale/expired or occupied, 403 wrong role, 422 invalid; validate all constraints again, atomic commit + log |
+| GET /api/assignments/{id} | simulated responder projection | only assigned case and route, no live instructions |
+| GET /api/scenarios/{id}/traffic | phase/queue/request logs | no public direct control mutation |
+| POST /api/benchmarks/run | allowlisted suite, seed list, strategy list, bounded opts → run ID | isolated world, capped jobs, synchronous tiny default or 202 bounded async if justified |
+| GET /api/benchmarks/{id} | manifest + status/raw JSON or CSV download | evaluator-scoped; include errors and caveats |
+
+Use 400 malformed, 403 role, 404 ID, 409 conflicts, 422 domain/schema validation, 429/413 limit, 500 safe generic error. Dedup scope = scenario/session, stable event ID; repeated same digest returns previously recorded result; late event appended but reducer does not blindly replace newer observation. Order on received_s, stable type/entity/event ID, not insertion or transport jitter. Simultaneous dispatch batches admitted events at same tick; beyond batch, explicit re-review.
+
+## State machines and consistency
+- Incident: REPORTED → REVIEW_REQUIRED (uncertainty or missing needs) → ASSIGNED → IN_PROGRESS → RESOLVED; can stay REPORTED until sufficient evidence, review orthogonal to assignment after approval. False alarm disposition recorded, original event retained. Partial slot assignment explicitly distinguished from incident fully served. No automatic closure from sensor silence.
+- Unit: AVAILABLE → RESERVED → ASSIGNED → BUSY → AVAILABLE; OUT_OF_SERVICE from admissible status event, not silently allocated; if active unit goes unavailable flag review, preserve audit; release on explicit modeled completion/cancel. A transaction reserves all selected units and marks assignments/audit in same lock. Version increments every mutation; stale recommendation cannot confirm. Single process/lock initially, not safe multi-worker persistence.
+- Traffic: ordinary program → clearance locked → priority movement → clearance locked → normal; every phase validated against conflict matrix and pedestrian/downstream locks; invalid state freezes to modeled safe all-stop/error (not real-world timing guidance). Event log links request to confirmed assignment.
+
+## Technology choices and integration limits
+Use Python core because simulation and optimization tooling, type annotations/dataclasses/Pydantic boundary; FastAPI proposal for typed HTTP. Next.js TypeScript + MapLibre local GeoJSON sources and H3 (canonical backend H3 IDs, frontend displays; optional H3-JS only cross-check; avoid dual authoritative index). Poll a versioned snapshot; SSE/WebSockets optional. Local graph and heap/Dijkstra initially, exact small enumeration with deterministic work budget; OR-Tools later only if measured bottleneck. JSON and in-memory event store in one process; SQLite if needed, not distributed. A single-language TS or Python UI is lower deployment complexity but sacrifices intended ecosystem/typed UI or map UX; reconsider only after dependency spike. See ADRs. No real map API in P0; local schematic graph/map is honest and key-free. CI versions pinned after installation verified. No public deployment without isolation, limits, owner permission and license check.

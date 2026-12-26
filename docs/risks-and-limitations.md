@@ -1,0 +1,37 @@
+# Risks, limitations and unresolved decisions
+
+Qualitative severity/likelihood are planning assessments, not empirical probabilities. H=high, M=medium, L=low. Owners are roles (actual assigned people unknown). No real emergency infrastructure connections, physical testing or safety certification. Residual risks remain even if software tests pass.
+
+| ID | Risk / limitation | Impact / likelihood | Mitigation / validation / owner | Status |
+|---|---|---|---|---|
+| K01 | Contest rules, exact deadline/event identity/eligibility/prior-work terms missing | H/H | Owner provide official link/rules; confirm discussion history disclosure and repo/release rules before scored coding; no invented submission dates | OPEN gate |
+| K02 | Prior art defeats broad novelty (R31/R33/R6/R35) | H/H | Research lead narrow claims to auditable comparison; no named vendor superiority, additional prior art, owner approve pitch | OPEN review |
+| K03 | §4 P1 vs §13 multi-unit contradiction | H/H | Architect propose bounded P0 slot counts, advanced rendezvous deferred; single-slot vertical slice but schema multi-count | OPEN gate |
+| K04 | Proxy mistaken for real fire physics; sensor/cause/assistance speculative | H/H | Model lead dimensionless state, no arbitrary temperature/area/HRR/impact; admitted evidence only, evaluator truth separation, optional reference-model example and domain review | OPEN |
+| K05 | Capability policy mistaken for real agent/crew recommendations or electrical misclassification | H/M | Abstract tags/counts, evidence and review flags; R28 guidance verify current BIS standards; no operational mapping or hard-gate bypass | OPEN |
+| K06 | Current station/roads and local data unreliable/unlicensed | H/H | Synthetic graph/default, dated attribution/manifest and reviewed licenses, no copied sensitive actual unit/plan data; R18 2018 | OPEN |
+| K07 | Hidden-state leakage/future evidence, PRNG drift or confounded comparisons | H/M | Explicit DTOs, isolated evaluator, paired streams, no truth-informed parameters, metamorphic tests; benchmark lead | OPEN |
+| K08 | Greedy/coverage optimizer unfair objective or infeasible matching, exponential search | H/M | Pre-registered lexicographic objectives, strong C, exact tiny oracle, work cap, validated fallback, status and unserved slots; no guarantee D wins | OPEN |
+| K09 | Phase conflicts or congestion conservation mistakes; foreign sources treated as local | H/M | Pure virtual FSM/queue invariants, blockage/expiry/clearance tests, reject invalid state; no real timing/authority, no modeled safety claim generalized | OPEN |
+| K10 | Race/dedupe/out-of-order events overwrite or double-book | H/M | Revision/CAS lock, idempotent hash, stale checks, explicit review, contention tests | OPEN |
+| K11 | Too much scope/time for month | H/H | First slice, then core/traffic/benchmarks before polish; defer AI, OSM, FDS, advanced features; no official deadline confirmed | OPEN |
+| K12 | Toolchain/OS, native H3/SUMO install trouble, two-language schema drift | M/M | Dependency spike on actual machine, pin and lock, typed schema tests; choose simplest fallback with explicit ADR not fake H3 | OPEN |
+| K13 | Hosted demo publicly mutable, forged/replayed alarms, API abuse/data exposure | H/M | Local mock roles not production identity; session isolation, allowlist, auth/rate caps, no external egress, safe error; only host after review | OPEN |
+| K14 | Numerical targets/benchmark selection bias/censored outcomes | H/M | Freeze holdout manifest and weights after dev baseline; report complete paired failures, service and delay, environment/latency; no cherry-pick | OPEN |
+| K15 | UI aesthetic over core logic, poor accessibility or WebGL/headless failure | M/M | Backend truth, text companion and offline graph fallback, keyboard/error/small screen verification | OPEN |
+| K16 | False claims about engineering model/tool/test/history usage | H/M | Real Git commits, actual commands, unknown model/effort if hidden, separate plan vs evidence, no transcripts/private details | OPEN |
+| K17 | Local workspace no public repo, release license or deployment budget | M/H | Owner approve repo path/remote, license, budget, release option; no push now | OPEN gate for publication |
+| K18 | Scientific model adapter expands scope/compute; reference validation overclaimed | M/H | CFAST example first only if time/rights/domain review, FDS stretch, SUMO local; no automatic extrapolation | DEFERRED |
+| K19 | Evidence/manifest includes secrets/real sensitive identifiers | H/M | Synthetic only, anonymized IDs, repo ignore, diff review, no private chats/vendors credentials in repo | OPEN |
+
+## Hard boundaries
+No real dispatch, government integration, signal controls, real emergency phone/SMS, operational advice, real restricted building layouts, actual emergency route instructions, scraping private systems, or claims of lives saved/certification. Public research is not permission for integration. No real-world algorithm calibration done. Simulation is illustrative; modeled conflict-free behavior does not certify road safety. Real deployment would require independent qualified fire/transport professionals, applicable current Indian standards, authorized agency and security/data agreements, validation and pilots, wholly outside this project.
+
+## Review checklist
+- [ ] Owner confirms multi-slot P0 and traceability/ADR baseline; approves narrow comparator claim.
+- [ ] Provide actual hackathon official event/rules, date/timezone/deadline/team/eligibility/prior-work evidence requirements.
+- [ ] Owner confirms workspace/repo destination and intended public licensing/publishing later.
+- [ ] Confirm time budget and model picker; set dependency versions after controlled spike, no installs yet.
+- [ ] Before fixtures: select abstract parameter values/ranges/provenance, no current city stats inferred.
+- [ ] Before holdout: lock paired plan, analysis/thresholds, caps and test oracle; disclose limitations.
+- [ ] Before release: independently review simulation-only boundaries, security, licenses, actual results and reproducibility.
