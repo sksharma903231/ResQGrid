@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .domain import Observation, DomainError
 from .simulation import load_fixture, observations, public_config
 from .application import Session
+from .progression import load_scenarios, public_catalog, generate_run
 
 app = FastAPI(title="ResQGrid SIMULATION ONLY", version="0.2.0")
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
@@ -22,6 +23,11 @@ class Strict(BaseModel):
 
 class Seed(Strict):
     seed: int = Field(ge=0, le=2**31 - 1)
+
+
+class ScenarioRequest(Seed):
+    scenario_id: str = Field(min_length=1, max_length=80)
+    replace_session_id: str | None = Field(default=None, min_length=1, max_length=80)
 
 
 class Event(Strict):
@@ -68,6 +74,33 @@ def create_session():
     return {"session_id": session_id, "simulation": True}
 
 
+@app.get("/api/scenarios")
+def scenarios():
+    return {"simulation": True, "scenarios": public_catalog(load_scenarios())}
+
+
+@app.post("/api/scenario-sessions", status_code=201)
+def create_scenario_session(request: ScenarioRequest):
+    run = generate_run(load_scenarios(), request.scenario_id, request.seed)
+    session = Session(**public_config(load_fixture()), run=run)
+    with sessions_lock:
+        old = request.replace_session_id
+        if old is not None and old not in sessions:
+            raise HTTPException(404, "Unknown simulation session")
+        if old is None and len(sessions) >= 16:
+            raise HTTPException(429, "Local session limit; restart the local process")
+        session_id = uuid4().hex
+        if old is not None:
+            del sessions[old]
+        sessions[session_id] = session
+    return {"session_id": session_id, "simulation": True, "snapshot": session.snapshot(run.incident_id)}
+
+
+@app.post("/api/sessions/{session_id}/step")
+def step(session_id: str, request: Recommendation):
+    return find(session_id).advance(request.expected_revision)
+
+
 @app.post("/api/sessions/{session_id}/reset", status_code=201)
 def reset_session(session_id: str):
     # Replace the isolated world, not the global process. An old URL can
@@ -84,7 +117,8 @@ def reset_session(session_id: str):
 
 @app.post("/api/sessions/{session_id}/generate")
 def generate(session_id: str, request: Seed):
-    find(session_id)
+    if find(session_id).run is not None:
+        raise DomainError("INVALID", "Progression sessions use the step endpoint")
     return {"events": [asdict(e) for e in observations(load_fixture(), request.seed)], "simulation": True}
 
 

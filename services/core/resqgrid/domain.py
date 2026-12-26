@@ -4,8 +4,19 @@ from hashlib import sha256
 import json
 from typing import Literal
 
-FIELDS = {"alarm", "location", "cause", "scale", "hazard", "support_required", "assistance_count"}
-SOURCES = {"DETECTOR", "MANUAL", "PREPLAN", "SIM_RESPONDER"}
+LEGACY_FIELDS = {"alarm", "location", "cause", "scale", "hazard", "support_required", "assistance_count"}
+STATIC_FIELDS = {"building_name", "building_use", "floor_count", "incident_floor", "compartment",
+                 "length_m", "width_m", "height_m", "access", "installed_detection", "installed_suppression"}
+ENUM_FIELDS = {
+    "activity_proxy": {"QUIET_PROXY", "LOW", "ELEVATED", "HIGH"},
+    "detector_integrity": {"NORMAL", "FAULT"},
+    "suppression_status": {"STANDBY", "ACTIVE", "UNAVAILABLE"},
+    "water_status": {"REPORTED_AVAILABLE", "REPORTED_UNAVAILABLE"},
+    "power_state": {"REPORTED_ENERGIZED", "REPORTED_ISOLATED"},
+    "evacuation_status": {"REPORTED_IN_PROGRESS", "REPORTED_COMPLETE"},
+}
+FIELDS = LEGACY_FIELDS | STATIC_FIELDS | set(ENUM_FIELDS) | {"material_report", "occupancy_report"}
+SOURCES = {"DETECTOR", "MANUAL", "PREPLAN", "SIM_RESPONDER", "PANEL"}
 
 
 class DomainError(ValueError):
@@ -42,14 +53,24 @@ class Observation:
             raise DomainError("INVALID", "Invalid simulated timestamp")
         if self.field in {"alarm", "support_required"}:
             valid = type(self.value) is bool
-        elif self.field == "assistance_count":
+        elif self.field in {"assistance_count", "floor_count", "incident_floor", "length_m", "width_m", "height_m"}:
             valid = type(self.value) is int and 0 <= self.value <= 10000
+            if self.field != "assistance_count":
+                valid = valid and 1 <= self.value <= (200 if self.field in {"floor_count", "incident_floor"} else 500)
+        elif self.field in ENUM_FIELDS:
+            valid = isinstance(self.value, str) and self.value in ENUM_FIELDS[self.field]
         else:
             valid = isinstance(self.value, str) and 0 < len(self.value) <= 160
         if not valid:
             raise DomainError("INVALID", "Field value has invalid type or size")
-        if self.source_kind == "DETECTOR" and self.field != "alarm":
-            raise DomainError("INVALID", "Detector can report only an alarm in this fixture")
+        if self.source_kind == "DETECTOR" and self.field not in {"alarm", "activity_proxy", "detector_integrity"}:
+            raise DomainError("INVALID", "Detector cannot report this field")
+        if self.source_kind == "PANEL" and self.field not in {"suppression_status", "water_status", "power_state"}:
+            raise DomainError("INVALID", "Panel cannot report this field")
+        if self.field in STATIC_FIELDS and self.source_kind != "PREPLAN":
+            raise DomainError("INVALID", "Building metadata requires fictional preplan provenance")
+        if self.field == "detector_integrity" and self.source_kind != "DETECTOR":
+            raise DomainError("INVALID", "Detector integrity is a detector observation")
         if self.field == "alarm" and self.value is not True:
             raise DomainError("INVALID", "Initial alarm must be true")
         if self.field == "support_required" and self.source_kind != "PREPLAN":

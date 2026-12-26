@@ -2,7 +2,7 @@
 
 **SIMULATION ONLY.** Hyderabad-inspired emergency-response engineering experiment, not an operational service, safety-certified system, fire prediction, or traffic controller.
 
-Status: Phase 2A integration checkpoint. Domain and HTTP tests (19/19), dependency locks, frontend typecheck and production build verified on Windows. The owner-executed browser workflow passed and the screenshot was inspected. Publication of this increment and its CI results are pending. No live integration, benchmark or release.
+Status: Phase 2B implementation checkpoint. Phase 2A published and CI passed at af52924; Phase 2B 28/28 Python tests and frontend typecheck/build passed. Four synthetic incident families with evolving evidence and capability review; new browser run, publication and CI pending. No live integration, benchmark or release.
 
 ## Purpose
 
@@ -69,3 +69,17 @@ Open http://127.0.0.1:3000 and enter seed 42. Generate and ingest, replay duplic
 Browser verification uses `scripts/verify-phase2a-browser.cjs` from the repository root with Playwright 1.62.1 and an approved browser. Existing Edge: set `$env:RESQGRID_BROWSER_CHANNEL='msedge'`. Keep both local servers running; `node scripts/verify-phase2a-browser.cjs`. A successful confirmation checkpoint writes `evidence/browser/phase2a-confirmed.png`. Browser automation in the restricted Codex process failed before navigation (Edge process pipe ended); embedded browser loopback timed out. The subsequent owner-executed Edge run passed all browser assertions; the saved [confirmation screenshot](evidence/browser/phase2a-confirmed.png) was independently inspected. The lock includes Playwright 1.62.1 as a development-only dependency. See the [verification record](evidence/browser/README.md) for reproduction, scope and limits.
 
 GitHub: https://github.com/sksharma903231/ResQGrid (public; prior Actions run https://github.com/sksharma903231/ResQGrid/actions/runs/51980861947 succeeded for ae9fda2). Direct Git DNS still restricted in Codex. New commits must be pushed fast-forward only; no live demo deployment. No actual emergency or traffic infrastructure is used.
+
+## Phase 2B incident intelligence
+
+Use the existing locked environment; no new dependencies. Choose a scenario from the catalog (the Phase 2A fixture remains selectable), enter a seed, generate, then advance 10 simulated seconds at a time. The incident passport, observation journal, requirement decision and revision history update from admitted evidence only. At 60s the scenario stops. Calculate routes when evidence permits, review and confirm; subsequent evidence never silently changes an existing reservation. See [model and parameter dictionary](docs/phase2b-methodology.md), [sample passports](evidence/tests/phase2b-sample-passports.json), and [verification](evidence/tests/phase2b-results.txt).
+
+Run the full Python suite from services/core (`.\.venv-312-approved\Scripts\python.exe -m unittest discover -s tests -v`), then from apps/web `npm run typecheck` and `npm run build`. For the actual browser regression and four-family test, close previous ResQGrid server windows if still running. From repository root in regular PowerShell with approved runtimes:
+
+```powershell
+$env:Path = 'C:\Program Files\nodejs;' + $env:Path
+$env:RESQGRID_BROWSER_CHANNEL = 'msedge'
+node scripts/verify-phase2b-local.cjs
+```
+
+This runner builds, starts both loopback services on 8001/3001 (configurable unused ports), runs both Playwright scripts, saves genuine PNGs under evidence/browser/phase2b, and stops only its own child servers. It does not change security settings. If using default ports separately, use root README setup; browser scripts default 3000 and Next backend default 8000. Override RESQGRID_BACKEND_PORT at build and start, RESQGRID_WEB_PORT for browser; both constrained to loopback. After alternate-port verification, run the normal frontend build without the override for default setup. CI has a new Chromium browser job and upload-artifact step; its result is not yet verified. No actual fire, temperature, smoke, real route, or official response policy is claimed.

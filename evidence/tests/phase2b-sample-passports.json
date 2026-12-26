@@ -1,0 +1,4971 @@
+{
+  "purpose": "SYNTHETIC fixture replay, not a benchmark",
+  "scenarios": [
+    {
+      "admitted_observation_journal": [
+        {
+          "event_id": "event-7900c56a8a04ccf36e89",
+          "field": "alarm",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 0,
+          "received_s": 0,
+          "source_id": "initial-report",
+          "source_kind": "MANUAL",
+          "value": true
+        },
+        {
+          "event_id": "event-085805110d058a262dbf",
+          "field": "suppression_status",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 0,
+          "received_s": 0,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "STANDBY"
+        },
+        {
+          "event_id": "event-03ada7badd8ce02cdf66",
+          "field": "length_m",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 6
+        },
+        {
+          "event_id": "event-0564af0dc1db36995e49",
+          "field": "incident_floor",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 8
+        },
+        {
+          "event_id": "event-11d7c91a07cc2093a20a",
+          "field": "height_m",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 3
+        },
+        {
+          "event_id": "event-32a717a289a83938e0d3",
+          "field": "width_m",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 5
+        },
+        {
+          "event_id": "event-3b686ec5e9c5a9df6572",
+          "field": "location",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "building"
+        },
+        {
+          "event_id": "event-3cacbaeccc8d3ebe46e4",
+          "field": "building_name",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Fictional Tower R"
+        },
+        {
+          "event_id": "event-574e32328a85fa76ff96",
+          "field": "compartment",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "R-08-A"
+        },
+        {
+          "event_id": "event-62740d643819dfdcccc7",
+          "field": "access",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Reported stair access only; current clearance unknown"
+        },
+        {
+          "event_id": "event-657bc5095762a1acedec",
+          "field": "installed_suppression",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Fictional installed system"
+        },
+        {
+          "event_id": "event-8c95449c60f8619f3bd8",
+          "field": "building_use",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Residential"
+        },
+        {
+          "event_id": "event-ce3505759b5edc574c86",
+          "field": "installed_detection",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Fictional detector network"
+        },
+        {
+          "event_id": "event-f36e099bf6d43d8b7932",
+          "field": "floor_count",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 18
+        },
+        {
+          "event_id": "event-1fc9082d472d74da4881",
+          "field": "alarm",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 0,
+          "received_s": 3,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": true
+        },
+        {
+          "event_id": "event-cbf6a361449a992c26ef",
+          "field": "activity_proxy",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 0,
+          "received_s": 3,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "LOW"
+        },
+        {
+          "event_id": "event-f7ee9081a203f713f8ea",
+          "field": "detector_integrity",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 0,
+          "received_s": 3,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "NORMAL"
+        },
+        {
+          "event_id": "event-459ca3cd0fef3a18586b",
+          "field": "cause",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 10,
+          "received_s": 10,
+          "source_id": "occupant-r",
+          "source_kind": "MANUAL",
+          "value": "unverified appliance issue"
+        },
+        {
+          "event_id": "event-46944e15dd1bdee165c3",
+          "field": "occupancy_report",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 10,
+          "received_s": 10,
+          "source_id": "occupant-r",
+          "source_kind": "MANUAL",
+          "value": "Potential occupants; count not verified"
+        },
+        {
+          "event_id": "event-47c2820c39efd9c40ff4",
+          "field": "activity_proxy",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 10,
+          "received_s": 10,
+          "source_id": "activity-review",
+          "source_kind": "SIM_RESPONDER",
+          "value": "LOW"
+        },
+        {
+          "event_id": "event-983575b3cdbaa6218db3",
+          "field": "suppression_status",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 10,
+          "received_s": 10,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "STANDBY"
+        },
+        {
+          "event_id": "event-c7779ea6d1ff5bb30359",
+          "field": "scale",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 10,
+          "received_s": 10,
+          "source_id": "initial-report",
+          "source_kind": "MANUAL",
+          "value": "one reported zone"
+        },
+        {
+          "event_id": "event-85513a96e3860950b8ab",
+          "field": "activity_proxy",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 10,
+          "received_s": 12,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "LOW"
+        },
+        {
+          "event_id": "event-870caeef65073ff4a135",
+          "field": "detector_integrity",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 10,
+          "received_s": 12,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "NORMAL"
+        },
+        {
+          "event_id": "event-42a15d7f88877d2a03d6",
+          "field": "suppression_status",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 20,
+          "received_s": 20,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "STANDBY"
+        },
+        {
+          "event_id": "event-5e5554cff19debcb3aa6",
+          "field": "water_status",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 20,
+          "received_s": 20,
+          "source_id": "panel-r",
+          "source_kind": "PANEL",
+          "value": "REPORTED_AVAILABLE"
+        },
+        {
+          "event_id": "event-a1638e340b0a1854f532",
+          "field": "evacuation_status",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 20,
+          "received_s": 20,
+          "source_id": "responder-r",
+          "source_kind": "SIM_RESPONDER",
+          "value": "REPORTED_IN_PROGRESS"
+        },
+        {
+          "event_id": "event-84ad560b71e312888499",
+          "field": "activity_proxy",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 20,
+          "received_s": 24,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "ELEVATED"
+        },
+        {
+          "event_id": "event-9c71871be447ef62ca67",
+          "field": "detector_integrity",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 20,
+          "received_s": 24,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "NORMAL"
+        },
+        {
+          "event_id": "event-257bebcd72d3ce6229bd",
+          "field": "hazard",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 30,
+          "received_s": 30,
+          "source_id": "occupant-r",
+          "source_kind": "MANUAL",
+          "value": "Access clearance not verified"
+        },
+        {
+          "event_id": "event-641032c51ee8fcfb202f",
+          "field": "suppression_status",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 30,
+          "received_s": 30,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "STANDBY"
+        },
+        {
+          "event_id": "event-9250079c796c710f22c6",
+          "field": "activity_proxy",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 30,
+          "received_s": 30,
+          "source_id": "activity-review",
+          "source_kind": "SIM_RESPONDER",
+          "value": "HIGH"
+        },
+        {
+          "event_id": "event-0e4a78094aef2595c88b",
+          "field": "activity_proxy",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 30,
+          "received_s": 34,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "HIGH"
+        },
+        {
+          "event_id": "event-1d51fb4fb885e01a3f7c",
+          "field": "detector_integrity",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 30,
+          "received_s": 34,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "NORMAL"
+        },
+        {
+          "event_id": "event-82860846ff8b3cc37a0b",
+          "field": "suppression_status",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 40,
+          "received_s": 40,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "STANDBY"
+        },
+        {
+          "event_id": "event-5d559950f7f3bc496842",
+          "field": "activity_proxy",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 40,
+          "received_s": 44,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "HIGH"
+        },
+        {
+          "event_id": "event-b6abee8b9697726f0f62",
+          "field": "detector_integrity",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 40,
+          "received_s": 44,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "NORMAL"
+        },
+        {
+          "event_id": "event-801efa750724dacca2d5",
+          "field": "suppression_status",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 50,
+          "received_s": 50,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "ACTIVE"
+        },
+        {
+          "event_id": "event-a525fe72ec2454be9b35",
+          "field": "activity_proxy",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 50,
+          "received_s": 50,
+          "source_id": "activity-review",
+          "source_kind": "SIM_RESPONDER",
+          "value": "ELEVATED"
+        },
+        {
+          "event_id": "event-1697064763f6c379feb8",
+          "field": "detector_integrity",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 50,
+          "received_s": 54,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "NORMAL"
+        },
+        {
+          "event_id": "event-a47355b2e616b79524f1",
+          "field": "activity_proxy",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 50,
+          "received_s": 54,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "ELEVATED"
+        },
+        {
+          "event_id": "event-44944f5ba461c6734040",
+          "field": "activity_proxy",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 60,
+          "received_s": 60,
+          "source_id": "activity-review",
+          "source_kind": "SIM_RESPONDER",
+          "value": "LOW"
+        },
+        {
+          "event_id": "event-eb0d628ad544b5fb24d1",
+          "field": "suppression_status",
+          "incident_id": "case-519badc3b66dcac6",
+          "occurred_s": 60,
+          "received_s": 60,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "ACTIVE"
+        }
+      ],
+      "id": "residential",
+      "samples": [
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "detector_integrity": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "occupancy_report": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-085805110d058a262dbf"
+              ],
+              "status": "REPORTED",
+              "value": "STANDBY"
+            },
+            "water_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            }
+          },
+          "observation_count": 2,
+          "recommendation": {
+            "reason": "Location unknown, stale or contradictory",
+            "selected": null,
+            "status": "REVIEW_REQUIRED"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "NEEDS_REVIEW",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NEEDS_REVIEW",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 2,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [],
+            "status": "UNKNOWN",
+            "value": null
+          },
+          "sim_s": 0
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-47c2820c39efd9c40ff4",
+                "event-cbf6a361449a992c26ef"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "LOW"
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [
+                "event-459ca3cd0fef3a18586b"
+              ],
+              "status": "SUSPECTED",
+              "value": "unverified appliance issue"
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-574e32328a85fa76ff96"
+              ],
+              "status": "REPORTED",
+              "value": "R-08-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-f7ee9081a203f713f8ea"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [
+                "event-3b686ec5e9c5a9df6572"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [
+                "event-46944e15dd1bdee165c3"
+              ],
+              "status": "REPORTED",
+              "value": "Potential occupants; count not verified"
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-983575b3cdbaa6218db3"
+              ],
+              "status": "REPORTED",
+              "value": "STANDBY"
+            },
+            "water_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            }
+          },
+          "observation_count": 22,
+          "recommendation": {
+            "reason": "Minimum eligible simulated ETA (travel + turnout)",
+            "selected": {
+              "eligible": true,
+              "eta_s": 5,
+              "path": [
+                "station-c",
+                "building"
+              ],
+              "reason": "Available, ready, compatible and reachable",
+              "travel_s": 5,
+              "unit_id": "SIM-04"
+            },
+            "status": "ELIGIBLE"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-3b686ec5e9c5a9df6572"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-47c2820c39efd9c40ff4",
+                "event-cbf6a361449a992c26ef"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NOT_INDICATED",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 23,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-47c2820c39efd9c40ff4",
+              "event-cbf6a361449a992c26ef"
+            ],
+            "status": "INFERRED",
+            "value": "LOW reported ordinal activity; physical severity unknown"
+          },
+          "sim_s": 10
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-47c2820c39efd9c40ff4",
+                "event-85513a96e3860950b8ab"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "LOW"
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [
+                "event-459ca3cd0fef3a18586b"
+              ],
+              "status": "SUSPECTED",
+              "value": "unverified appliance issue"
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-574e32328a85fa76ff96"
+              ],
+              "status": "REPORTED",
+              "value": "R-08-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-870caeef65073ff4a135"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [
+                "event-a1638e340b0a1854f532"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "REPORTED_IN_PROGRESS"
+            },
+            "hazard": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [
+                "event-3b686ec5e9c5a9df6572"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [
+                "event-46944e15dd1bdee165c3"
+              ],
+              "status": "REPORTED",
+              "value": "Potential occupants; count not verified"
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-42a15d7f88877d2a03d6"
+              ],
+              "status": "REPORTED",
+              "value": "STANDBY"
+            },
+            "water_status": {
+              "evidence_ids": [
+                "event-5e5554cff19debcb3aa6"
+              ],
+              "status": "REPORTED",
+              "value": "REPORTED_AVAILABLE"
+            }
+          },
+          "observation_count": 27,
+          "recommendation": {
+            "reason": "Minimum eligible simulated ETA (travel + turnout)",
+            "selected": {
+              "eligible": true,
+              "eta_s": 5,
+              "path": [
+                "station-c",
+                "building"
+              ],
+              "reason": "Available, ready, compatible and reachable",
+              "travel_s": 5,
+              "unit_id": "SIM-04"
+            },
+            "status": "ELIGIBLE"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-3b686ec5e9c5a9df6572"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-47c2820c39efd9c40ff4",
+                "event-85513a96e3860950b8ab"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NOT_INDICATED",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 29,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-47c2820c39efd9c40ff4",
+              "event-85513a96e3860950b8ab"
+            ],
+            "status": "INFERRED",
+            "value": "LOW reported ordinal activity; physical severity unknown"
+          },
+          "sim_s": 20
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-84ad560b71e312888499",
+                "event-9250079c796c710f22c6"
+              ],
+              "status": "CONTRADICTED",
+              "value": null
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [
+                "event-459ca3cd0fef3a18586b"
+              ],
+              "status": "SUSPECTED",
+              "value": "unverified appliance issue"
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-574e32328a85fa76ff96"
+              ],
+              "status": "REPORTED",
+              "value": "R-08-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-9c71871be447ef62ca67"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [
+                "event-a1638e340b0a1854f532"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "REPORTED_IN_PROGRESS"
+            },
+            "hazard": {
+              "evidence_ids": [
+                "event-257bebcd72d3ce6229bd"
+              ],
+              "status": "REPORTED",
+              "value": "Access clearance not verified"
+            },
+            "location": {
+              "evidence_ids": [
+                "event-3b686ec5e9c5a9df6572"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [
+                "event-46944e15dd1bdee165c3"
+              ],
+              "status": "REPORTED",
+              "value": "Potential occupants; count not verified"
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-641032c51ee8fcfb202f"
+              ],
+              "status": "REPORTED",
+              "value": "STANDBY"
+            },
+            "water_status": {
+              "evidence_ids": [
+                "event-5e5554cff19debcb3aa6"
+              ],
+              "status": "REPORTED",
+              "value": "REPORTED_AVAILABLE"
+            }
+          },
+          "observation_count": 32,
+          "recommendation": {
+            "reason": "Fictional capability requirement needs evidence or simulated responder verification",
+            "selected": null,
+            "status": "REVIEW_REQUIRED"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-3b686ec5e9c5a9df6572"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-84ad560b71e312888499",
+                "event-9250079c796c710f22c6"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NEEDS_REVIEW",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 35,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-84ad560b71e312888499",
+              "event-9250079c796c710f22c6"
+            ],
+            "status": "UNKNOWN",
+            "value": null
+          },
+          "sim_s": 30
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-0e4a78094aef2595c88b",
+                "event-9250079c796c710f22c6"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "HIGH"
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [
+                "event-459ca3cd0fef3a18586b"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-574e32328a85fa76ff96"
+              ],
+              "status": "REPORTED",
+              "value": "R-08-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-1d51fb4fb885e01a3f7c"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [
+                "event-a1638e340b0a1854f532"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "REPORTED_IN_PROGRESS"
+            },
+            "hazard": {
+              "evidence_ids": [
+                "event-257bebcd72d3ce6229bd"
+              ],
+              "status": "REPORTED",
+              "value": "Access clearance not verified"
+            },
+            "location": {
+              "evidence_ids": [
+                "event-3b686ec5e9c5a9df6572"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [
+                "event-46944e15dd1bdee165c3"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-82860846ff8b3cc37a0b"
+              ],
+              "status": "REPORTED",
+              "value": "STANDBY"
+            },
+            "water_status": {
+              "evidence_ids": [
+                "event-5e5554cff19debcb3aa6"
+              ],
+              "status": "REPORTED",
+              "value": "REPORTED_AVAILABLE"
+            }
+          },
+          "observation_count": 35,
+          "recommendation": {
+            "reason": "Minimum eligible simulated ETA (travel + turnout)",
+            "selected": {
+              "eligible": true,
+              "eta_s": 37,
+              "path": [
+                "station-b",
+                "junction",
+                "building"
+              ],
+              "reason": "Available, ready, compatible and reachable",
+              "travel_s": 32,
+              "unit_id": "SIM-02"
+            },
+            "status": "ELIGIBLE"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-3b686ec5e9c5a9df6572"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-0e4a78094aef2595c88b",
+                "event-9250079c796c710f22c6"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "CONFIRMED",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 39,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-0e4a78094aef2595c88b",
+              "event-9250079c796c710f22c6"
+            ],
+            "status": "INFERRED",
+            "value": "HIGH reported ordinal activity; physical severity unknown"
+          },
+          "sim_s": 40
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-5d559950f7f3bc496842",
+                "event-a525fe72ec2454be9b35"
+              ],
+              "status": "CONTRADICTED",
+              "value": null
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [
+                "event-459ca3cd0fef3a18586b"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-574e32328a85fa76ff96"
+              ],
+              "status": "REPORTED",
+              "value": "R-08-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-b6abee8b9697726f0f62"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [
+                "event-a1638e340b0a1854f532"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [
+                "event-257bebcd72d3ce6229bd"
+              ],
+              "status": "REPORTED",
+              "value": "Access clearance not verified"
+            },
+            "location": {
+              "evidence_ids": [
+                "event-3b686ec5e9c5a9df6572"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [
+                "event-46944e15dd1bdee165c3"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-801efa750724dacca2d5"
+              ],
+              "status": "REPORTED",
+              "value": "ACTIVE"
+            },
+            "water_status": {
+              "evidence_ids": [
+                "event-5e5554cff19debcb3aa6"
+              ],
+              "status": "STALE",
+              "value": null
+            }
+          },
+          "observation_count": 39,
+          "recommendation": {
+            "reason": "Fictional capability requirement needs evidence or simulated responder verification",
+            "selected": null,
+            "status": "REVIEW_REQUIRED"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-3b686ec5e9c5a9df6572"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-5d559950f7f3bc496842",
+                "event-a525fe72ec2454be9b35"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NEEDS_REVIEW",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 44,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-5d559950f7f3bc496842",
+              "event-a525fe72ec2454be9b35"
+            ],
+            "status": "UNKNOWN",
+            "value": null
+          },
+          "sim_s": 50
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-44944f5ba461c6734040",
+                "event-a47355b2e616b79524f1"
+              ],
+              "status": "CONTRADICTED",
+              "value": null
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [
+                "event-459ca3cd0fef3a18586b"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-574e32328a85fa76ff96"
+              ],
+              "status": "REPORTED",
+              "value": "R-08-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-1697064763f6c379feb8"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [
+                "event-a1638e340b0a1854f532"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [
+                "event-257bebcd72d3ce6229bd"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [
+                "event-3b686ec5e9c5a9df6572"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [
+                "event-46944e15dd1bdee165c3"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-eb0d628ad544b5fb24d1"
+              ],
+              "status": "REPORTED",
+              "value": "ACTIVE"
+            },
+            "water_status": {
+              "evidence_ids": [
+                "event-5e5554cff19debcb3aa6"
+              ],
+              "status": "STALE",
+              "value": null
+            }
+          },
+          "observation_count": 43,
+          "recommendation": {
+            "reason": "Fictional capability requirement needs evidence or simulated responder verification",
+            "selected": null,
+            "status": "REVIEW_REQUIRED"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-3b686ec5e9c5a9df6572"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-44944f5ba461c6734040",
+                "event-a47355b2e616b79524f1"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NEEDS_REVIEW",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 49,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-44944f5ba461c6734040",
+              "event-a47355b2e616b79524f1"
+            ],
+            "status": "UNKNOWN",
+            "value": null
+          },
+          "sim_s": 60
+        }
+      ]
+    },
+    {
+      "admitted_observation_journal": [
+        {
+          "event_id": "event-1bd329d0ae080f521e1b",
+          "field": "alarm",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 0,
+          "received_s": 0,
+          "source_id": "initial-report",
+          "source_kind": "MANUAL",
+          "value": true
+        },
+        {
+          "event_id": "event-50fad87378b7a2dce6df",
+          "field": "suppression_status",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 0,
+          "received_s": 0,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "UNAVAILABLE"
+        },
+        {
+          "event_id": "event-0f28ade3a30cb55706ff",
+          "field": "floor_count",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 7
+        },
+        {
+          "event_id": "event-2095637f6feeb55f38e0",
+          "field": "building_use",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Business / IT"
+        },
+        {
+          "event_id": "event-3db628ecc4fb5729a136",
+          "field": "incident_floor",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 2
+        },
+        {
+          "event_id": "event-3eb7c5d3edd9cf62ffae",
+          "field": "compartment",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "I-02-A"
+        },
+        {
+          "event_id": "event-463c239e6df868d84212",
+          "field": "width_m",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 5
+        },
+        {
+          "event_id": "event-4d182f407fc1c18419ae",
+          "field": "location",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "building"
+        },
+        {
+          "event_id": "event-9460e73aba98503154ba",
+          "field": "building_name",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Fictional Office I"
+        },
+        {
+          "event_id": "event-a53560ee9398caa7d29b",
+          "field": "installed_detection",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Fictional detector network"
+        },
+        {
+          "event_id": "event-b8b0e3888b7640b7cd4b",
+          "field": "height_m",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 3
+        },
+        {
+          "event_id": "event-c8dc7cca3e572d58202c",
+          "field": "access",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Reported controlled access; clearance unknown"
+        },
+        {
+          "event_id": "event-daff0e60aacc60665c64",
+          "field": "installed_suppression",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Fictional installed system"
+        },
+        {
+          "event_id": "event-f1eb25da77dfbb304307",
+          "field": "length_m",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 8
+        },
+        {
+          "event_id": "event-805355cb52eaa4bd4a81",
+          "field": "alarm",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 0,
+          "received_s": 2,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": true
+        },
+        {
+          "event_id": "event-1aee90c2dd3039b507e7",
+          "field": "detector_integrity",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 0,
+          "received_s": 2,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "NORMAL"
+        },
+        {
+          "event_id": "event-a0f5a1652d57173b005c",
+          "field": "activity_proxy",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 0,
+          "received_s": 2,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "LOW"
+        },
+        {
+          "event_id": "event-1d8518ecabec7f367e0a",
+          "field": "scale",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 10,
+          "received_s": 10,
+          "source_id": "initial-report",
+          "source_kind": "MANUAL",
+          "value": "one reported zone"
+        },
+        {
+          "event_id": "event-754630deadbdb4ac7dfa",
+          "field": "suppression_status",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 10,
+          "received_s": 10,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "UNAVAILABLE"
+        },
+        {
+          "event_id": "event-c37cb76347d85c9089bc",
+          "field": "cause",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 10,
+          "received_s": 10,
+          "source_id": "office-a",
+          "source_kind": "MANUAL",
+          "value": "suspected equipment fault"
+        },
+        {
+          "event_id": "event-fc79ed0ff9a78096d01e",
+          "field": "activity_proxy",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 10,
+          "received_s": 10,
+          "source_id": "activity-review",
+          "source_kind": "SIM_RESPONDER",
+          "value": "LOW"
+        },
+        {
+          "event_id": "event-1499bc9747b1de2e6d28",
+          "field": "detector_integrity",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 10,
+          "received_s": 13,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "NORMAL"
+        },
+        {
+          "event_id": "event-a6063621948167090915",
+          "field": "activity_proxy",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 10,
+          "received_s": 13,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "LOW"
+        },
+        {
+          "event_id": "event-3209ac305f00e72c348d",
+          "field": "power_state",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 20,
+          "received_s": 20,
+          "source_id": "panel-i",
+          "source_kind": "PANEL",
+          "value": "REPORTED_ENERGIZED"
+        },
+        {
+          "event_id": "event-64e050afe62601b16da2",
+          "field": "cause",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 20,
+          "received_s": 20,
+          "source_id": "office-b",
+          "source_kind": "MANUAL",
+          "value": "alternative ignition hypothesis"
+        },
+        {
+          "event_id": "event-fe46ea9924aef4a84714",
+          "field": "suppression_status",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 20,
+          "received_s": 20,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "UNAVAILABLE"
+        },
+        {
+          "event_id": "event-922e9dd526ef4ac7e2d6",
+          "field": "detector_integrity",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 20,
+          "received_s": 23,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "FAULT"
+        },
+        {
+          "event_id": "event-c22e913e3f85b2e3d3af",
+          "field": "suppression_status",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 30,
+          "received_s": 30,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "UNAVAILABLE"
+        },
+        {
+          "event_id": "event-cede0bf7a47005951e2d",
+          "field": "power_state",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 30,
+          "received_s": 30,
+          "source_id": "responder-i",
+          "source_kind": "SIM_RESPONDER",
+          "value": "REPORTED_ISOLATED"
+        },
+        {
+          "event_id": "event-64ab40d78e72fc178e6d",
+          "field": "detector_integrity",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 30,
+          "received_s": 32,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "FAULT"
+        },
+        {
+          "event_id": "event-2dbda8ff6e88d6626733",
+          "field": "material_report",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 40,
+          "received_s": 40,
+          "source_id": "responder-i",
+          "source_kind": "SIM_RESPONDER",
+          "value": "burning material not verified"
+        },
+        {
+          "event_id": "event-44ce5c5ecdb39d22a286",
+          "field": "power_state",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 40,
+          "received_s": 40,
+          "source_id": "panel-i",
+          "source_kind": "PANEL",
+          "value": "REPORTED_ISOLATED"
+        },
+        {
+          "event_id": "event-73208e21dd5711ceaea2",
+          "field": "suppression_status",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 40,
+          "received_s": 40,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "UNAVAILABLE"
+        },
+        {
+          "event_id": "event-bf3c3ccc813a406845ac",
+          "field": "activity_proxy",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 40,
+          "received_s": 40,
+          "source_id": "activity-review",
+          "source_kind": "SIM_RESPONDER",
+          "value": "HIGH"
+        },
+        {
+          "event_id": "event-4ee9c46b5e2ae042eed4",
+          "field": "activity_proxy",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 40,
+          "received_s": 43,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "HIGH"
+        },
+        {
+          "event_id": "event-9a993371073d1e2a769a",
+          "field": "detector_integrity",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 40,
+          "received_s": 43,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "NORMAL"
+        },
+        {
+          "event_id": "event-addc61cd400a62a69223",
+          "field": "suppression_status",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 50,
+          "received_s": 50,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "UNAVAILABLE"
+        },
+        {
+          "event_id": "event-633584edb1c8ad6993f0",
+          "field": "activity_proxy",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 50,
+          "received_s": 53,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "HIGH"
+        },
+        {
+          "event_id": "event-a88d86164471575dee27",
+          "field": "detector_integrity",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 50,
+          "received_s": 53,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "NORMAL"
+        },
+        {
+          "event_id": "event-087a3f121cc92e88dc36",
+          "field": "suppression_status",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 60,
+          "received_s": 60,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "UNAVAILABLE"
+        },
+        {
+          "event_id": "event-e8656452da35e1b3f853",
+          "field": "activity_proxy",
+          "incident_id": "case-d7027de4ca0bb280",
+          "occurred_s": 60,
+          "received_s": 60,
+          "source_id": "activity-review",
+          "source_kind": "SIM_RESPONDER",
+          "value": "HIGH"
+        }
+      ],
+      "id": "it-park",
+      "samples": [
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "detector_integrity": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "occupancy_report": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-50fad87378b7a2dce6df"
+              ],
+              "status": "REPORTED",
+              "value": "UNAVAILABLE"
+            },
+            "water_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            }
+          },
+          "observation_count": 2,
+          "recommendation": {
+            "reason": "Location unknown, stale or contradictory",
+            "selected": null,
+            "status": "REVIEW_REQUIRED"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "NEEDS_REVIEW",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NEEDS_REVIEW",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 2,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [],
+            "status": "UNKNOWN",
+            "value": null
+          },
+          "sim_s": 0
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-a0f5a1652d57173b005c",
+                "event-fc79ed0ff9a78096d01e"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "LOW"
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [
+                "event-c37cb76347d85c9089bc"
+              ],
+              "status": "SUSPECTED",
+              "value": "suspected equipment fault"
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-3eb7c5d3edd9cf62ffae"
+              ],
+              "status": "REPORTED",
+              "value": "I-02-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-1aee90c2dd3039b507e7"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [
+                "event-4d182f407fc1c18419ae"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-754630deadbdb4ac7dfa"
+              ],
+              "status": "REPORTED",
+              "value": "UNAVAILABLE"
+            },
+            "water_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            }
+          },
+          "observation_count": 21,
+          "recommendation": {
+            "reason": "Minimum eligible simulated ETA (travel + turnout)",
+            "selected": {
+              "eligible": true,
+              "eta_s": 5,
+              "path": [
+                "station-c",
+                "building"
+              ],
+              "reason": "Available, ready, compatible and reachable",
+              "travel_s": 5,
+              "unit_id": "SIM-04"
+            },
+            "status": "ELIGIBLE"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-4d182f407fc1c18419ae"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-a0f5a1652d57173b005c",
+                "event-fc79ed0ff9a78096d01e"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NOT_INDICATED",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 22,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-a0f5a1652d57173b005c",
+              "event-fc79ed0ff9a78096d01e"
+            ],
+            "status": "INFERRED",
+            "value": "LOW reported ordinal activity; physical severity unknown"
+          },
+          "sim_s": 10
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-a6063621948167090915",
+                "event-fc79ed0ff9a78096d01e"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "LOW"
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [
+                "event-64e050afe62601b16da2",
+                "event-c37cb76347d85c9089bc"
+              ],
+              "status": "CONTRADICTED",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-3eb7c5d3edd9cf62ffae"
+              ],
+              "status": "REPORTED",
+              "value": "I-02-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-1499bc9747b1de2e6d28"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [
+                "event-4d182f407fc1c18419ae"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [
+                "event-3209ac305f00e72c348d"
+              ],
+              "status": "REPORTED",
+              "value": "REPORTED_ENERGIZED"
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-fe46ea9924aef4a84714"
+              ],
+              "status": "REPORTED",
+              "value": "UNAVAILABLE"
+            },
+            "water_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            }
+          },
+          "observation_count": 26,
+          "recommendation": {
+            "reason": "Minimum eligible simulated ETA (travel + turnout)",
+            "selected": {
+              "eligible": true,
+              "eta_s": 5,
+              "path": [
+                "station-c",
+                "building"
+              ],
+              "reason": "Available, ready, compatible and reachable",
+              "travel_s": 5,
+              "unit_id": "SIM-04"
+            },
+            "status": "ELIGIBLE"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-4d182f407fc1c18419ae"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-a6063621948167090915",
+                "event-fc79ed0ff9a78096d01e"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NOT_INDICATED",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 28,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-a6063621948167090915",
+              "event-fc79ed0ff9a78096d01e"
+            ],
+            "status": "INFERRED",
+            "value": "LOW reported ordinal activity; physical severity unknown"
+          },
+          "sim_s": 20
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-a6063621948167090915",
+                "event-fc79ed0ff9a78096d01e",
+                "event-922e9dd526ef4ac7e2d6"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "LOW"
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [
+                "event-64e050afe62601b16da2",
+                "event-c37cb76347d85c9089bc"
+              ],
+              "status": "CONTRADICTED",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-3eb7c5d3edd9cf62ffae"
+              ],
+              "status": "REPORTED",
+              "value": "I-02-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-922e9dd526ef4ac7e2d6"
+              ],
+              "status": "REPORTED",
+              "value": "FAULT"
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [
+                "event-4d182f407fc1c18419ae"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [
+                "event-3209ac305f00e72c348d",
+                "event-cede0bf7a47005951e2d"
+              ],
+              "status": "CONTRADICTED",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-c22e913e3f85b2e3d3af"
+              ],
+              "status": "REPORTED",
+              "value": "UNAVAILABLE"
+            },
+            "water_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            }
+          },
+          "observation_count": 29,
+          "recommendation": {
+            "reason": "Minimum eligible simulated ETA (travel + turnout)",
+            "selected": {
+              "eligible": true,
+              "eta_s": 5,
+              "path": [
+                "station-c",
+                "building"
+              ],
+              "reason": "Available, ready, compatible and reachable",
+              "travel_s": 5,
+              "unit_id": "SIM-04"
+            },
+            "status": "ELIGIBLE"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-4d182f407fc1c18419ae"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-a6063621948167090915",
+                "event-fc79ed0ff9a78096d01e",
+                "event-922e9dd526ef4ac7e2d6"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NOT_INDICATED",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 32,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-a6063621948167090915",
+              "event-fc79ed0ff9a78096d01e",
+              "event-922e9dd526ef4ac7e2d6"
+            ],
+            "status": "INFERRED",
+            "value": "LOW reported ordinal activity; physical severity unknown"
+          },
+          "sim_s": 30
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-a6063621948167090915",
+                "event-bf3c3ccc813a406845ac"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "HIGH"
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [
+                "event-64e050afe62601b16da2",
+                "event-c37cb76347d85c9089bc"
+              ],
+              "status": "SUSPECTED",
+              "value": "alternative ignition hypothesis"
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-3eb7c5d3edd9cf62ffae"
+              ],
+              "status": "REPORTED",
+              "value": "I-02-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-64ab40d78e72fc178e6d"
+              ],
+              "status": "REPORTED",
+              "value": "FAULT"
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [
+                "event-4d182f407fc1c18419ae"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [
+                "event-44ce5c5ecdb39d22a286",
+                "event-cede0bf7a47005951e2d"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "REPORTED_ISOLATED"
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-73208e21dd5711ceaea2"
+              ],
+              "status": "REPORTED",
+              "value": "UNAVAILABLE"
+            },
+            "water_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            }
+          },
+          "observation_count": 34,
+          "recommendation": {
+            "reason": "Minimum eligible simulated ETA (travel + turnout)",
+            "selected": {
+              "eligible": true,
+              "eta_s": 37,
+              "path": [
+                "station-b",
+                "junction",
+                "building"
+              ],
+              "reason": "Available, ready, compatible and reachable",
+              "travel_s": 32,
+              "unit_id": "SIM-02"
+            },
+            "status": "ELIGIBLE"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-4d182f407fc1c18419ae"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-a6063621948167090915",
+                "event-bf3c3ccc813a406845ac"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "CONFIRMED",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 38,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-a6063621948167090915",
+              "event-bf3c3ccc813a406845ac"
+            ],
+            "status": "INFERRED",
+            "value": "HIGH reported ordinal activity; physical severity unknown"
+          },
+          "sim_s": 40
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-4ee9c46b5e2ae042eed4",
+                "event-bf3c3ccc813a406845ac"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "HIGH"
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [
+                "event-64e050afe62601b16da2",
+                "event-c37cb76347d85c9089bc"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-3eb7c5d3edd9cf62ffae"
+              ],
+              "status": "REPORTED",
+              "value": "I-02-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-9a993371073d1e2a769a"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [
+                "event-4d182f407fc1c18419ae"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [
+                "event-44ce5c5ecdb39d22a286",
+                "event-cede0bf7a47005951e2d"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "REPORTED_ISOLATED"
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-addc61cd400a62a69223"
+              ],
+              "status": "REPORTED",
+              "value": "UNAVAILABLE"
+            },
+            "water_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            }
+          },
+          "observation_count": 37,
+          "recommendation": {
+            "reason": "Minimum eligible simulated ETA (travel + turnout)",
+            "selected": {
+              "eligible": true,
+              "eta_s": 37,
+              "path": [
+                "station-b",
+                "junction",
+                "building"
+              ],
+              "reason": "Available, ready, compatible and reachable",
+              "travel_s": 32,
+              "unit_id": "SIM-02"
+            },
+            "status": "ELIGIBLE"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-4d182f407fc1c18419ae"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-4ee9c46b5e2ae042eed4",
+                "event-bf3c3ccc813a406845ac"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "CONFIRMED",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 42,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-4ee9c46b5e2ae042eed4",
+              "event-bf3c3ccc813a406845ac"
+            ],
+            "status": "INFERRED",
+            "value": "HIGH reported ordinal activity; physical severity unknown"
+          },
+          "sim_s": 50
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-633584edb1c8ad6993f0",
+                "event-e8656452da35e1b3f853"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "HIGH"
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [
+                "event-64e050afe62601b16da2",
+                "event-c37cb76347d85c9089bc"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-3eb7c5d3edd9cf62ffae"
+              ],
+              "status": "REPORTED",
+              "value": "I-02-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-a88d86164471575dee27"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [
+                "event-4d182f407fc1c18419ae"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [
+                "event-44ce5c5ecdb39d22a286",
+                "event-cede0bf7a47005951e2d"
+              ],
+              "status": "REPORTED",
+              "value": "REPORTED_ISOLATED"
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-087a3f121cc92e88dc36"
+              ],
+              "status": "REPORTED",
+              "value": "UNAVAILABLE"
+            },
+            "water_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            }
+          },
+          "observation_count": 41,
+          "recommendation": {
+            "reason": "Minimum eligible simulated ETA (travel + turnout)",
+            "selected": {
+              "eligible": true,
+              "eta_s": 37,
+              "path": [
+                "station-b",
+                "junction",
+                "building"
+              ],
+              "reason": "Available, ready, compatible and reachable",
+              "travel_s": 32,
+              "unit_id": "SIM-02"
+            },
+            "status": "ELIGIBLE"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-4d182f407fc1c18419ae"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-633584edb1c8ad6993f0",
+                "event-e8656452da35e1b3f853"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "CONFIRMED",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 47,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-633584edb1c8ad6993f0",
+              "event-e8656452da35e1b3f853"
+            ],
+            "status": "INFERRED",
+            "value": "HIGH reported ordinal activity; physical severity unknown"
+          },
+          "sim_s": 60
+        }
+      ]
+    },
+    {
+      "admitted_observation_journal": [
+        {
+          "event_id": "event-c4d90935c2ae7c2f2a67",
+          "field": "alarm",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 0,
+          "received_s": 0,
+          "source_id": "initial-report",
+          "source_kind": "MANUAL",
+          "value": true
+        },
+        {
+          "event_id": "event-d53f0d9b8ecfb9dbb49a",
+          "field": "suppression_status",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 0,
+          "received_s": 0,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "STANDBY"
+        },
+        {
+          "event_id": "event-0670eb1b772443f7d44b",
+          "field": "access",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Reported service entrance; clearance unknown"
+        },
+        {
+          "event_id": "event-1056fab00577f6fc60dc",
+          "field": "length_m",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 7
+        },
+        {
+          "event_id": "event-55cd8eebc38f5852ce3f",
+          "field": "installed_suppression",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Fictional installed system"
+        },
+        {
+          "event_id": "event-6cd38d10ad3b1dd15d66",
+          "field": "incident_floor",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 1
+        },
+        {
+          "event_id": "event-6da6dbac0a0a4b7b6f38",
+          "field": "height_m",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 3
+        },
+        {
+          "event_id": "event-816cbe4e04dc6a91adcf",
+          "field": "width_m",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 4
+        },
+        {
+          "event_id": "event-81b47b42118287e11030",
+          "field": "installed_detection",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Fictional detector network"
+        },
+        {
+          "event_id": "event-9a678de26ab93c63d532",
+          "field": "location",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "building"
+        },
+        {
+          "event_id": "event-a27005bad29964a75f3d",
+          "field": "compartment",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "K-01-A"
+        },
+        {
+          "event_id": "event-bcbce6e44f1e3b798aa3",
+          "field": "building_use",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Commercial kitchen"
+        },
+        {
+          "event_id": "event-da75e325e7c3061de6e1",
+          "field": "floor_count",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 2
+        },
+        {
+          "event_id": "event-f0cc16d9e234c0b35042",
+          "field": "building_name",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Fictional Kitchen K"
+        },
+        {
+          "event_id": "event-9ef9395e1e68dc1ae277",
+          "field": "alarm",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 0,
+          "received_s": 3,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": true
+        },
+        {
+          "event_id": "event-293ecc9d31c6113d1987",
+          "field": "detector_integrity",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 0,
+          "received_s": 3,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "NORMAL"
+        },
+        {
+          "event_id": "event-2f0e29f52776e9e16fa7",
+          "field": "activity_proxy",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 0,
+          "received_s": 3,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "LOW"
+        },
+        {
+          "event_id": "event-b4c7d21a13c2b30708d4",
+          "field": "scale",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 10,
+          "received_s": 10,
+          "source_id": "initial-report",
+          "source_kind": "MANUAL",
+          "value": "one reported zone"
+        },
+        {
+          "event_id": "event-b78f0b065eac1e089515",
+          "field": "activity_proxy",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 10,
+          "received_s": 10,
+          "source_id": "activity-review",
+          "source_kind": "SIM_RESPONDER",
+          "value": "ELEVATED"
+        },
+        {
+          "event_id": "event-c6cb5f7f741ef5717991",
+          "field": "suppression_status",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 10,
+          "received_s": 10,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "STANDBY"
+        },
+        {
+          "event_id": "event-fc7cf54598b5553395d4",
+          "field": "cause",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 10,
+          "received_s": 10,
+          "source_id": "staff-k",
+          "source_kind": "MANUAL",
+          "value": "suspected cooking-related incident"
+        },
+        {
+          "event_id": "event-6eddacdb8e83c25d0bae",
+          "field": "activity_proxy",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 10,
+          "received_s": 12,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "ELEVATED"
+        },
+        {
+          "event_id": "event-f683884b076a5fefcdc1",
+          "field": "detector_integrity",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 10,
+          "received_s": 12,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "NORMAL"
+        },
+        {
+          "event_id": "event-181b66a06f5451111ccf",
+          "field": "suppression_status",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 20,
+          "received_s": 20,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "STANDBY"
+        },
+        {
+          "event_id": "event-3a1e2e92d46f456fb044",
+          "field": "material_report",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 20,
+          "received_s": 20,
+          "source_id": "staff-k",
+          "source_kind": "MANUAL",
+          "value": "reported cooking media; unverified"
+        },
+        {
+          "event_id": "event-a0a7553572ab65801b29",
+          "field": "occupancy_report",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 20,
+          "received_s": 20,
+          "source_id": "staff-k",
+          "source_kind": "MANUAL",
+          "value": "Staff presence reported; number unknown"
+        },
+        {
+          "event_id": "event-db46ceb89706e40115d8",
+          "field": "activity_proxy",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 20,
+          "received_s": 20,
+          "source_id": "activity-review",
+          "source_kind": "SIM_RESPONDER",
+          "value": "HIGH"
+        },
+        {
+          "event_id": "event-1b315c269cbc1da0e1bc",
+          "field": "water_status",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 30,
+          "received_s": 30,
+          "source_id": "panel-k",
+          "source_kind": "PANEL",
+          "value": "REPORTED_AVAILABLE"
+        },
+        {
+          "event_id": "event-cba67d1995f318ccf595",
+          "field": "suppression_status",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 30,
+          "received_s": 30,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "ACTIVE"
+        },
+        {
+          "event_id": "event-096388e367eb2da7317f",
+          "field": "activity_proxy",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 40,
+          "received_s": 40,
+          "source_id": "activity-review",
+          "source_kind": "SIM_RESPONDER",
+          "value": "LOW"
+        },
+        {
+          "event_id": "event-6687457c467e7ff9b26c",
+          "field": "suppression_status",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 40,
+          "received_s": 40,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "ACTIVE"
+        },
+        {
+          "event_id": "event-884ff27db4215c638eec",
+          "field": "evacuation_status",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 40,
+          "received_s": 40,
+          "source_id": "responder-k",
+          "source_kind": "SIM_RESPONDER",
+          "value": "REPORTED_IN_PROGRESS"
+        },
+        {
+          "event_id": "event-15515908f2d185dfb800",
+          "field": "activity_proxy",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 40,
+          "received_s": 44,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "LOW"
+        },
+        {
+          "event_id": "event-21ef0d49f495aaa8abb1",
+          "field": "detector_integrity",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 40,
+          "received_s": 44,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "NORMAL"
+        },
+        {
+          "event_id": "event-6b546f154a4e5c7819d8",
+          "field": "suppression_status",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 50,
+          "received_s": 50,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "ACTIVE"
+        },
+        {
+          "event_id": "event-dc327fb8a7484e318170",
+          "field": "detector_integrity",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 50,
+          "received_s": 54,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "NORMAL"
+        },
+        {
+          "event_id": "event-e04524b0ccb210c264e8",
+          "field": "activity_proxy",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 50,
+          "received_s": 54,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "QUIET_PROXY"
+        },
+        {
+          "event_id": "event-4ca0b9001ef6dd8163a3",
+          "field": "activity_proxy",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 60,
+          "received_s": 60,
+          "source_id": "activity-review",
+          "source_kind": "SIM_RESPONDER",
+          "value": "QUIET_PROXY"
+        },
+        {
+          "event_id": "event-a197ab6a13094d301e67",
+          "field": "suppression_status",
+          "incident_id": "case-217cd9ae3e6e1319",
+          "occurred_s": 60,
+          "received_s": 60,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "ACTIVE"
+        }
+      ],
+      "id": "kitchen",
+      "samples": [
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "detector_integrity": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "occupancy_report": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-d53f0d9b8ecfb9dbb49a"
+              ],
+              "status": "REPORTED",
+              "value": "STANDBY"
+            },
+            "water_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            }
+          },
+          "observation_count": 2,
+          "recommendation": {
+            "reason": "Location unknown, stale or contradictory",
+            "selected": null,
+            "status": "REVIEW_REQUIRED"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "NEEDS_REVIEW",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NEEDS_REVIEW",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 2,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [],
+            "status": "UNKNOWN",
+            "value": null
+          },
+          "sim_s": 0
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-2f0e29f52776e9e16fa7",
+                "event-b78f0b065eac1e089515"
+              ],
+              "status": "CONTRADICTED",
+              "value": null
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [
+                "event-fc7cf54598b5553395d4"
+              ],
+              "status": "SUSPECTED",
+              "value": "suspected cooking-related incident"
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-a27005bad29964a75f3d"
+              ],
+              "status": "REPORTED",
+              "value": "K-01-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-293ecc9d31c6113d1987"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [
+                "event-9a678de26ab93c63d532"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-c6cb5f7f741ef5717991"
+              ],
+              "status": "REPORTED",
+              "value": "STANDBY"
+            },
+            "water_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            }
+          },
+          "observation_count": 21,
+          "recommendation": {
+            "reason": "Fictional capability requirement needs evidence or simulated responder verification",
+            "selected": null,
+            "status": "REVIEW_REQUIRED"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-9a678de26ab93c63d532"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-2f0e29f52776e9e16fa7",
+                "event-b78f0b065eac1e089515"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NEEDS_REVIEW",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 22,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-2f0e29f52776e9e16fa7",
+              "event-b78f0b065eac1e089515"
+            ],
+            "status": "UNKNOWN",
+            "value": null
+          },
+          "sim_s": 10
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-6eddacdb8e83c25d0bae",
+                "event-db46ceb89706e40115d8"
+              ],
+              "status": "CONTRADICTED",
+              "value": null
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [
+                "event-fc7cf54598b5553395d4"
+              ],
+              "status": "SUSPECTED",
+              "value": "suspected cooking-related incident"
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-a27005bad29964a75f3d"
+              ],
+              "status": "REPORTED",
+              "value": "K-01-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-f683884b076a5fefcdc1"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [
+                "event-9a678de26ab93c63d532"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [
+                "event-a0a7553572ab65801b29"
+              ],
+              "status": "REPORTED",
+              "value": "Staff presence reported; number unknown"
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-181b66a06f5451111ccf"
+              ],
+              "status": "REPORTED",
+              "value": "STANDBY"
+            },
+            "water_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            }
+          },
+          "observation_count": 27,
+          "recommendation": {
+            "reason": "Fictional capability requirement needs evidence or simulated responder verification",
+            "selected": null,
+            "status": "REVIEW_REQUIRED"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-9a678de26ab93c63d532"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-6eddacdb8e83c25d0bae",
+                "event-db46ceb89706e40115d8"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NEEDS_REVIEW",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 29,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-6eddacdb8e83c25d0bae",
+              "event-db46ceb89706e40115d8"
+            ],
+            "status": "UNKNOWN",
+            "value": null
+          },
+          "sim_s": 20
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-6eddacdb8e83c25d0bae",
+                "event-db46ceb89706e40115d8"
+              ],
+              "status": "CONTRADICTED",
+              "value": null
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [
+                "event-fc7cf54598b5553395d4"
+              ],
+              "status": "SUSPECTED",
+              "value": "suspected cooking-related incident"
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-a27005bad29964a75f3d"
+              ],
+              "status": "REPORTED",
+              "value": "K-01-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-f683884b076a5fefcdc1"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [
+                "event-9a678de26ab93c63d532"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [
+                "event-a0a7553572ab65801b29"
+              ],
+              "status": "REPORTED",
+              "value": "Staff presence reported; number unknown"
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-cba67d1995f318ccf595"
+              ],
+              "status": "REPORTED",
+              "value": "ACTIVE"
+            },
+            "water_status": {
+              "evidence_ids": [
+                "event-1b315c269cbc1da0e1bc"
+              ],
+              "status": "REPORTED",
+              "value": "REPORTED_AVAILABLE"
+            }
+          },
+          "observation_count": 29,
+          "recommendation": {
+            "reason": "Fictional capability requirement needs evidence or simulated responder verification",
+            "selected": null,
+            "status": "REVIEW_REQUIRED"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-9a678de26ab93c63d532"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-6eddacdb8e83c25d0bae",
+                "event-db46ceb89706e40115d8"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NEEDS_REVIEW",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 32,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-6eddacdb8e83c25d0bae",
+              "event-db46ceb89706e40115d8"
+            ],
+            "status": "UNKNOWN",
+            "value": null
+          },
+          "sim_s": 30
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-096388e367eb2da7317f",
+                "event-6eddacdb8e83c25d0bae"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "LOW"
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [
+                "event-fc7cf54598b5553395d4"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-a27005bad29964a75f3d"
+              ],
+              "status": "REPORTED",
+              "value": "K-01-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-f683884b076a5fefcdc1"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "evacuation_status": {
+              "evidence_ids": [
+                "event-884ff27db4215c638eec"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "REPORTED_IN_PROGRESS"
+            },
+            "hazard": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [
+                "event-9a678de26ab93c63d532"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [
+                "event-a0a7553572ab65801b29"
+              ],
+              "status": "REPORTED",
+              "value": "Staff presence reported; number unknown"
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-6687457c467e7ff9b26c"
+              ],
+              "status": "REPORTED",
+              "value": "ACTIVE"
+            },
+            "water_status": {
+              "evidence_ids": [
+                "event-1b315c269cbc1da0e1bc"
+              ],
+              "status": "REPORTED",
+              "value": "REPORTED_AVAILABLE"
+            }
+          },
+          "observation_count": 32,
+          "recommendation": {
+            "reason": "Minimum eligible simulated ETA (travel + turnout)",
+            "selected": {
+              "eligible": true,
+              "eta_s": 5,
+              "path": [
+                "station-c",
+                "building"
+              ],
+              "reason": "Available, ready, compatible and reachable",
+              "travel_s": 5,
+              "unit_id": "SIM-04"
+            },
+            "status": "ELIGIBLE"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-9a678de26ab93c63d532"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-096388e367eb2da7317f",
+                "event-6eddacdb8e83c25d0bae"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NOT_INDICATED",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 36,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-096388e367eb2da7317f",
+              "event-6eddacdb8e83c25d0bae"
+            ],
+            "status": "INFERRED",
+            "value": "LOW reported ordinal activity; physical severity unknown"
+          },
+          "sim_s": 40
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-096388e367eb2da7317f",
+                "event-15515908f2d185dfb800"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "LOW"
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [
+                "event-fc7cf54598b5553395d4"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-a27005bad29964a75f3d"
+              ],
+              "status": "REPORTED",
+              "value": "K-01-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-21ef0d49f495aaa8abb1"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [
+                "event-884ff27db4215c638eec"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "REPORTED_IN_PROGRESS"
+            },
+            "hazard": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [
+                "event-9a678de26ab93c63d532"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [
+                "event-a0a7553572ab65801b29"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-6b546f154a4e5c7819d8"
+              ],
+              "status": "REPORTED",
+              "value": "ACTIVE"
+            },
+            "water_status": {
+              "evidence_ids": [
+                "event-1b315c269cbc1da0e1bc"
+              ],
+              "status": "REPORTED",
+              "value": "REPORTED_AVAILABLE"
+            }
+          },
+          "observation_count": 35,
+          "recommendation": {
+            "reason": "Minimum eligible simulated ETA (travel + turnout)",
+            "selected": {
+              "eligible": true,
+              "eta_s": 5,
+              "path": [
+                "station-c",
+                "building"
+              ],
+              "reason": "Available, ready, compatible and reachable",
+              "travel_s": 5,
+              "unit_id": "SIM-04"
+            },
+            "status": "ELIGIBLE"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-9a678de26ab93c63d532"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-096388e367eb2da7317f",
+                "event-15515908f2d185dfb800"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NOT_INDICATED",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 40,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-096388e367eb2da7317f",
+              "event-15515908f2d185dfb800"
+            ],
+            "status": "INFERRED",
+            "value": "LOW reported ordinal activity; physical severity unknown"
+          },
+          "sim_s": 50
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-4ca0b9001ef6dd8163a3",
+                "event-e04524b0ccb210c264e8"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "QUIET_PROXY"
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [
+                "event-fc7cf54598b5553395d4"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-a27005bad29964a75f3d"
+              ],
+              "status": "REPORTED",
+              "value": "K-01-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-dc327fb8a7484e318170"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [
+                "event-884ff27db4215c638eec"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "REPORTED_IN_PROGRESS"
+            },
+            "hazard": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [
+                "event-9a678de26ab93c63d532"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [
+                "event-a0a7553572ab65801b29"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-a197ab6a13094d301e67"
+              ],
+              "status": "REPORTED",
+              "value": "ACTIVE"
+            },
+            "water_status": {
+              "evidence_ids": [
+                "event-1b315c269cbc1da0e1bc"
+              ],
+              "status": "STALE",
+              "value": null
+            }
+          },
+          "observation_count": 39,
+          "recommendation": {
+            "reason": "Minimum eligible simulated ETA (travel + turnout)",
+            "selected": {
+              "eligible": true,
+              "eta_s": 5,
+              "path": [
+                "station-c",
+                "building"
+              ],
+              "reason": "Available, ready, compatible and reachable",
+              "travel_s": 5,
+              "unit_id": "SIM-04"
+            },
+            "status": "ELIGIBLE"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-9a678de26ab93c63d532"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-4ca0b9001ef6dd8163a3",
+                "event-e04524b0ccb210c264e8"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NOT_INDICATED",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 45,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-4ca0b9001ef6dd8163a3",
+              "event-e04524b0ccb210c264e8"
+            ],
+            "status": "INFERRED",
+            "value": "QUIET_PROXY reported ordinal activity; physical severity unknown"
+          },
+          "sim_s": 60
+        }
+      ]
+    },
+    {
+      "admitted_observation_journal": [
+        {
+          "event_id": "event-aa94b774afd13fc47a9a",
+          "field": "alarm",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 0,
+          "received_s": 0,
+          "source_id": "initial-report",
+          "source_kind": "MANUAL",
+          "value": true
+        },
+        {
+          "event_id": "event-0e54c06eb9eb2ff8f465",
+          "field": "suppression_status",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 0,
+          "received_s": 0,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "UNAVAILABLE"
+        },
+        {
+          "event_id": "event-0b74fc62812f254f8cdf",
+          "field": "location",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "building"
+        },
+        {
+          "event_id": "event-20cbc2eab00eb39b3983",
+          "field": "floor_count",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 1
+        },
+        {
+          "event_id": "event-32696eb4c64398c96293",
+          "field": "height_m",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 6
+        },
+        {
+          "event_id": "event-5b81e63898d524891526",
+          "field": "width_m",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 12
+        },
+        {
+          "event_id": "event-5cb694e5390d0b7aaea8",
+          "field": "compartment",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "W-01-A"
+        },
+        {
+          "event_id": "event-6a83cbe079cf91e2f508",
+          "field": "access",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Reported loading access; clearance unknown"
+        },
+        {
+          "event_id": "event-93256fcbfa12c18140aa",
+          "field": "building_use",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Storage / industrial"
+        },
+        {
+          "event_id": "event-ad2b398b49a9b7f35324",
+          "field": "installed_suppression",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Fictional system; operability unknown"
+        },
+        {
+          "event_id": "event-b3fd0e889560024334ae",
+          "field": "building_name",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Fictional Storage W"
+        },
+        {
+          "event_id": "event-bbaefe4649d17307a6d6",
+          "field": "length_m",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 20
+        },
+        {
+          "event_id": "event-df7e36504f5021795ebc",
+          "field": "installed_detection",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": "Fictional detector network"
+        },
+        {
+          "event_id": "event-e9951ad0b8ca3361d796",
+          "field": "incident_floor",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 1,
+          "received_s": 1,
+          "source_id": "building-preplan",
+          "source_kind": "PREPLAN",
+          "value": 1
+        },
+        {
+          "event_id": "event-6d7b5484685e28470a76",
+          "field": "alarm",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 0,
+          "received_s": 3,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": true
+        },
+        {
+          "event_id": "event-34a7236ffe15f8b36a57",
+          "field": "activity_proxy",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 0,
+          "received_s": 3,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "LOW"
+        },
+        {
+          "event_id": "event-dfccad86c822dea8a5a7",
+          "field": "detector_integrity",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 0,
+          "received_s": 3,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "NORMAL"
+        },
+        {
+          "event_id": "event-06bb20f01f076aa7db30",
+          "field": "hazard",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 10,
+          "received_s": 10,
+          "source_id": "staff-w",
+          "source_kind": "MANUAL",
+          "value": "Stored inventory composition unknown"
+        },
+        {
+          "event_id": "event-30dbc4563a06568c9c43",
+          "field": "scale",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 10,
+          "received_s": 10,
+          "source_id": "initial-report",
+          "source_kind": "MANUAL",
+          "value": "one reported zone"
+        },
+        {
+          "event_id": "event-570b9a19e388b6f201b6",
+          "field": "suppression_status",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 10,
+          "received_s": 10,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "UNAVAILABLE"
+        },
+        {
+          "event_id": "event-a61b868e7d49641c7fb7",
+          "field": "activity_proxy",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 10,
+          "received_s": 10,
+          "source_id": "activity-review",
+          "source_kind": "SIM_RESPONDER",
+          "value": "LOW"
+        },
+        {
+          "event_id": "event-149f47d16b0556462550",
+          "field": "activity_proxy",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 10,
+          "received_s": 13,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "LOW"
+        },
+        {
+          "event_id": "event-20ffba915209adcce0d6",
+          "field": "detector_integrity",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 10,
+          "received_s": 13,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "NORMAL"
+        },
+        {
+          "event_id": "event-30b127c7d6d07170c700",
+          "field": "activity_proxy",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 20,
+          "received_s": 20,
+          "source_id": "activity-review",
+          "source_kind": "SIM_RESPONDER",
+          "value": "ELEVATED"
+        },
+        {
+          "event_id": "event-b9d03b3cd28b6f2b5de4",
+          "field": "suppression_status",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 20,
+          "received_s": 20,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "UNAVAILABLE"
+        },
+        {
+          "event_id": "event-bcf7f01f0a220db8d8e7",
+          "field": "water_status",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 20,
+          "received_s": 20,
+          "source_id": "panel-w",
+          "source_kind": "PANEL",
+          "value": "REPORTED_UNAVAILABLE"
+        },
+        {
+          "event_id": "event-0e163704984fca6bc321",
+          "field": "activity_proxy",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 20,
+          "received_s": 24,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "ELEVATED"
+        },
+        {
+          "event_id": "event-fc71f487ad7b692891b9",
+          "field": "detector_integrity",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 20,
+          "received_s": 24,
+          "source_id": "detector-a",
+          "source_kind": "DETECTOR",
+          "value": "NORMAL"
+        },
+        {
+          "event_id": "event-aeea57eb6584e5238afe",
+          "field": "suppression_status",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 30,
+          "received_s": 30,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "UNAVAILABLE"
+        },
+        {
+          "event_id": "event-c636af6cf64b14ed98f3",
+          "field": "occupancy_report",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 30,
+          "received_s": 30,
+          "source_id": "staff-w",
+          "source_kind": "MANUAL",
+          "value": "Shift occupancy not verified"
+        },
+        {
+          "event_id": "event-a9514ffbd6da10864a44",
+          "field": "hazard",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 40,
+          "received_s": 40,
+          "source_id": "staff-w",
+          "source_kind": "MANUAL",
+          "value": "Inventory and access clearance remain unverified"
+        },
+        {
+          "event_id": "event-d767aeab2afb31c082de",
+          "field": "suppression_status",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 40,
+          "received_s": 40,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "UNAVAILABLE"
+        },
+        {
+          "event_id": "event-40272ad290a20630b915",
+          "field": "suppression_status",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 50,
+          "received_s": 50,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "UNAVAILABLE"
+        },
+        {
+          "event_id": "event-25cff10eb8d153771460",
+          "field": "suppression_status",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 60,
+          "received_s": 60,
+          "source_id": "protection-panel",
+          "source_kind": "PANEL",
+          "value": "UNAVAILABLE"
+        },
+        {
+          "event_id": "event-f50b60af5599b0d13faa",
+          "field": "activity_proxy",
+          "incident_id": "case-e5d879e6e94e2105",
+          "occurred_s": 60,
+          "received_s": 60,
+          "source_id": "activity-review",
+          "source_kind": "SIM_RESPONDER",
+          "value": "HIGH"
+        }
+      ],
+      "id": "warehouse",
+      "samples": [
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "detector_integrity": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "location": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "occupancy_report": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-0e54c06eb9eb2ff8f465"
+              ],
+              "status": "REPORTED",
+              "value": "UNAVAILABLE"
+            },
+            "water_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            }
+          },
+          "observation_count": 2,
+          "recommendation": {
+            "reason": "Location unknown, stale or contradictory",
+            "selected": null,
+            "status": "REVIEW_REQUIRED"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "NEEDS_REVIEW",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NEEDS_REVIEW",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 2,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [],
+            "status": "UNKNOWN",
+            "value": null
+          },
+          "sim_s": 0
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-34a7236ffe15f8b36a57",
+                "event-a61b868e7d49641c7fb7"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "LOW"
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-5cb694e5390d0b7aaea8"
+              ],
+              "status": "REPORTED",
+              "value": "W-01-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-dfccad86c822dea8a5a7"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [
+                "event-06bb20f01f076aa7db30"
+              ],
+              "status": "REPORTED",
+              "value": "Stored inventory composition unknown"
+            },
+            "location": {
+              "evidence_ids": [
+                "event-0b74fc62812f254f8cdf"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-570b9a19e388b6f201b6"
+              ],
+              "status": "REPORTED",
+              "value": "UNAVAILABLE"
+            },
+            "water_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            }
+          },
+          "observation_count": 21,
+          "recommendation": {
+            "reason": "Minimum eligible simulated ETA (travel + turnout)",
+            "selected": {
+              "eligible": true,
+              "eta_s": 5,
+              "path": [
+                "station-c",
+                "building"
+              ],
+              "reason": "Available, ready, compatible and reachable",
+              "travel_s": 5,
+              "unit_id": "SIM-04"
+            },
+            "status": "ELIGIBLE"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-0b74fc62812f254f8cdf"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-34a7236ffe15f8b36a57",
+                "event-a61b868e7d49641c7fb7"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NOT_INDICATED",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 22,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-34a7236ffe15f8b36a57",
+              "event-a61b868e7d49641c7fb7"
+            ],
+            "status": "INFERRED",
+            "value": "LOW reported ordinal activity; physical severity unknown"
+          },
+          "sim_s": 10
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-149f47d16b0556462550",
+                "event-30b127c7d6d07170c700"
+              ],
+              "status": "CONTRADICTED",
+              "value": null
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-5cb694e5390d0b7aaea8"
+              ],
+              "status": "REPORTED",
+              "value": "W-01-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-20ffba915209adcce0d6"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [
+                "event-06bb20f01f076aa7db30"
+              ],
+              "status": "REPORTED",
+              "value": "Stored inventory composition unknown"
+            },
+            "location": {
+              "evidence_ids": [
+                "event-0b74fc62812f254f8cdf"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-b9d03b3cd28b6f2b5de4"
+              ],
+              "status": "REPORTED",
+              "value": "UNAVAILABLE"
+            },
+            "water_status": {
+              "evidence_ids": [
+                "event-bcf7f01f0a220db8d8e7"
+              ],
+              "status": "REPORTED",
+              "value": "REPORTED_UNAVAILABLE"
+            }
+          },
+          "observation_count": 26,
+          "recommendation": {
+            "reason": "Fictional capability requirement needs evidence or simulated responder verification",
+            "selected": null,
+            "status": "REVIEW_REQUIRED"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-0b74fc62812f254f8cdf"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-149f47d16b0556462550",
+                "event-30b127c7d6d07170c700"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NEEDS_REVIEW",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 28,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-149f47d16b0556462550",
+              "event-30b127c7d6d07170c700"
+            ],
+            "status": "UNKNOWN",
+            "value": null
+          },
+          "sim_s": 20
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-0e163704984fca6bc321",
+                "event-30b127c7d6d07170c700"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "ELEVATED"
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-5cb694e5390d0b7aaea8"
+              ],
+              "status": "REPORTED",
+              "value": "W-01-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-fc71f487ad7b692891b9"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [
+                "event-06bb20f01f076aa7db30"
+              ],
+              "status": "REPORTED",
+              "value": "Stored inventory composition unknown"
+            },
+            "location": {
+              "evidence_ids": [
+                "event-0b74fc62812f254f8cdf"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [
+                "event-c636af6cf64b14ed98f3"
+              ],
+              "status": "REPORTED",
+              "value": "Shift occupancy not verified"
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-aeea57eb6584e5238afe"
+              ],
+              "status": "REPORTED",
+              "value": "UNAVAILABLE"
+            },
+            "water_status": {
+              "evidence_ids": [
+                "event-bcf7f01f0a220db8d8e7"
+              ],
+              "status": "REPORTED",
+              "value": "REPORTED_UNAVAILABLE"
+            }
+          },
+          "observation_count": 30,
+          "recommendation": {
+            "reason": "Minimum eligible simulated ETA (travel + turnout)",
+            "selected": {
+              "eligible": true,
+              "eta_s": 5,
+              "path": [
+                "station-c",
+                "building"
+              ],
+              "reason": "Available, ready, compatible and reachable",
+              "travel_s": 5,
+              "unit_id": "SIM-04"
+            },
+            "status": "ELIGIBLE"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-0b74fc62812f254f8cdf"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-0e163704984fca6bc321",
+                "event-30b127c7d6d07170c700"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NOT_INDICATED",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 33,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-0e163704984fca6bc321",
+              "event-30b127c7d6d07170c700"
+            ],
+            "status": "INFERRED",
+            "value": "ELEVATED reported ordinal activity; physical severity unknown"
+          },
+          "sim_s": 30
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-0e163704984fca6bc321",
+                "event-30b127c7d6d07170c700"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "ELEVATED"
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-5cb694e5390d0b7aaea8"
+              ],
+              "status": "REPORTED",
+              "value": "W-01-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-fc71f487ad7b692891b9"
+              ],
+              "status": "REPORTED",
+              "value": "NORMAL"
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [
+                "event-a9514ffbd6da10864a44"
+              ],
+              "status": "REPORTED",
+              "value": "Inventory and access clearance remain unverified"
+            },
+            "location": {
+              "evidence_ids": [
+                "event-0b74fc62812f254f8cdf"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [
+                "event-c636af6cf64b14ed98f3"
+              ],
+              "status": "REPORTED",
+              "value": "Shift occupancy not verified"
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-d767aeab2afb31c082de"
+              ],
+              "status": "REPORTED",
+              "value": "UNAVAILABLE"
+            },
+            "water_status": {
+              "evidence_ids": [
+                "event-bcf7f01f0a220db8d8e7"
+              ],
+              "status": "REPORTED",
+              "value": "REPORTED_UNAVAILABLE"
+            }
+          },
+          "observation_count": 32,
+          "recommendation": {
+            "reason": "Minimum eligible simulated ETA (travel + turnout)",
+            "selected": {
+              "eligible": true,
+              "eta_s": 5,
+              "path": [
+                "station-c",
+                "building"
+              ],
+              "reason": "Available, ready, compatible and reachable",
+              "travel_s": 5,
+              "unit_id": "SIM-04"
+            },
+            "status": "ELIGIBLE"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-0b74fc62812f254f8cdf"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-0e163704984fca6bc321",
+                "event-30b127c7d6d07170c700"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NOT_INDICATED",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 36,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-0e163704984fca6bc321",
+              "event-30b127c7d6d07170c700"
+            ],
+            "status": "INFERRED",
+            "value": "ELEVATED reported ordinal activity; physical severity unknown"
+          },
+          "sim_s": 40
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-0e163704984fca6bc321",
+                "event-30b127c7d6d07170c700"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-5cb694e5390d0b7aaea8"
+              ],
+              "status": "REPORTED",
+              "value": "W-01-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-fc71f487ad7b692891b9"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [
+                "event-a9514ffbd6da10864a44"
+              ],
+              "status": "REPORTED",
+              "value": "Inventory and access clearance remain unverified"
+            },
+            "location": {
+              "evidence_ids": [
+                "event-0b74fc62812f254f8cdf"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [
+                "event-c636af6cf64b14ed98f3"
+              ],
+              "status": "REPORTED",
+              "value": "Shift occupancy not verified"
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-40272ad290a20630b915"
+              ],
+              "status": "REPORTED",
+              "value": "UNAVAILABLE"
+            },
+            "water_status": {
+              "evidence_ids": [
+                "event-bcf7f01f0a220db8d8e7"
+              ],
+              "status": "STALE",
+              "value": null
+            }
+          },
+          "observation_count": 33,
+          "recommendation": {
+            "reason": "Fictional capability requirement needs evidence or simulated responder verification",
+            "selected": null,
+            "status": "REVIEW_REQUIRED"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-0b74fc62812f254f8cdf"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-0e163704984fca6bc321",
+                "event-30b127c7d6d07170c700"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "NEEDS_REVIEW",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 38,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-0e163704984fca6bc321",
+              "event-30b127c7d6d07170c700"
+            ],
+            "status": "UNKNOWN",
+            "value": null
+          },
+          "sim_s": 50
+        },
+        {
+          "assertions": {
+            "activity_proxy": {
+              "evidence_ids": [
+                "event-0e163704984fca6bc321",
+                "event-f50b60af5599b0d13faa"
+              ],
+              "status": "CONFIRMED_BY_SIM_REPORT",
+              "value": "HIGH"
+            },
+            "assistance_count": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "cause": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "compartment": {
+              "evidence_ids": [
+                "event-5cb694e5390d0b7aaea8"
+              ],
+              "status": "REPORTED",
+              "value": "W-01-A"
+            },
+            "detector_integrity": {
+              "evidence_ids": [
+                "event-fc71f487ad7b692891b9"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "evacuation_status": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "hazard": {
+              "evidence_ids": [
+                "event-a9514ffbd6da10864a44"
+              ],
+              "status": "REPORTED",
+              "value": "Inventory and access clearance remain unverified"
+            },
+            "location": {
+              "evidence_ids": [
+                "event-0b74fc62812f254f8cdf"
+              ],
+              "status": "REPORTED",
+              "value": "building"
+            },
+            "occupancy_report": {
+              "evidence_ids": [
+                "event-c636af6cf64b14ed98f3"
+              ],
+              "status": "STALE",
+              "value": null
+            },
+            "power_state": {
+              "evidence_ids": [],
+              "status": "UNKNOWN",
+              "value": null
+            },
+            "suppression_status": {
+              "evidence_ids": [
+                "event-25cff10eb8d153771460"
+              ],
+              "status": "REPORTED",
+              "value": "UNAVAILABLE"
+            },
+            "water_status": {
+              "evidence_ids": [
+                "event-bcf7f01f0a220db8d8e7"
+              ],
+              "status": "STALE",
+              "value": null
+            }
+          },
+          "observation_count": 35,
+          "recommendation": {
+            "reason": "Minimum eligible simulated ETA (travel + turnout)",
+            "selected": {
+              "eligible": true,
+              "eta_s": 37,
+              "path": [
+                "station-b",
+                "junction",
+                "building"
+              ],
+              "reason": "Available, ready, compatible and reachable",
+              "travel_s": 32,
+              "unit_id": "SIM-02"
+            },
+            "status": "ELIGIBLE"
+          },
+          "resource_requirements": [
+            {
+              "evidence_ids": [
+                "event-0b74fc62812f254f8cdf"
+              ],
+              "reason": "Fictional base slot requires a reported routable location",
+              "status": "CONFIRMED",
+              "tag": "CAP_BASE"
+            },
+            {
+              "evidence_ids": [
+                "event-0e163704984fca6bc321",
+                "event-f50b60af5599b0d13faa"
+              ],
+              "reason": "Fictional policy: corroborated HIGH or simulated responder HIGH adds tag; unresolved activity requires review",
+              "status": "CONFIRMED",
+              "tag": "CAP_SUPPORT_A"
+            }
+          ],
+          "revision": 41,
+          "severity_estimate": {
+            "basis": "Admitted ordinal observations only; not a temperature, fire-growth or life-safety prediction",
+            "evidence_ids": [
+              "event-0e163704984fca6bc321",
+              "event-f50b60af5599b0d13faa"
+            ],
+            "status": "INFERRED",
+            "value": "HIGH reported ordinal activity; physical severity unknown"
+          },
+          "sim_s": 60
+        }
+      ]
+    }
+  ],
+  "seed": 42
+}

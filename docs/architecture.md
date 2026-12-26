@@ -92,3 +92,16 @@ Use 400 malformed, 403 role, 404 ID, 409 conflicts, 422 domain/schema validation
 
 ## Technology choices and integration limits
 Use Python core because simulation and optimization tooling, type annotations/dataclasses/Pydantic boundary; FastAPI proposal for typed HTTP. Next.js TypeScript + MapLibre local GeoJSON sources and H3 (canonical backend H3 IDs, frontend displays; optional H3-JS only cross-check; avoid dual authoritative index). Poll a versioned snapshot; SSE/WebSockets optional. Local graph and heap/Dijkstra initially, exact small enumeration with deterministic work budget; OR-Tools later only if measured bottleneck. JSON and in-memory event store in one process; SQLite if needed, not distributed. A single-language TS or Python UI is lower deployment complexity but sacrifices intended ecosystem/typed UI or map UX; reconsider only after dependency spike. See ADRs. No real map API in P0; local schematic graph/map is honest and key-free. CI versions pinned after installation verified. No public deployment without isolation, limits, owner permission and license check.
+
+## Phase 2B implemented extension (ADR-024)
+`progression.py` loads the allowlisted v1 fictional scenario manifest and validates Building geometry and floor counts, computes bounded internal `CompartmentState`, generates immutable `ObservableRun` (delivery DTOs, no ground truth). `Session` owns the sealed delivery schedule; admission is at manual step barrier under RLock, expected revision checked before advance. Reducer v3 only consumes admitted observations and clock/TTL; versioned fictional policy returns explicit requirement statuses and existing Slot; dispatch retains original eligibility/directed Dijkstra/atomic reservation. No new persistence or dependencies. Legacy fixed-clock session remains separate. New dynamic endpoint validates scenario ID, bounded seed and optional replacement session, creates new isolated token (old invalid). No new injected observations; only admitted exact duplicates accepted; dynamic `generate` rejected. Session history summarizes assertion status/value and capability changes, journal/audit retain underlying evidence; do not expose future events or private state. Historical recommendation displays decision revision in UI.
+
+| Implemented contract | Result / behavior |
+|---|---|
+| GET /api/scenarios | Allowlisted ID, label and synthetic provenance only |
+| POST /api/scenario-sessions | scenario_id, seed, optional replace_session_id -> new session ID, initial passport; 201, unknown scenario 422; limit 429 |
+| POST /api/sessions/{id}/step | expected_revision -> updated snapshot; fixed 10s step through horizon, 409 stale or completed |
+| POST /api/sessions/{id}/incidents | legacy ingestion or dynamic admitted duplicate only |
+| existing incident GET/recommend/confirm | evidence-only snapshot, policy, revision-bound reservation; no automatic override |
+
+See docs/phase2b-methodology.md. API and typed UI contracts extended with additive snapshot fields; scope fixed one compartment and one active incident per dynamic run. Legacy test suite preserved. No real infrastructure or H3 integration.

@@ -15,3 +15,5 @@ Actual evidence only, dated as performed. PROJECT.md is a preliminary strategy h
 | Git log | commits, timestamps, diff; use git log --date=iso-strict --format=fuller | Original five commits public; new milestones pending push |
 
 Rubric weights from PROJECT.md, not independently verified contest rules. Record user-supplied rules before submission. For each implementation stage add date, scope/requirement, actual model/effort or unknown, tool use/why, commands+cwd+exit, result/artifact, limitations, changed paths and relevant commit. Reference commits from subsequent records; no self-referential hash or invented commit. Git log remains source of truth.
+
+Phase 2B: [research and parameter model](../docs/phase2b-methodology.md), [actual command results](tests/phase2b-results.txt), [sample projected passports](tests/phase2b-sample-passports.json), [review](reviews/phase2b.md). Phase 2A final public commit/CI verified. Phase 2B actual browser and new CI pending; no fabricated evidence.

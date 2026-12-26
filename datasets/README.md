@@ -1,2 +1,4 @@
 # Dataset and provenance workspace
 No dataset imported. Default synthetic graph, units, preplans, policy and observations. A future versioned manifest records ID, provenance class, source ID/locator, publication and retrieval dates, license/attribution, file hash, field/units, scope, transforms, omissions, uncertainty, reviewer. Real geometry optional after owner/license review; no current station claim, live data, real individuals or restricted layout. Keep fixture provenance distinct from research citation.
+
+Phase 2B: phase2b.json version 1 contains four entirely SYNTHETIC scenario families; no public/real geometry, real people or telemetry. Exact metadata, clocks, event schedules, range rules, external research rationale and limitations in docs/phase2b-methodology.md. phase2a.json unchanged for legacy regression.

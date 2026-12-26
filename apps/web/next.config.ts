@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
+// Override only the loopback port for isolated verification when defaults are occupied.
+const backendPort = Number(process.env.RESQGRID_BACKEND_PORT ?? "8000");
+if (!Number.isInteger(backendPort) || backendPort < 1024 || backendPort > 65535) {
+  throw new Error("Invalid local simulation backend port");
+}
 const config: NextConfig = {
   async rewrites() {
-    return [{source: "/api/:path*", destination: "http://127.0.0.1:8000/api/:path*"}];
+    return [{source: "/api/:path*", destination: `http://127.0.0.1:${backendPort}/api/:path*`}];
   },
 };
 export default config;

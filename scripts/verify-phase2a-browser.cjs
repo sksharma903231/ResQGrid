@@ -14,7 +14,9 @@ async function main() {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
-    const response = await page.goto("http://127.0.0.1:3000/", { waitUntil: "networkidle" });
+    const port = Number(process.env.RESQGRID_WEB_PORT || 3000);
+    assert.ok(Number.isInteger(port) && port >= 1024 && port <= 65535);
+    const response = await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle" });
     assert.equal(response.status(), 200);
     await page.getByText("SIMULATION ONLY", { exact: true }).waitFor();
     await page.getByRole("spinbutton", { name: "Seed" }).fill("42");
@@ -40,7 +42,7 @@ async function main() {
     await page.getByText("Reserved SIM-02", { exact: false }).waitFor();
     await page.getByText("SIMULATED_RESERVATION", { exact: false }).waitFor();
     assert.match(await passport.innerText(), /Revision 7/);
-    const screenshot = path.join(__dirname, "..", "evidence", "browser", "phase2a-confirmed.png");
+    const screenshot = path.join(process.env.RESQGRID_BROWSER_ARTIFACT_DIR || path.join(__dirname, "..", "evidence", "browser"), "phase2a-confirmed.png");
     fs.mkdirSync(path.dirname(screenshot), { recursive: true });
     await page.screenshot({path: screenshot, fullPage: true});
     await page.getByRole("button", { name: "Reset and replay" }).click();

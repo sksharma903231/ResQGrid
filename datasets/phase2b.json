@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "provenance": "SYNTHETIC",
+  "step_s": 10,
+  "horizon_s": 60,
+  "live_ttl_s": 20,
+  "static_ttl_s": 120,
+  "sensor_delay_s": [2, 4],
+  "families": [
+    {
+      "id": "residential", "label": "High-rise residential",
+      "building": {"building_name": "Fictional Tower R", "building_use": "Residential", "floor_count": 18, "incident_floor": 8, "compartment": "R-08-A", "length_m": 6, "width_m": 5, "height_m": 3, "access": "Reported stair access only; current clearance unknown", "installed_detection": "Fictional detector network", "installed_suppression": "Fictional installed system"},
+      "initial_activity": 1, "growth_s": [20, 30], "suppression_s": 50, "suppression_unavailable": false, "fault_s": [], "drop_s": [], "responder_s": [10, 30, 50, 60],
+      "reports": [[10,"MANUAL","occupant-r","cause","unverified appliance issue"],[10,"MANUAL","occupant-r","occupancy_report","Potential occupants; count not verified"],[20,"SIM_RESPONDER","responder-r","evacuation_status","REPORTED_IN_PROGRESS"],[20,"PANEL","panel-r","water_status","REPORTED_AVAILABLE"],[30,"MANUAL","occupant-r","hazard","Access clearance not verified"]]
+    },
+    {
+      "id": "it-park", "label": "IT park electrical incident",
+      "building": {"building_name": "Fictional Office I", "building_use": "Business / IT", "floor_count": 7, "incident_floor": 2, "compartment": "I-02-A", "length_m": 8, "width_m": 5, "height_m": 3, "access": "Reported controlled access; clearance unknown", "installed_detection": "Fictional detector network", "installed_suppression": "Fictional installed system"},
+      "initial_activity": 1, "growth_s": [20, 30], "suppression_s": null, "suppression_unavailable": true, "fault_s": [20, 30], "drop_s": [], "responder_s": [10, 40, 60],
+      "reports": [[10,"MANUAL","office-a","cause","suspected equipment fault"],[20,"MANUAL","office-b","cause","alternative ignition hypothesis"],[20,"PANEL","panel-i","power_state","REPORTED_ENERGIZED"],[30,"SIM_RESPONDER","responder-i","power_state","REPORTED_ISOLATED"],[40,"PANEL","panel-i","power_state","REPORTED_ISOLATED"],[40,"SIM_RESPONDER","responder-i","material_report","burning material not verified"]]
+    },
+    {
+      "id": "kitchen", "label": "Commercial kitchen",
+      "building": {"building_name": "Fictional Kitchen K", "building_use": "Commercial kitchen", "floor_count": 2, "incident_floor": 1, "compartment": "K-01-A", "length_m": 7, "width_m": 4, "height_m": 3, "access": "Reported service entrance; clearance unknown", "installed_detection": "Fictional detector network", "installed_suppression": "Fictional installed system"},
+      "initial_activity": 1, "growth_s": [10, 20], "suppression_s": 30, "suppression_unavailable": false, "fault_s": [], "drop_s": [20, 30], "responder_s": [10, 20, 40, 60],
+      "reports": [[10,"MANUAL","staff-k","cause","suspected cooking-related incident"],[20,"MANUAL","staff-k","material_report","reported cooking media; unverified"],[20,"MANUAL","staff-k","occupancy_report","Staff presence reported; number unknown"],[30,"PANEL","panel-k","water_status","REPORTED_AVAILABLE"],[40,"SIM_RESPONDER","responder-k","evacuation_status","REPORTED_IN_PROGRESS"]]
+    },
+    {
+      "id": "warehouse", "label": "Industrial warehouse",
+      "building": {"building_name": "Fictional Storage W", "building_use": "Storage / industrial", "floor_count": 1, "incident_floor": 1, "compartment": "W-01-A", "length_m": 20, "width_m": 12, "height_m": 6, "access": "Reported loading access; clearance unknown", "installed_detection": "Fictional detector network", "installed_suppression": "Fictional system; operability unknown"},
+      "initial_activity": 1, "growth_s": [20, 30, 40], "suppression_s": null, "suppression_unavailable": true, "fault_s": [], "drop_s": [30, 40, 50], "responder_s": [10, 20, 60],
+      "reports": [[10,"MANUAL","staff-w","hazard","Stored inventory composition unknown"],[20,"PANEL","panel-w","water_status","REPORTED_UNAVAILABLE"],[30,"MANUAL","staff-w","occupancy_report","Shift occupancy not verified"],[40,"MANUAL","staff-w","hazard","Inventory and access clearance remain unverified"]]
+    }
+  ]
+}
