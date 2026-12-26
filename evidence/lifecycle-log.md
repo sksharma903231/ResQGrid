@@ -27,3 +27,5 @@ Owner review and official contest rules/eligibility/deadline; resolve proposed s
 - Stop for owner review; runtime installation/integration, dependency locks, CI and remote push still blocked.
 
 Core milestone commit: d6a28db (verified stdlib domain and fixture; tests recorded above). API/Next/CI scaffolds are separate and unverified. Final integration awaits network access. No remote push.
+
+Post-commit diff inspection found a PowerShell scalar-array substitution error in two documentation status edits (architecture and roadmap). Restored their exact Phase 1 contents from commit 127c848 and applied only intended status changes; preserved history and verified the corrective diff. No application source affected.
