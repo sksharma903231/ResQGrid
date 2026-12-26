@@ -5,3 +5,6 @@
 | 2026-12-26 Phase 1 | ChatGPT/Codex, GPT-6.2 family reported by environment | exact picker label and reasoning effort unknown (not directly verified); no model switching or sub-agent used | GPT-6.2 Sol High if available, per PROJECT §14 | system design, source audit and traceability; docs inspected, no implementation/tests of application |
 
 Prior strategy chat: preliminary discovery described in PROJECT.md; actual model/effort/transcript not verified in this repository; unknown. No claims of specific model calls beyond current known identity. User selects actual picker for next task; recommended GPT-6.2 Sol Medium for scoped Phase 2a, High only as needed. If Astra/Terra or other names not exposed, do not claim availability. Record actual model display label/effort from visible setting or user-confirmed record, high-level fit and observed validation; unknown remains unknown. No private reasoning record.
+
+## Phase 2A — 2026-12-26
+Actual known identity: ChatGPT/Codex GPT-6.2 family (environment); exact UI picker and effort unknown, no model switching/subagents. Recommended GPT-6.2 Sol Medium per roadmap; not claimed actual picker. Scoped implementation, tests, network/dependency diagnosis and documentation. Actual final outcome: 13 core tests passed, one HTTP test skipped, no app build.

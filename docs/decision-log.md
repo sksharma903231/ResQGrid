@@ -24,3 +24,10 @@ Phase 1 design proposals, **pending owner review** unless explicitly a current s
 
 ## Decisions owner must make
 Accept/revise P0 multi-slot resolution, narrow claim, provisional architecture/fidelity, contest scope and current project location. Provide official hackathon rules, eligibility/deadline/prior-work terms, team/budget, public release authorization and preferred license. Numerical weights/TTLs/traffic fixtures and baseline-derived performance targets not approved yet. Owner should review roadmap before Phase 2.
+
+## Phase 2A owner-approved choices and additional ADRs (2026-12-26)
+- ADR-004 approved: bounded multi-unit overall P0, progressively implemented. ADR-009/017 approved; no scientific accuracy or novel-algorithm claim.
+- ADR-018: dependency DNS blocked; preserve Python/FastAPI and Next/TS architecture, implement/test pure stdlib domain instead of substituting an unapproved stack. API/UI verification and locks remain blocked. Use unittest now (stdlib, no install); pytest compatible discovery later if justified. See phase2a-implementation.md.
+- ADR-019: choose fixed fictional schedule and hash-stable ID stream for first increment, no evolving fire proxy, no H3/traffic or advanced assignment; one-slot multi-tag policy, reject multi-slot requests. Document exact fixture parameters and oracle.
+- ADR-020: scope in-memory session API routes under /api/sessions/{id}; local loopback UI proxy, bounded sessions, expected revision and confirmation keys. No public hosted runtime; production role/auth/abuse protections deferred.
+- ADR-021: existing authorized GitHub origin; no duplicate remote creation, no push before confirming remote ancestry; DNS blocker recorded. Preserve original commits unchanged.

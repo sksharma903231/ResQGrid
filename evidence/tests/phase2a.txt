@@ -1,0 +1,25 @@
+2026-12-26 IST | services/core | observed final run
+Command: .venv/Scripts/python.exe -m unittest discover -s tests -v
+test_incident_to_confirm (test_api.ApiContract.test_incident_to_confirm) ... skipped 'FastAPI/httpx unavailable'
+test_at01_minimal_and_duplicate_alarm ... ok
+test_at01_validation ... ok
+test_at02_deterministic ... ok
+test_at03_late_report_does_not_overwrite_newer ... ok
+test_at03_missing_and_contradictory ... ok
+test_at04_truth_isolation ... ok
+test_at05_06_eligible ... ok
+test_at05_no_suitable_unit_and_stale ... ok
+test_at07_shortest_path ... ok
+test_at10_concurrent_double_booking ... ok
+test_at10_stale_revision_and_missing_requirements ... ok
+test_at10_two_incidents_compete_for_same_unit ... ok
+test_at10_workflow_and_retry ... ok
+
+Ran 14 tests in 0.020s
+OK (skipped=1)
+Exit: 0; 13 passed, 1 skipped. Names abbreviated after first line.
+Command: .venv/Scripts/python.exe -m compileall -q resqgrid tests
+Exit 0.
+Direct Python command used load_fixture, observations(f,42), Session(**public_config(f)), ingest every event, recommendation and confirm with review reason.
+Observed selected SIM-02; path station-b -> junction -> building, travel 32s, ETA 37s; state RESERVED, revision 7; audit event count 7.
+No HTTP test executed, build, browser verification, CI or benchmark.

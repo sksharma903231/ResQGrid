@@ -1,0 +1,2 @@
+# Phase 2A self-review (not independent)
+2026-12-26: validated pure-domain tests, including a second concurrent distinct-incident case, late report ordering and no truth leakage. Fixed re-review flag so unrelated incident mutation does not trigger it; counts admitted incident observations. Checked fixture costs against 12+20+5. API/UI dependency blockage prevents functional integration review. No claim of production security, calibrated science, benchmark or public release readiness. Owner review pending.

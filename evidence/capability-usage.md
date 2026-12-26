@@ -10,3 +10,9 @@
 | Phase 1 | Shell documentation/structure consistency verification | verify artifacts, trace IDs and source integrity rather than fake application tests | see lifecycle log / actual verification command results |
 
 Not used: actual application code/build/browser demo, subagents, model switching, benchmark runner, scientific software, production integrations, deploy, actual CI or test-execution of app behavior. Do not claim future capabilities as actual; add rows when used for genuine engineering tasks.
+
+## Phase 2A — 2026-12-26
+- Shell/Git: verified original commits and clean branch, audited history and files, configured user-authorized remote; DNS blocked remote query.
+- Public research: package registry metadata to identify candidate direct versions; no installation claimed.
+- Patch/file editing: domain, fixtures, test suite, API and frontend scaffolds, CI and documentation.
+- Runtime/testing: inspected actual Python/Node tools, created isolated venv, attempted dependency installs (DNS failures), ran core unittest and compileall, exercised direct workflow, self-reviewed and reran after improvements. 13 passes, 1 skip, no actual HTTP/UI/CI/benchmark.
