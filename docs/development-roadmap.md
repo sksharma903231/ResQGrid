@@ -27,3 +27,7 @@ Execution prompt after owner approval:
 
 ## Release definition
 P0 all testable, actual paired benchmark manifests/results/disclosed regressions, clean verified key-free setup or authorized live demo, documentation/review/real commit history, genuine evidence mapped to rubric. Unknown rules not guessed; no publicity, deployment or license before owner approval. Optional adapters may be omitted without changing core commitment.
+
+## Phase 2A reviewed local verification checkpoint (2026-12-26)
+
+The original Phase 2a planning text above is historical. First local vertical slice passed 19 Python domain/HTTP tests, dependency integrity, frontend typecheck and production build, and actual owner-run browser workflow with screenshot. Publication and updated CI remain pending. No Phase 2B development has begun. After owner review, recommended Phase 2B is an accessible local synthetic road-network visualization with explicit decision revision, route/no-route and error-state handling, a simulated responder projection, and expanded browser verification. Keep existing verified API contracts and provenance. Defer H3/dynamic evidence/multi-slot optimization to the subsequent approved increments; no actual infrastructure or scientific integration.

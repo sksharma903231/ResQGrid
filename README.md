@@ -2,7 +2,7 @@
 
 **SIMULATION ONLY.** Hyderabad-inspired emergency-response engineering experiment, not an operational service, safety-certified system, fire prediction, or traffic controller.
 
-Status: Phase 2A integration checkpoint. Domain and HTTP tests (19/19), dependency locks, frontend typecheck and production build verified on Windows. Browser verification and publication of this increment pending. No live integration, benchmark or release.
+Status: Phase 2A integration checkpoint. Domain and HTTP tests (19/19), dependency locks, frontend typecheck and production build verified on Windows. The owner-executed browser workflow passed and the screenshot was inspected. Publication of this increment and its CI results are pending. No live integration, benchmark or release.
 
 ## Purpose
 
@@ -66,6 +66,6 @@ npm run start
 ```
 Open http://127.0.0.1:3000 and enter seed 42. Generate and ingest, replay duplicate, calculate eligible routes, enter a simulated review reason, confirm, inspect audit and reset. The 37-second ETA is a fictional hand-checkable cost, **not** measured Hyderabad response time. See [implementation record](docs/phase2a-implementation.md) and [test evidence](evidence/tests/phase2a-integration-checkpoint.txt).
 
-Browser verification uses `scripts/verify-phase2a-browser.cjs` from the repository root with Playwright 1.62.1 and an approved browser. Existing Edge: set `$env:RESQGRID_BROWSER_CHANNEL='msedge'`. Keep both local servers running; `node scripts/verify-phase2a-browser.cjs`. A successful confirmation checkpoint writes `evidence/browser/phase2a-confirmed.png`. Browser automation in the restricted Codex process failed before navigation (Edge process pipe ended); embedded browser loopback timed out. A normal local browser run is pending, not a pass.
+Browser verification uses `scripts/verify-phase2a-browser.cjs` from the repository root with Playwright 1.62.1 and an approved browser. Existing Edge: set `$env:RESQGRID_BROWSER_CHANNEL='msedge'`. Keep both local servers running; `node scripts/verify-phase2a-browser.cjs`. A successful confirmation checkpoint writes `evidence/browser/phase2a-confirmed.png`. Browser automation in the restricted Codex process failed before navigation (Edge process pipe ended); embedded browser loopback timed out. The subsequent owner-executed Edge run passed all browser assertions; the saved [confirmation screenshot](evidence/browser/phase2a-confirmed.png) was independently inspected. The lock includes Playwright 1.62.1 as a development-only dependency. See the [verification record](evidence/browser/README.md) for reproduction, scope and limits.
 
 GitHub: https://github.com/sksharma903231/ResQGrid (public; prior Actions run https://github.com/sksharma903231/ResQGrid/actions/runs/51980861947 succeeded for ae9fda2). Direct Git DNS still restricted in Codex. New commits must be pushed fast-forward only; no live demo deployment. No actual emergency or traffic infrastructure is used.

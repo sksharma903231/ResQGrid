@@ -37,3 +37,5 @@ A reset creates a fresh session ID and empty fixture state, removing the prior s
 
 ## ADR-023: lock and verify the approved runtime
 Use approved CPython 3.12 and Node LTS 26 with the actual resolved graph; install via hashed requirements.lock and npm ci. Earlier managed Python was blocked by Application Control; do not bypass. Native installer 3.12.10 and Node 26.15.1 passed all local tests and build. CI is aligned to these major/minor runtime families, with Linux lock compatibility still pending. Pin Playwright for independent browser verification; no remote browser service or public runtime. Current Starlette httpx deprecation warning is recorded, not a failure; defer test transport migration until separately justified and verified.
+
+- ADR-023 verification follow-up: pinned Playwright 1.62.1 (Apache-2.0, dev-only) and its lock entries inspected. Choose installed Edge in regular owner PowerShell after sandbox browser process failed; no security-policy changes requested, no external application service. Actual browser assertions passed and PNG inspected; broader CI/browser matrix deferred.

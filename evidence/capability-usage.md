@@ -23,3 +23,5 @@ Not used: actual application code/build/browser demo, subagents, model switching
 - Source edits: targeted evidence proxy, local reset and session-bound proposal, observation/vehicle/audit UI, HTTP contract tests and browser smoke script. Browser automation script has not run; no screenshot generated.
 
 - Approved runtime and package locks inspected; actual full Python suite, dependency check, TypeScript and production build executed successfully. Loopback server startup verified. Playwright attempted but browser process closed before navigation; browser UI attempted loopback (timed out) and verified public prior GitHub Actions success. Browser screenshot not fabricated.
+
+- Owner-executed Playwright 1.62.1 browser smoke against actual local production frontend and API; terminal screenshot PASS and HTTP logs reviewed, generated application screenshot directly inspected and SHA256 calculated. Codex reran backend tests/dependency integrity, TypeScript and test script syntax, reviewed diff, retained actual browser evidence. Restricted browser launch not represented as a success; no new CI run or benchmark claimed.
