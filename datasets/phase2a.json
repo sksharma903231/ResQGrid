@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "scenario_id": "fictional-campus-v1",
+  "provenance": "SYNTHETIC",
+  "clock_s": 10,
+  "ttl_s": 60,
+  "policy": {
+    "base_tags": [
+      "CAP_BASE"
+    ],
+    "support_tags": [
+      "CAP_SUPPORT_A"
+    ]
+  },
+  "nodes": [
+    "station-a",
+    "station-b",
+    "station-c",
+    "junction",
+    "building"
+  ],
+  "edges": [
+    {
+      "start": "station-a",
+      "end": "junction",
+      "cost_s": 30
+    },
+    {
+      "start": "station-b",
+      "end": "junction",
+      "cost_s": 12
+    },
+    {
+      "start": "station-c",
+      "end": "building",
+      "cost_s": 5
+    },
+    {
+      "start": "junction",
+      "end": "building",
+      "cost_s": 20
+    },
+    {
+      "start": "station-a",
+      "end": "building",
+      "cost_s": 80
+    }
+  ],
+  "units": [
+    {
+      "unit_id": "SIM-01",
+      "node": "station-a",
+      "state": "AVAILABLE",
+      "ready": true,
+      "tags": [
+        "CAP_BASE",
+        "CAP_SUPPORT_A"
+      ],
+      "turnout_s": 5,
+      "observed_s": 0
+    },
+    {
+      "unit_id": "SIM-02",
+      "node": "station-b",
+      "state": "AVAILABLE",
+      "ready": true,
+      "tags": [
+        "CAP_BASE",
+        "CAP_SUPPORT_A"
+      ],
+      "turnout_s": 5,
+      "observed_s": 0
+    },
+    {
+      "unit_id": "SIM-03",
+      "node": "station-c",
+      "state": "BUSY",
+      "ready": true,
+      "tags": [
+        "CAP_BASE",
+        "CAP_SUPPORT_A"
+      ],
+      "turnout_s": 0,
+      "observed_s": 0
+    },
+    {
+      "unit_id": "SIM-04",
+      "node": "station-c",
+      "state": "AVAILABLE",
+      "ready": true,
+      "tags": [
+        "CAP_BASE"
+      ],
+      "turnout_s": 0,
+      "observed_s": 0
+    }
+  ],
+  "observations": [
+    {
+      "source_id": "detector-demo",
+      "source_kind": "DETECTOR",
+      "field": "alarm",
+      "value": true,
+      "occurred_s": 0,
+      "received_s": 0
+    },
+    {
+      "source_id": "report-demo",
+      "source_kind": "MANUAL",
+      "field": "location",
+      "value": "building",
+      "occurred_s": 1,
+      "received_s": 2
+    },
+    {
+      "source_id": "report-demo",
+      "source_kind": "MANUAL",
+      "field": "cause",
+      "value": "unverified equipment fault",
+      "occurred_s": 2,
+      "received_s": 4
+    },
+    {
+      "source_id": "report-demo",
+      "source_kind": "MANUAL",
+      "field": "scale",
+      "value": "one reported zone",
+      "occurred_s": 2,
+      "received_s": 4
+    },
+    {
+      "source_id": "report-demo",
+      "source_kind": "MANUAL",
+      "field": "hazard",
+      "value": "energized status unknown",
+      "occurred_s": 3,
+      "received_s": 5
+    },
+    {
+      "source_id": "preplan-demo",
+      "source_kind": "PREPLAN",
+      "field": "support_required",
+      "value": true,
+      "occurred_s": 1,
+      "received_s": 2
+    }
+  ],
+  "hidden_truth": {
+    "fictional_origin": "engine-only",
+    "proxy": 0.4
+  }
+}
