@@ -8,3 +8,8 @@ Prior strategy chat: preliminary discovery described in PROJECT.md; actual model
 
 ## Phase 2A — 2026-12-26
 Actual known identity: ChatGPT/Codex GPT-6.2 family (environment); exact UI picker and effort unknown, no model switching/subagents. Recommended GPT-6.2 Sol Medium per roadmap; not claimed actual picker. Scoped implementation, tests, network/dependency diagnosis and documentation. Actual final outcome: 13 core tests passed, one HTTP test skipped, no app build.
+
+## Phase 2A integration continuation — 2026-12-26
+Actual model picker: 6.2 Sol; reasoning effort Medium (owner-confirmed in this turn, not independently inspected). Fit: targeted API/interface hardening and tests; no model switch/subagents. Actual output: core tests 14 pass, 5 HTTP skipped; installation/security-policy and DNS blocks remain.
+
+Continuation outcome: approved dependencies installed; 19/19 Python tests, TypeScript/build passed. Browser launch restricted; additional verification remains pending. No model switch or delegation.

@@ -1,2 +1,3 @@
-# Web workspace (planned)
-Next.js TypeScript, local map and role-specific API views as proposed in docs/architecture.md. No source code, dependencies or build script yet. Scaffold only after Phase 1 review and core/API contract tests. No external map service by default.
+# Web workspace
+
+Minimal Next.js/TypeScript simulation workspace. See root README.md for locked setup, loopback startup and verification. No real map, traffic or dispatch connection.

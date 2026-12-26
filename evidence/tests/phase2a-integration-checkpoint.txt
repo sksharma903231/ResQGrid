@@ -1,0 +1,29 @@
+2026-12-26 IST | Phase 2A integration checkpoint
+
+Git: main and cached origin/main both ae9fda2fca06184a75b5eb941c86c86699086a90 before changes.
+Direct git ls-remote --heads origin in Codex failed: Could not resolve host: github.com.
+Public read-only GitHub repository page accessible, shows Public and 5 Commits.
+GitHub Actions and commit-specific pages not accessible through web retrieval.
+
+Local process runtime: Python 3.15.3, Node 24.24.0, uv 0.14.0, bundled pnpm 11.25.0.
+uv pip compile requirements.txt --python-version 3.12: failed; uv managed Python lock access denied, fallback runtime 3.15.3 and PyPI DNS failed. No requirements lock produced.
+User-reported regular PowerShell: uv python install 3.12 installed 3.12.16; uv venv created .venv-312; executable rejected by Windows Application Control (4551). Compile/sync failed, no requirements.lock. node and npm commands not recognized; no npm lock or node_modules.
+Asked owner to install approved official Python and Node runtime through normal Windows installer; do not bypass security policy.
+
+Command: services/core/.venv/Scripts/python.exe -m unittest discover -s tests -v
+Observed: 19 discovered, 14 passed, 5 skipped (FastAPI/httpx unavailable), 0 failed, exit 0.
+Core tests: AT01 minimal/duplicate and validation, AT02 deterministic, AT03 extent proxy/missing/contradictory/late report, AT04 truth isolation, AT05/06 eligible/no suitable, AT07 graph oracle, AT10 stale revision/workflow/retry/two racing reservation tests.
+HTTP tests authored, NOT EXECUTED: workflow, invalid inputs/deduplication, reset/replay, racing confirmations/no eligible, cross-session recommendation rejection.
+Command: services/core/.venv/Scripts/python.exe -m compileall -q resqgrid tests; exit 0.
+Command: node --check scripts/verify-phase2a-browser.cjs; exit 0 (syntax only, not browser execution).
+No frontend typecheck, production build, actual HTTP integration, screenshot or CI result was observed.
+
+
+2026-12-26 IST | Approved runtime and lock verification continuation
+Owner-reported winget official Python 3.12.10 and Node LTS 26.15.1 installers succeeded; old PowerShell PATH was stale. Owner then successfully generated hash-pinned Python lock and synced 17 packages, npm package-lock and npm ci (28 packages). Observed both lockfiles and installed environments in repository. No security policy change.
+Codex executed approved venv Python --version: 3.12.10; Node installed executable: 26.15.1; npm.cmd --version: 11.21.3.
+services/core: .venv-312-approved/Scripts/python.exe -m unittest discover -s tests -v: Ran 19 tests, OK (19 passed, zero skipped/failed), exit 0. Five API contract tests passed, 14 domain tests passed. StarletteDeprecationWarning: using httpx with starlette.testclient deprecated; migration to httpx2 deferred, no test failure. pip check: No broken requirements found; exit 0.
+Installed Python packages: annotated-doc 0.0.7; annotated-types 0.8.0; anyio 4.16.0; certifi 2026.11.20; click 8.5.1; fastapi 0.155.0; h11 0.16.0; httpcore 1.0.9; httpx 0.29.0; idna 3.22; opentelemetry-api 1.46.2; pydantic 2.14.4; pydantic-core 2.50.5; starlette 1.11.2; typing_extensions 4.16.0; typing-inspection 0.4.5; uvicorn 0.58.0; pip 25.0.1 (environment tooling).
+apps/web: npm ls --depth=0: next 16.5.3, react/react-dom 19.3.1, typescript 5.9.3, @types/node 24.19.5, @types/react 19.3.4, @types/react-dom 19.3.0. npm run typecheck exit 0; npm run build exit 0, Next Turbopack compiled and static routes / and /_not-found emitted. Build adjusted tsconfig (allowJs, incremental, generated dev types include).
+Started uvicorn on 127.0.0.1:8000 and npm run start on 127.0.0.1:3000; both reported ready. Playwright 1.62.1 (bundled tool) with Edge channel failed launching headless browser, exit 1, crashpad pipe ended (0x6D); target closed before navigation. Embedded browser http://127.0.0.1:3000 timed out. No screenshot from these attempts. Stopped own servers; asked owner to execute pinned browser harness with approved browser in regular PowerShell. No benchmark.
+Git ls-remote --heads origin failed DNS again. Browser public GitHub Actions page verified successful run 1, Phase 2A checks, commit ae9fda2, main (run 51980861947); 29s reported by GitHub (not benchmark). New lock-based CI remains unexecuted.

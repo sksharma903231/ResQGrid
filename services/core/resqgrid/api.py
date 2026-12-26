@@ -25,11 +25,11 @@ class Seed(Strict):
 
 
 class Event(Strict):
-    event_id: str
-    incident_id: str
-    source_id: str
-    source_kind: str
-    field: str
+    event_id: str = Field(min_length=1, max_length=80)
+    incident_id: str = Field(min_length=1, max_length=80)
+    source_id: str = Field(min_length=1, max_length=80)
+    source_kind: str = Field(min_length=1, max_length=32)
+    field: str = Field(min_length=1, max_length=32)
     value: str | int | bool
     occurred_s: int
     received_s: int
@@ -40,8 +40,8 @@ class Recommendation(Strict):
 
 
 class Confirmation(Recommendation):
-    recommendation_id: str
-    confirmation_key: str
+    recommendation_id: str = Field(min_length=1, max_length=80)
+    confirmation_key: str = Field(min_length=1, max_length=80)
     reason: str = Field(min_length=1, max_length=200)
 
 
@@ -68,6 +68,20 @@ def create_session():
     return {"session_id": session_id, "simulation": True}
 
 
+@app.post("/api/sessions/{session_id}/reset", status_code=201)
+def reset_session(session_id: str):
+    # Replace the isolated world, not the global process. An old URL can
+    # never address the new world or carry over its reservations.
+    with sessions_lock:
+        if session_id not in sessions:
+            raise HTTPException(404, "Unknown simulation session")
+        replacement = Session(**public_config(load_fixture()))
+        new_id = uuid4().hex
+        del sessions[session_id]
+        sessions[new_id] = replacement
+    return {"session_id": new_id, "simulation": True}
+
+
 @app.post("/api/sessions/{session_id}/generate")
 def generate(session_id: str, request: Seed):
     find(session_id)
@@ -86,9 +100,16 @@ def get_incident(session_id: str, incident_id: str):
 
 @app.post("/api/sessions/{session_id}/incidents/{incident_id}/recommend")
 def recommendation(session_id: str, incident_id: str, request: Recommendation):
-    return find(session_id).recommendation(incident_id, request.expected_revision)
+    result = find(session_id).recommendation(incident_id, request.expected_revision)
+    # The domain recommendation is deterministic; the API token also binds it
+    # to its isolated run so a reset cannot accidentally revive an old proposal.
+    return {**result, "recommendation_id": f"{session_id}-{result['recommendation_id']}"}
 
 
 @app.post("/api/sessions/{session_id}/incidents/{incident_id}/confirm")
 def confirmation(session_id: str, incident_id: str, request: Confirmation):
-    return find(session_id).confirm(incident_id, request.recommendation_id, request.expected_revision, request.confirmation_key, request.reason)
+    session = find(session_id)
+    prefix = f"{session_id}-"
+    if not request.recommendation_id.startswith(prefix):
+        raise DomainError("CONFLICT", "Recommendation belongs to another simulation run")
+    return session.confirm(incident_id, request.recommendation_id[len(prefix):], request.expected_revision, request.confirmation_key, request.reason)

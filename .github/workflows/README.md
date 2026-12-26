@@ -1,2 +1,3 @@
-# CI (planned)
-No workflows configured and no CI run to date. Create verified version-pinned unit/typecheck/build/integration jobs after Phase 2a/2b scaffold; log actual results. Public remote not configured.
+# CI
+
+Phase 2A checks run Python tests and API import plus frontend typecheck/build. Prior public Actions run 51980861947 succeeded for ae9fda2; lock-based revision not yet pushed or run. Browser workflow is a separate local gate.

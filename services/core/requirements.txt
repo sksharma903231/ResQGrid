@@ -1,4 +1,4 @@
-# Candidate direct versions; install and transitive lock pending registry access.
+# Direct requirements; resolved versions and hashes in requirements.lock.
 fastapi==0.155.0
 uvicorn==0.58.0
 pydantic>=2.10,<3

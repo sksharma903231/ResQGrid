@@ -16,3 +16,10 @@ Not used: actual application code/build/browser demo, subagents, model switching
 - Public research: package registry metadata to identify candidate direct versions; no installation claimed.
 - Patch/file editing: domain, fixtures, test suite, API and frontend scaffolds, CI and documentation.
 - Runtime/testing: inspected actual Python/Node tools, created isolated venv, attempted dependency installs (DNS failures), ran core unittest and compileall, exercised direct workflow, self-reviewed and reran after improvements. 13 passes, 1 skip, no actual HTTP/UI/CI/benchmark.
+
+## Phase 2A integration continuation — 2026-12-26
+- Git and filesystem inspection: origin/main matched local ae9fda2; no force-push or rewrite. Public web retrieval confirmed repository visibility and five commits; Actions/commit-specific retrieval failed.
+- Shell: environment and package-registry diagnosis, 14 domain tests passed, 5 HTTP tests skipped, compileall and Node browser-script syntax passed. Owner attempted approved local dependency installation, Windows policy blocked Python.
+- Source edits: targeted evidence proxy, local reset and session-bound proposal, observation/vehicle/audit UI, HTTP contract tests and browser smoke script. Browser automation script has not run; no screenshot generated.
+
+- Approved runtime and package locks inspected; actual full Python suite, dependency check, TypeScript and production build executed successfully. Loopback server startup verified. Playwright attempted but browser process closed before navigation; browser UI attempted loopback (timed out) and verified public prior GitHub Actions success. Browser screenshot not fabricated.

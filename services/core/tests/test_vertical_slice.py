@@ -52,6 +52,17 @@ class VerticalSlice(unittest.TestCase):
         with self.assertRaises(DomainError):
             replace(original, source_kind="DETECTOR")
 
+    def test_at03_extent_proxy_from_evidence_only(self):
+        alarm = self.session.ingest(self.events[0])
+        self.assertEqual(alarm["passport"]["severity_estimate"]["status"], "UNKNOWN")
+        full = self.ingest_all()
+        estimate = full["passport"]["severity_estimate"]
+        self.assertEqual(estimate["status"], "INFERRED")
+        scale = next(e for e in self.events if e.field == "scale")
+        self.assertEqual(estimate["evidence_ids"], [scale.event_id])
+        self.session.ingest(replace(scale, event_id="other-scale", source_id="other", value="different reported extent"))
+        self.assertEqual(self.session.snapshot(self.incident)["passport"]["severity_estimate"]["status"], "UNKNOWN")
+
     def test_at02_deterministic(self):
         self.assertEqual(observations(self.fixture, 42), self.events)
         self.assertNotEqual(observations(self.fixture, 43), self.events)

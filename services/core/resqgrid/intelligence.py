@@ -24,7 +24,18 @@ def passport(events: tuple[Observation, ...], now_s: int, ttl_s: int) -> dict:
                 value = fresh[0].value
                 status = "CONFIRMED_BY_SIM_REPORT" if any(e.source_kind == "SIM_RESPONDER" for e in fresh) else ("SUSPECTED" if field == "cause" else "REPORTED")
         assertions[field] = {"status": status, "value": value, "evidence_ids": evidence_ids, "as_of_s": now_s}
-    return {"incident_id": events[0].incident_id, "assertions": assertions, "provenance": "SYNTHETIC", "method": "evidence-reducer-v1"}
+    # The fixture reports spatial extent, not measured heat, risk or intensity.
+    # Use an ordinal extent proxy only when the admitted scale report is supported.
+    scale = assertions["scale"]
+    extent_known = scale["value"] == "one reported zone"
+    severity = {
+        "status": "INFERRED" if extent_known else "UNKNOWN",
+        "value": "Limited reported extent (one zone); physical severity unknown" if extent_known else None,
+        "evidence_ids": scale["evidence_ids"] if extent_known else [],
+        "basis": "Fictional scale report only; not a fire-growth or safety prediction",
+    }
+    return {"incident_id": events[0].incident_id, "assertions": assertions, "severity_estimate": severity,
+            "provenance": "SYNTHETIC", "method": "evidence-reducer-v2"}
 
 
 def requirements(view: dict, base_tags: tuple[str, ...], support_tags: tuple[str, ...]) -> tuple[tuple[Slot, ...], str | None]:

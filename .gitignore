@@ -3,6 +3,8 @@
 .env.*
 !.env.example
 .venv/
+.venv-312/
+.venv-312-approved/
 venv/
 __pycache__/
 *.py[cod]
@@ -22,3 +24,7 @@ test-results/
 .DS_Store
 Thumbs.db
 # Raw benchmark results intended for evidence must be explicitly vetted; do not ignore by default.
+
+# Next generated type declarations and incremental state
+next-env.d.ts
+*.tsbuildinfo

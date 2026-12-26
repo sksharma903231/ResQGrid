@@ -35,3 +35,11 @@ No real dispatch, government integration, signal controls, real emergency phone/
 - [ ] Before fixtures: select abstract parameter values/ranges/provenance, no current city stats inferred.
 - [ ] Before holdout: lock paired plan, analysis/thresholds, caps and test oracle; disclose limitations.
 - [ ] Before release: independently review simulation-only boundaries, security, licenses, actual results and reproducibility.
+
+## Phase 2A continuation status
+- K12: public GitHub visible, dependency resolution still blocked inside sandbox. Owner's uv-installed 3.12.16 interpreter was blocked by Windows Application Control (4551), and regular terminal lacked node/npm. Use approved signed runtimes only; do not disable security policy. Direct candidate version metadata is not proof of transitive compatibility.
+- K17: public code repository now verified visible (five commits at checkpoint); exact live remote SHA and Actions results not retrieved from sandbox. Public code is not an authorized live service.
+- K04/K13: evidence-based extent proxy only, physical severity unknown; API token binding and reset are local simulation safeguards, not production authorization or rate limiting. HTTP and browser contract verification pending.
+- K15: browser script authored and syntax checked only; screenshots and responsive/browser assertions not yet verified. No release until dependency locks, integration, build and genuine browser verification are complete.
+
+- Follow-up: approved native runtimes and both dependency locks are now available; core/HTTP 19/19, dependency check, TypeScript and production build pass. Starlette TestClient warns about httpx deprecation (technical debt). Linux lock portability and new CI run pending. Browser process launch and embedded loopback blocked; real screenshot pending owner-run local harness. Previous GitHub Actions run for ae9fda2 did succeed. No real integrations or calibration.
