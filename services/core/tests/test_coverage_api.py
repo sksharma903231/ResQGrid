@@ -88,6 +88,42 @@ class CoverageAPI(unittest.TestCase):
         self.post(f"/{other['session_id']}/confirm", {**body,"expected_revision":s["revision"]},409)
         self.post(f"/{sid}/reset", {"expected_revision":state["revision"]},409)
 
+    def test_completion_is_session_bound_even_at_identical_revision(self):
+        def reserved(strategy):
+            world = self.start()
+            sid = world["session_id"]
+            state = self.advance(sid, world["snapshot"], 1)
+            body = self.confirm_body(state, self.compare(sid, state))
+            state = self.post(f"/{sid}/confirm", {**body, "strategy": strategy})
+            return sid, self.advance(sid, state, 26)
+
+        _, first = reserved("D")
+        sid, other = reserved("Dcov")
+        self.assertEqual(first["revision"], other["revision"])
+        wrong = first["map"]["routes"][0]
+        right = other["map"]["routes"][0]
+        self.assertNotEqual(wrong["unit_id"], right["unit_id"])
+        body = {"expected_revision": other["revision"], "assignment_id": wrong["assignment_id"],
+                "ready": True, "key": "review", "reason": "Mixed-up tab"}
+        self.post(f"/{sid}/complete", body, 409)
+        self.assertEqual(self.client.get(f"/api/coverage-sessions/{sid}").json(), other)
+        self.assertEqual(self.compare(sid, other)["reservations"][0]["assignment_id"], right["assignment_id"])
+        good = {**body, "assignment_id": right["assignment_id"]}
+        released = self.post(f"/{sid}/complete", good)
+        self.assertEqual(released, self.post(f"/{sid}/complete", good))
+        self.assertEqual(released["completed"][0]["assignment_id"], right["assignment_id"])
+
+    def test_held_demand_and_stale_fleet_are_explicit(self):
+        r = self.start()
+        sid = r["session_id"]
+        state = self.advance(sid, r["snapshot"], 22)
+        rec = self.compare(sid, state)
+        self.assertEqual(rec["plans"]["D"]["objective"]["total_unmet"], 0)
+        self.assertEqual(rec["held_slots"], [{"incident_id": "initial", "slot_id": "base"}])
+        state = self.advance(sid, state, 121)
+        self.assertTrue(all(not u["dispatchable"] for u in state["map"]["vehicles"]))
+        self.assertEqual(state["coverage"]["covered_weight"], 0)
+
     def test_explicit_blocked_runtime_fallback(self):
         blocked = {"status": "ENVIRONMENT_BLOCKED", "version": None, "detail": "Injected test condition"}
         with patch("resqgrid.coverage_api.h3_runtime", return_value=blocked):

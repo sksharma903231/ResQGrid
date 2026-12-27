@@ -83,7 +83,9 @@ def coverage_solve(demands, matrix, coverage, budget_s=10, work_limit=NODE_LIMIT
     for old in base["decisions"]:
         key = (old["incident_id"], old["slot_id"])
         uid = best[key]
-        rows = [{**r, "decision": "Selected by coverage-aware search" if r["unit_id"] == uid else
+        rows = [{**r, "decision": ("Retained baseline incumbent at reference limit"
+                 if base["status"] != "OPTIMAL" else "Selected by coverage-aware search")
+                 if r["unit_id"] == uid else
                  r["reason"] if not r["eligible"] else "Eligible alternative not selected"} for r in old["candidates"]]
         selected = next((r for r in rows if r["unit_id"] == uid), None)
         decisions.append({**old, "selected": selected, "candidates": rows, "unmet": uid is None,

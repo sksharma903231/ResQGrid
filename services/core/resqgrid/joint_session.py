@@ -65,10 +65,13 @@ class JointSession:
                 self._record("OBSERVATION_ACCEPTED", incident_id=e.incident_id, event_id=e.event_id)
         for iid in sorted(self.runs):
             if self.journals[iid]:
-                view, slots, review = self._project(iid)
-                self.histories[iid].append({"evidence_revision": len(self.histories[iid])+1, "sim_s": self.clock_s,
-                    "resource_requirements": view["resource_requirements"], "review_reason": review,
-                    "assertions": {k: {"value": a["value"], "status": a["status"]} for k, a in view["assertions"].items()}})
+                self._record_projection(iid)
+
+    def _record_projection(self, iid):
+        view, _, review = self._project(iid)
+        self.histories[iid].append({"evidence_revision": len(self.histories[iid])+1, "sim_s": self.clock_s,
+            "resource_requirements": view["resource_requirements"], "review_reason": review,
+            "assertions": {k: {"value": a["value"], "status": a["status"]} for k, a in view["assertions"].items()}})
 
     def _project(self, iid):
         run = self.runs[iid]

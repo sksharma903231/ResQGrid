@@ -68,6 +68,8 @@ async function main(){
   await page.getByRole("button",{name:"Vehicle U2",exact:true}).focus();await page.keyboard.press("Enter");
   await page.getByRole("heading",{name:"Vehicle U2",exact:true}).waitFor();
   assert.match(await page.locator(".coverage-inspector").first().innerText(),/TRAVELING/);
+  assert.deepEqual(JSON.parse(await page.locator(".coverage-inspector").first().innerText()),
+                   state.map.vehicles.find(v=>v.unit_id==="U2"));
   await page.screenshot({path:path.join(out,"coverage-traveling.png"),fullPage:true});
   state=await advance(26);
   await page.getByRole("textbox",{name:"Review reason"}).fill("Synthetic completion");
@@ -77,11 +79,18 @@ async function main(){
   state=await responseTo(()=>click("Move U2"),"/move");
   assert.equal(state.map.vehicles.find(v=>v.unit_id==="U2").state,"RETURNING");
   state=await advance(31);assert.equal(state.incidents.length,2);
-  await responseTo(()=>click("Compare D and Dcov"),"/compare");
-  await page.getByRole("heading",{name:/later · evidence revision/}).waitFor();
+  const later=await responseTo(()=>click("Compare D and Dcov"),"/compare");
+  await page.getByRole("heading",{name:/^later \u00b7 evidence revision \d+/}).waitFor();
+  await status.filter({hasText:"Compared D and Dcov"}).waitFor();
+  assert.equal(later.plans.D.objective.total_unmet,1);
+  await page.getByRole("button",{name:"Incident later",exact:true}).focus();
+  await page.keyboard.press("Enter");
+  await page.getByRole("heading",{name:"Incident later",exact:true}).waitFor();
+  const inspected=JSON.parse(await page.locator(".coverage-inspector").first().innerText());
+  assert.deepEqual(inspected,state.incidents.find(c=>c.incident_id==="later"));
   state=await advance(42);
   assert.equal(state.map.vehicles.find(v=>v.unit_id==="U2").state,"AVAILABLE");
-  assert.match(await page.getByTestId("coverage-audit").innerText(),/42s · MOVE_ARRIVED/);
+  assert.match(await page.getByTestId("coverage-audit").innerText(),/42s \u00b7 MOVE_ARRIVED/);
   await page.screenshot({path:path.join(out,"coverage-returned.png"),fullPage:true});
   const reset=await responseTo(()=>click("Reset coverage session"),"/reset");
   assert.notEqual(reset.session_id,initial.session_id);
@@ -93,6 +102,9 @@ async function main(){
   const paused=await page.getByTestId("coverage-clock").innerText();
   await page.waitForTimeout(1000);
   assert.equal(await page.getByTestId("coverage-clock").innerText(),paused);
+  state=await advance(22);
+  await responseTo(()=>click("Compare D and Dcov"),"/compare");
+  await page.getByTestId("review-held").filter({hasText:"initial/base"}).waitFor();
   assert.deepEqual(errors,[]);
   console.log("PASS: coverage comparison API/UI values, map inspection, exact travel/release/return, later evidence, deterministic replay; index="+initial.snapshot.map.index_mode);
  }finally{await browser.close()}

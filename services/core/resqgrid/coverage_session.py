@@ -7,7 +7,7 @@ from functools import wraps
 from uuid import uuid4
 from .coverage import World, coverage_matrix, load_world
 from .coverage_optimizer import compare_coverage
-from .domain import DomainError, Unit, Observation, digest, identifier
+from .domain import STATIC_FIELDS, DomainError, Unit, Observation, digest, identifier
 from .joint_session import JointSession
 from .progression import ObservableRun
 from .routing import shortest_path
@@ -42,7 +42,7 @@ def observed_case(iid, node, onset, activity="LOW"):
 
 
 class CoverageSession(JointSession):
-    """Additive core, not exposed as an HTTP endpoint."""
+    """Authoritative lifecycle for the local coverage adapter."""
     def __init__(self, world: World, units: tuple[Unit, ...], runs: tuple[ObservableRun, ...],
                  service_s=10, budget_s=10, horizon_s=180):
         if (type(service_s) is not int or not 1 <= service_s <= 180 or
@@ -60,6 +60,26 @@ class CoverageSession(JointSession):
         self.generations, self.moves, self.commands = {}, {}, {}
         super().__init__(runs, units, world.edges, world.xy, world.ttl_s)
         self.horizon_s = horizon_s
+
+    def _record_projection(self, iid: str) -> None:
+        """A delivery to another case must not advance this case's evidence history."""
+        history = self.histories[iid]
+        super()._record_projection(iid)
+        if len(history) > 1 and not any(e.received_s == self.clock_s for e in self.journals[iid].values()):
+            if all(history[-1][key] == history[-2][key]
+                   for key in ("assertions", "resource_requirements", "review_reason")):
+                history.pop()
+
+    def _next_expiry(self, target_s: int) -> int:
+        times = []
+        for iid, journal in self.journals.items():
+            run = self.runs[iid]
+            for event in journal.values():
+                static = event.field in STATIC_FIELDS or event.field in {"alarm", "location"}
+                expires = event.occurred_s + (run.static_ttl_s if static else run.live_ttl_s) + 1
+                if self.clock_s < expires <= target_s:
+                    times.append(expires)
+        return min(times, default=self.horizon_s + 1)
 
     def _state(self):
         cases, pending = super()._state()
@@ -89,6 +109,8 @@ class CoverageSession(JointSession):
             cases, pending = self._state()
             result = compare_coverage(pending, tuple(self.units.values()), self.world, self.clock_s, self.budget_s)
             rec = {"simulation": True, "revision": self.revision, "plans": {"D": result["reference"], "Dcov": result},
+                   "held_slots": [{"incident_id": c["incident_id"], "slot_id": r["slot_id"]}
+                                  for c in cases for r in c["requirements"] if r["state"] == "REVIEW"],
                    "reviews": [c["incident_id"] for c in cases if c["review_reason"]],
                    "reservations": list(self.reservations.values()), "config": VERSION}
             rec["recommendation_id"] = "cov-"+digest([self.session_nonce, rec])[:24]
@@ -159,9 +181,10 @@ class CoverageSession(JointSession):
             next_event = min((e[0] for e in self.events if e[0] > self.clock_s), default=target_s)
             next_delivery = min((e.received_s for run in self.runs.values() for e in run.deliveries
                                  if self.clock_s < e.received_s <= target_s), default=target_s)
-            self.clock_s = min(next_event, next_delivery, target_s)
+            expiry = self._next_expiry(target_s)
+            self.clock_s = min(next_event, next_delivery, expiry, target_s)
             self._drain()  # movement/service before observation admission at equal time
-            if any(e.received_s == self.clock_s for run in self.runs.values() for e in run.deliveries):
+            if expiry == self.clock_s or any(e.received_s == self.clock_s for run in self.runs.values() for e in run.deliveries):
                 self._admit()
         self._record("CLOCK_ADVANCED", effective_s=self.clock_s)
         return self.snapshot()

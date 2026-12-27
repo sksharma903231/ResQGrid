@@ -68,8 +68,30 @@ jobs:
           node scripts/verify-phase2b-browser.cjs
           node scripts/verify-phase3a-browser.cjs
           RESQGRID_REQUIRE_H3=1 node scripts/verify-phase3b-browser.cjs
+      - name: Require all ten browser checkpoints and record provenance
+        shell: bash
+        working-directory: test-results/browser
+        run: |
+          set -euo pipefail
+          files=(phase2a-confirmed.png residential-initial.png residential-confirmed.png warehouse-stale.png
+                 joint-confirmed.png joint-shortage-after-evidence.png joint-three-slot-bundle.png
+                 coverage-comparison.png coverage-traveling.png coverage-returned.png)
+          for image in "${files[@]}"; do test -s "$image"; done
+          printf '%s\n' "commit=$GITHUB_SHA" "run=$GITHUB_RUN_ID" "attempt=$GITHUB_RUN_ATTEMPT" > provenance.txt
+          sha256sum "${files[@]}" | tee SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: success()
         with:
           name: verified-browser-screenshots
+          if-no-files-found: error
+          path: |
+            test-results/browser/*.png
+            test-results/browser/SHA256SUMS
+            test-results/browser/provenance.txt
+      - name: Keep partial checkpoints separate for diagnosis
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: incomplete-browser-checkpoints
           path: test-results/browser/*.png
+          if-no-files-found: ignore

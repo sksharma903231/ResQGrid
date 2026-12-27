@@ -144,7 +144,10 @@ class Coverage:
             rows.append({"cell": p.cell, "node": p.node, "profile_id": p.profile_id,
                          "tags": list(sorted(p.tags)), "weight": p.weight, "threshold_s": p.threshold_s,
                          "reachable_ids": remaining, "n": len(remaining),
-                         "candidates": [{**c, "allocated": c["unit_id"] in used} for c in candidates]})
+                         "candidates": [{**c, "allocated": c["unit_id"] in used,
+                                         "residual_reachable": c["unit_id"] in remaining,
+                                         "coverage_reason": "Allocated by proposal" if c["unit_id"] in used
+                                         else c["coverage_reason"]} for c in candidates]})
         def aggregate(group):
             w = sum(r["weight"] for r in group)
             c = sum(r["weight"] for r in group if r["n"] >= 1)

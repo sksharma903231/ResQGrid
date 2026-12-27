@@ -87,16 +87,30 @@ def position(world, route, now):
     return list(world.xy[path[-1]])
 
 
+def scoped(session, data):
+    """Bind opaque HTTP assignment references without changing replay IDs or event order."""
+    if isinstance(data, list):
+        return [scoped(session, item) for item in data]
+    if isinstance(data, dict):
+        return {key: session.session_nonce + "-" + value
+                if key in {"assignment_id", "lifecycle_id"} and value.startswith("assignment-")
+                else scoped(session, value) for key, value in data.items()}
+    return data
+
+
 def view(entry, snapshot=None):
     session, config, cells, runtime = entry
     snapshot = session.snapshot() if snapshot is None else snapshot
+    snapshot = scoped(session, snapshot)
     world = session.world
     routes = [r for c in snapshot["incidents"] for r in c["reservations"]] + snapshot["moves"]
     units = []
     for unit in snapshot["units"]:
         route = next((r for r in routes if r["unit_id"] == unit["unit_id"]), None)
         xy = position(world, route, snapshot["sim_s"]) if route else list(world.xy[unit["node"]])
-        units.append({**unit, "position_m": xy})
+        fresh = 0 <= snapshot["sim_s"] - unit["observed_s"] <= world.ttl_s
+        units.append({**unit, "position_m": xy, "fresh": fresh,
+                      "dispatchable": fresh and unit["ready"] is True and unit["state"] == "AVAILABLE"})
     return {**snapshot, "map": {"provenance": "SYNTHETIC", "index_mode": cells[0]["mode"],
              "h3_runtime": runtime, "nodes": world.xy, "edges": [asdict(e) for e in world.edges],
              "stations": world.stations, "cells": cells, "vehicles": units, "routes": routes},
@@ -141,7 +155,8 @@ def reset(sid: str, request: Revision):
 @router.post("/{sid}/compare")
 def compare(sid: str, request: Revision):
     with registry_lock:
-        return lookup(sid)[0].recommend(request.expected_revision)
+        session = lookup(sid)[0]
+        return scoped(session, session.recommend(request.expected_revision))
 
 
 @router.post("/{sid}/advance")
@@ -163,7 +178,10 @@ def confirm(sid: str, request: Confirm):
 def complete(sid: str, request: Complete):
     with registry_lock:
         entry = lookup(sid)
-        return view(entry, entry[0].complete(request.expected_revision, request.assignment_id,
+        prefix = entry[0].session_nonce + "-"
+        if not request.assignment_id.startswith(prefix):
+            raise DomainError("CONFLICT", "Assignment belongs to another simulation")
+        return view(entry, entry[0].complete(request.expected_revision, request.assignment_id[len(prefix):],
                     request.ready, request.key, request.reason))
 
 
