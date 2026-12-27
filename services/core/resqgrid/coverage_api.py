@@ -10,7 +10,8 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 from .coverage import h3_runtime, spatial_cells
-from .coverage_session import create_coverage_session
+from .coverage_session import CoverageSession, create_coverage_session, observed_case
+from . import hyderabad
 from .domain import DomainError
 
 router = APIRouter(prefix="/api/coverage-sessions")
@@ -23,6 +24,7 @@ class Strict(BaseModel):
 
 
 class Config(Strict):
+    dataset: Literal["SYNTHETIC", "HYDERABAD_OSM"] = "SYNTHETIC"
     index_mode: Literal["AUTO", "H3", "LOCAL_CELL"] = "AUTO"
     threshold_s: int = Field(default=30, ge=1, le=180)
     budget_s: int = Field(default=10, ge=0, le=180)
@@ -59,6 +61,10 @@ class Move(Command):
 
 
 def new_world(config):
+    if config.dataset == "HYDERABAD_OSM":
+        world, units, initial, later = hyderabad.load(threshold_s=config.threshold_s)
+        runs = (observed_case("initial", initial, 0), observed_case("later", later, 30, "HIGH"))
+        return CoverageSession(world, units, runs, service_s=config.service_s, budget_s=config.budget_s)
     return create_coverage_session(threshold_s=config.threshold_s, budget_s=config.budget_s,
                                    service_s=config.service_s)
 
@@ -111,8 +117,17 @@ def view(entry, snapshot=None):
         fresh = 0 <= snapshot["sim_s"] - unit["observed_s"] <= world.ttl_s
         units.append({**unit, "position_m": xy, "fresh": fresh,
                       "dispatchable": fresh and unit["ready"] is True and unit["state"] == "AVAILABLE"})
-    return {**snapshot, "map": {"provenance": "SYNTHETIC", "index_mode": cells[0]["mode"],
-             "h3_runtime": runtime, "nodes": world.xy, "edges": [asdict(e) for e in world.edges],
+    geo = world.geography
+    ways = {(a,b): way for a,b,way in geo.arc_ways} if geo else {}
+    return {**snapshot, "map": {"provenance": "OSM_ROADS_SYNTHETIC_SCENARIO" if geo else "SYNTHETIC",
+             "geography": {"node_latlon": dict(geo.latlon), "bbox": hyderabad.BBOX,
+                           "snapshot_at": geo.snapshot_at, "retrieved_at": geo.retrieved_at,
+                           "raw_sha256": geo.raw_sha256, "license": hyderabad.LICENSE,
+                           "speed_m_s": hyderabad.SPEED_M_S, "station_provenance": "FICTIONAL_STAGING"}
+                          if geo else None,
+             "index_mode": cells[0]["mode"],
+             "h3_runtime": runtime, "nodes": world.xy, "edges": [
+                 {**asdict(e), "osm_way_id": ways[e.start,e.end]} if geo else asdict(e) for e in world.edges],
              "stations": world.stations, "cells": cells, "vehicles": units, "routes": routes},
             "config": config.model_dump()}
 
@@ -134,6 +149,15 @@ def create(config: Config):
         return {"session_id": sid, "snapshot": view(entry)}
 
 
+@router.get("/datasets/available")
+def datasets():
+    try:
+        hyderabad.load()
+    except DomainError as exc:
+        return {"hyderabad_available": False, "detail": str(exc)}
+    return {"hyderabad_available": True, "detail": "Offline OSM snapshot installed"}
+
+
 @router.get("/{sid}")
 def inspect(sid: str):
     with registry_lock:
@@ -145,7 +169,9 @@ def reset(sid: str, request: Revision):
     with registry_lock:
         entry = lookup(sid)
         entry[0]._check_revision(request.expected_revision)
-        replacement = (new_world(entry[1]), *entry[1:])  # preserve actual indexing provenance
+        old = entry[0]
+        replacement = (CoverageSession(old.world, old.initial_units, tuple(old.runs.values()),
+                                       old.service_s, old.budget_s, old.horizon_s), *entry[1:])
         new_id = uuid4().hex
         del registry[sid]
         registry[new_id] = replacement

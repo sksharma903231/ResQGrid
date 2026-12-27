@@ -55,6 +55,7 @@ class CoverageSession(JointSession):
         if len({e.event_id for r in runs for e in r.deliveries}) != sum(len(r.deliveries) for r in runs):
             raise DomainError("INVALID", "Duplicate event ID")
         self.world, self.service_s, self.budget_s = world, service_s, budget_s
+        self.initial_units = units
         self.session_nonce = uuid4().hex  # token scope only; no optimizer input
         self.events, self.completed, self.completed_current = [], [], set()
         self.generations, self.moves, self.commands = {}, {}, {}

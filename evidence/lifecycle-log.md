@@ -94,3 +94,7 @@ Verified published c3709ed and [run 6](https://github.com/sksharma903231/ResQGri
 - `git ls-remote origin refs/heads/main` and `git push origin main` failed: Could not resolve host: github.com.
 - Independently opened the public GitHub main commit history and Actions list. Latest published revision remains c3709ed5efc4ae19343d8afb29066d6ec6efdfe0; latest visible run #6 (52069127220) failed. Corrected commits e1d0f58 and e1a8013 are present locally but not yet visible remotely. Corrected CI and browser artifacts cannot be verified until publication.
 - No new application changes or tests; Phase 3C geographic integration remains gated pending corrected CI and artifacts. Next action: normal fast-forward push of local main from the owner's network-enabled terminal.
+
+### Phase 3C bounded Hyderabad integration — 2026-12-27
+- Owner approved the existing bounded OSM query and import. The primary Overpass endpoint returned HTTP 406. The Kumi mirror returned the snapshot, and its endpoint, timestamps, and raw SHA-256 are recorded in datasets/hyderabad/roads.json. Imported 64 nodes, 72 directed arcs, and 2 native H3 cells. Dataset attribution and ODbL terms are linked alongside the snapshot.
+- Strict core regression passed all 73 tests, including the installed snapshot. Production web build passed. Geographic browser verification is configured in CI.

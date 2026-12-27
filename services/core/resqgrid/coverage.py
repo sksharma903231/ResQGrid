@@ -1,6 +1,6 @@
 """Fictional road-reachable coverage; spatial indexing is not travel cost."""
 from dataclasses import dataclass
-from math import pi
+from math import pi, cos, radians
 from pathlib import Path
 import json
 from .domain import DomainError, Edge, Unit, Slot, identifier
@@ -8,6 +8,21 @@ from .dispatch import recommend
 
 VERSION = "residual-coverage-v1"
 FIXTURE = Path(__file__).resolve().parents[3] / "datasets" / "phase3b-v1.json"
+DEGREES_PER_M = 180 / (pi * 6371000)
+
+
+@dataclass(frozen=True)
+class Geography:
+    origin: tuple[float, float]  # latitude, longitude
+    latlon: tuple[tuple[str, tuple[float, float]], ...]
+    snapshot_at: str
+    retrieved_at: str
+    raw_sha256: str
+    arc_ways: tuple[tuple[str, str, int], ...]
+
+    def project(self, lat, lon):
+        return ((lon-self.origin[1])*cos(radians(self.origin[0]))/DEGREES_PER_M,
+                (lat-self.origin[0])/DEGREES_PER_M)
 
 
 @dataclass(frozen=True)
@@ -35,6 +50,7 @@ class World:
     profiles: tuple[Profile, ...]
     cell_weights: tuple[tuple[str, int], ...]
     ttl_s: int = 120
+    geography: Geography | None = None
 
     def __post_init__(self):
         xy = dict(self.coordinates)
@@ -111,16 +127,17 @@ def spatial_cells(world: World, mode: str = "LOCAL_CELL") -> list[dict]:
         if runtime["status"] != "AVAILABLE":
             raise DomainError("DEPENDENCY", "Actual H3 binding unavailable: " + runtime["status"])
         import h3
-    scale = 180 / (pi * 6371000)
+    scale = DEGREES_PER_M
     cells = []
     for cell, node in sorted({(p.cell, p.node) for p in world.profiles}):
         x, y = world.xy[node]
-        row = {"cell": cell, "node": node, "mode": mode, "provenance": "SYNTHETIC",
+        row = {"cell": cell, "node": node, "mode": mode, "provenance": "SYNTHETIC_DEMAND_ON_OSM" if world.geography else "SYNTHETIC",
                "index": "local-" + cell, "boundary_m": None}
         if mode == "H3":
-            index = h3.latlng_to_cell(y * scale, x * scale, 11)
-            row.update(index=index, boundary_m=[(lon / scale, lat / scale)
-                       for lat, lon in h3.cell_to_boundary(index)])
+            lat, lon = dict(world.geography.latlon)[node] if world.geography else (y*scale, x*scale)
+            index = h3.latlng_to_cell(lat, lon, 11)
+            row.update(index=index, boundary_m=[world.geography.project(lat, lon) if world.geography
+                       else (lon / scale, lat / scale) for lat, lon in h3.cell_to_boundary(index)])
         cells.append(row)
     if len({r["index"] for r in cells}) != len(cells):
         raise DomainError("INVALID", "Distinct synthetic cells collide at configured resolution")

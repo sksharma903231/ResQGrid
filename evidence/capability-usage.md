@@ -43,3 +43,5 @@ Not used: actual application code/build/browser demo, subagents, model switching
 ## Independent Phase 3B review, 27 December 2026 IST
 
 Browser inspection of public main and signed-in Actions job logs pinpointed a malformed locator, confirmed native H3 and three successful previous workflows. Shell byte inspection isolated CP1252 and double encoding. Python probes and HTTP regressions reproduced a cross-session release. Strict unit/API, additional seeded oracle checks, deterministic replay, TypeScript, Next production builds and local same-process HTTP passed. Playwright Edge and in-app loopback could not complete local browser execution. Rehashed the seven historical Phase 3A files only. Git commit successful, DNS prevented push. Owner publication report checked against actual branch history. See [review and evidence](phase3b-independent-review.md).
+
+- Phase 3C, 2026-12-27. Used curl with the checked-in Overpass query, the existing offline importer, Python unittest with H3 required, and the Next.js production build. Geographic browser verification runs in CI.
