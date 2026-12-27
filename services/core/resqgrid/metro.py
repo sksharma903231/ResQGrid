@@ -211,6 +211,22 @@ def _run(strategy, runs, dispatches, now):
     return session
 
 
+def _outcome_requirements(session, case, routes):
+    """Keep the observed requirements for evaluation after evidence becomes stale."""
+    iid = case["incident_id"]
+    current = {row["slot_id"]: row["state"] for row in case["requirements"]}
+    observed = set(current)
+    for item in session.histories[iid]:
+        base, support = item["resource_requirements"]
+        if base["status"] == "CONFIRMED":
+            observed.add("base")
+            if support["status"] == "CONFIRMED":
+                observed.add("support")
+    reserved = {r["slot_id"] for r in routes if r["incident_id"] == iid}
+    return [{"slot_id": slot, "state": "RESERVED" if slot in reserved else current.get(slot, "REVIEW")}
+            for slot in sorted(observed | reserved)]
+
+
 def _view(session, now, sites):
     _, _, latlon, _ = network()
     strategy = session.strategy
@@ -244,7 +260,7 @@ def _view(session, now, sites):
                        "position": _motion(session, by_unit[u.unit_id], now, latlon) if u.unit_id in by_unit else latlon[u.node]}
                       for u in session.units.values()],
             "incidents": [{"id": case["incident_id"], "passport": case["passport"],
-                           "requirements": case["requirements"], "review": case["review_reason"],
+                           "requirements": _outcome_requirements(session, case, routes), "review": case["review_reason"],
                            "evidence": sorted(case["observations"], key=lambda e: e["received_s"])[-12:]}
                           for case in cases],
             "decisions": decisions,

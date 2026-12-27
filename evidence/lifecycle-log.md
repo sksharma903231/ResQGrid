@@ -113,3 +113,5 @@ Verified published c3709ed and [run 6](https://github.com/sksharma903231/ResQGri
 ### Interactive metro simulator — 2026-12-27
 - Imported the separately licensed Hyderabad metro and ORR extract with embedded provenance. Connected map placement, configurable evidence, automatic alarm ingestion, directed route calculation, reserve/coverage state and traffic to paired nearest-eligible and Dcov runs.
 - Strict H3 regression passed 85 tests and production Next.js build passed. The metro browser workflow placed three incidents, dispatched under two policies and added the third while units were traveling. Existing advanced labs remain in the local build. Hosted stateless prototype and traffic replay are available separately.
+
+- Hosted browser inspection, 2026-12-27. The original comparison lost requirement denominators once evidence expired. Preserved admitted requirements for outcome evaluation and added a browser assertion for one fulfilled requirement in each arm after the first vehicle arrivals. Targeted metro tests passed.

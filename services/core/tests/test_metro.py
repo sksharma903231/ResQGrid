@@ -39,6 +39,8 @@ class MetroTests(unittest.TestCase):
         self.assertEqual((low["waits"]["emergency"], high["waits"]["emergency"]), (0, 4))
         self.assertEqual(low["waits"]["civilian"], high["waits"]["civilian"])
         for arm in (low, high):
+            self.assertEqual(sum(r["arrived"] for r in arm["routes"]), 1)
+            self.assertGreater(sum(len(c["requirements"]) for c in arm["incidents"]), len(arm["routes"]))
             self.assertEqual(len({r["unit_id"] for r in arm["routes"]}), len(arm["routes"]))
             self.assertTrue(any(r["incident_id"] == data["placements"][2]["id"] for r in arm["routes"]))
         self.assertEqual(frame(payload), data)

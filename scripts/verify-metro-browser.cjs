@@ -72,6 +72,10 @@ async function main() {
       undefined, {timeout: 90000});
     await button("Pause").click();
     await page.getByText(/U5 base response · arrived/).waitFor();
+    const fulfilled = page.getByRole("row").filter({hasText:"Requirements fulfilled on scene"});
+    assert.deepEqual(await fulfilled.getByRole("cell").allTextContents(), ["1", "1"]);
+    const unmet = page.getByRole("row").filter({hasText:"Requirements awaiting assignment or review"});
+    assert.ok((await unmet.getByRole("cell").allTextContents()).every(value => Number(value) > 0));
     await page.getByRole("heading", {name:"Compare dispatch outcomes"}).scrollIntoViewIfNeeded();
     await page.screenshot({path: path.join(out,"metro-comparison.png"),fullPage: true});
     await page.setViewportSize({width: 390,height: 844});
