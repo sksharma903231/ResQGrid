@@ -98,3 +98,7 @@ Verified published c3709ed and [run 6](https://github.com/sksharma903231/ResQGri
 ### Phase 3C bounded Hyderabad integration — 2026-12-27
 - Owner approved the existing bounded OSM query and import. The primary Overpass endpoint returned HTTP 406. The Kumi mirror returned the snapshot, and its endpoint, timestamps, and raw SHA-256 are recorded in datasets/hyderabad/roads.json. Imported 64 nodes, 72 directed arcs, and 2 native H3 cells. Dataset attribution and ODbL terms are linked alongside the snapshot.
 - Strict core regression passed all 73 tests, including the installed snapshot. Production web build passed. Geographic browser verification is configured in CI.
+
+### Synthetic backend intersection replay — 2026-12-27
+- Implemented the single-intersection scope of roadmap AT-11 through AT-13 in services/core/resqgrid/traffic.py, with the model and paired fixture documented in docs/traffic-simulation.md.
+- From repo root with PYTHONPATH=services/core and RESQGRID_REQUIRE_H3=1, the approved CPython 3.12 environment ran unittest discover -s services/core/tests. All 78 passed, including five traffic tests. Fixture emergency delay 35 to 13 seconds and civilian waiting 116 to 158 seconds.
