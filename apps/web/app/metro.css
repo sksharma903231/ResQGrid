@@ -1,0 +1,36 @@
+body:has(.metro){background:#edf1f3;color:#152d36}
+body:has(.metro)>.command-nav{display:none}
+.metro{max-width:1600px;padding:20px 26px 14px;font:14px/1.45 system-ui,sans-serif}
+.metro h1,.metro h2,.metro h3,.metro p{margin:0}.metro h1{font-size:clamp(22px,3.5vw,37px);letter-spacing:-.035em}
+.metro h2{font-size:17px}.metro h3{font-size:14px;margin-top:10px}.metro p{color:#435b64}
+.metro-top{background:#112b36;color:#f0faf9;padding:17px 22px;border-radius:11px 11px 0 0}.metro-top p{color:#84e9ce;font-weight:750;font-size:12px;letter-spacing:.11em}
+.metro-links,.metro-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.metro-links{justify-content:flex-end}
+.metro-badge{background:#224750;color:#e2fff7;padding:6px 8px;border-radius:5px;font-weight:650}.metro-links details{position:relative}.metro-links summary{cursor:pointer}
+.metro-links details div{position:absolute;z-index:1000;right:0;top:24px;background:#153641;padding:8px;border-radius:5px;min-width:150px}
+.metro-links a{color:#fff;display:block;padding:6px}.metro-controls{background:white;border:1px solid #ccdae0;padding:11px 14px;border-radius:0 0 10px 10px;margin-bottom:13px}
+.metro button,.metro select,.metro input:not([type=checkbox]){color:#17343b;background:#f4f8f8;border:1px solid #a5bcc1;border-radius:6px;padding:6px 8px;margin:0;font:inherit;font-weight:620;min-width:0}
+.metro button:hover:enabled{background:#dcefed}.metro button:disabled{opacity:.5}.metro .main-action{background:#006c63;color:white;border-color:#006c63}.metro .main-action:hover:enabled{background:#07544e}
+.metro label{font-weight:630}.metro output{margin-left:auto;font-weight:750;font-size:19px;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.metro-grid{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(280px,1fr);gap:13px;align-items:start}
+.metro .city-card{margin:0;border:1px solid #c9d8dd;border-radius:10px;background:white;padding:13px 15px;min-width:0}.metro .operations{padding:0;overflow:hidden}
+.operations header{padding:11px 14px}.operations header p{font-size:12px}.metro-side{display:grid;gap:10px}
+.city-map-wrap{position:relative}.city-map{height:clamp(410px,65vh,735px);background:#d4e2e0}.city-map.picking{cursor:crosshair}
+.city-marker{background:transparent;border:0;text-align:center}.city-marker span{display:inline-block;color:#fff;font:700 12px/23px system-ui,sans-serif;border-radius:7px;min-width:25px;border:1px solid white;box-shadow:0 1px 2px #20343488}
+.city-marker .station-label{background:#224c73}.city-marker .incident-label{background:#a62742;font-size:14px}
+.map-key{position:absolute;left:12px;bottom:36px;z-index:550;background:#fffffff2;box-shadow:0 1px 6px #243b4055;border-radius:5px;padding:5px 8px;display:flex;gap:8px}
+.map-key span{font-size:11px}.map-key i{width:9px;height:9px;background:#a44602;display:inline-block;border-radius:50%;margin-right:2px}
+.map-key span:nth-child(2) i{background:#a62742}.map-key span:nth-child(3) i{background:#007687}.map-key span:nth-child(4) i{background:#078949}
+.incident-form p,.passport p,.fleet p{margin:5px 0;color:#435b64}.city-form{display:grid;gap:6px;grid-template-columns:1fr 1fr;margin:8px 0}
+.city-form label{display:grid;gap:3px;min-width:0;font-size:12px}.city-form label:nth-child(3),.city-form .sensor-check{grid-column:span 2}
+.city-form .sensor-check{display:flex;align-items:center;gap:5px}.city-form input[type=checkbox]{margin:0}
+.incident-form button+button{margin-left:5px}.passport dl{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0}.passport dt{font-size:12px;color:#506b75}.passport dd{margin:0;overflow-wrap:anywhere}.passport ul{padding-left:16px;margin:5px 0}
+.passport header{align-items:start}.passport header label{font-size:12px}.fleet-list div{display:grid;grid-template-columns:32px 75px 1fr;gap:6px;border-top:1px solid #d9e4e5;padding:3px 0}.fleet-list strong{font-weight:600;color:#285b58;text-transform:capitalize}
+.metro .compare,.metro .city-events{margin-top:13px}.metro .compare p{margin:5px 0}.metric-table{overflow:auto}.metro table{font-size:13px}
+.metro th,.metro td{padding:5px 7px}.compare-case{padding:6px 0;border-top:1px solid #d8e3e5}.compare-case div{display:flex;gap:8px;flex-wrap:wrap}.compare-case div b{min-width:105px}.compare-case div span{color:#37515e}
+.city-events ol{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin:6px 0;padding:0;list-style:none}.city-events time{font-weight:700;margin-right:7px;color:#08675f}
+.metro footer{margin-top:10px;color:#44616b;font-size:12px}.metro-error{background:#ffe5e4;padding:8px;border:1px solid #d28580;border-radius:6px}.metro :focus-visible{outline:3px solid #00796c;outline-offset:2px}
+@media(max-width:800px){.metro{padding:10px}.metro-grid{grid-template-columns:1fr}.city-map{height:390px}.metro-top,.operations header,.passport header{flex-direction:row;align-items:center}.operations header{gap:6px}.city-events ol{grid-template-columns:1fr}.metro-links details div{right:0}.metro-controls{gap:6px}}
+
+.operations header{position:relative;z-index:2;background:#fff}
+.city-map-wrap{isolation:isolate;overflow:hidden}
+.city-map.leaflet-container{position:relative;overflow:hidden}

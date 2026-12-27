@@ -43,11 +43,14 @@ def observed_case(iid, node, onset, activity="LOW"):
 
 class CoverageSession(JointSession):
     """Authoritative lifecycle for the local coverage adapter."""
+    max_horizon_s = 180
+    strategies = {'D', 'Dcov'}
+
     def __init__(self, world: World, units: tuple[Unit, ...], runs: tuple[ObservableRun, ...],
                  service_s=10, budget_s=10, horizon_s=180):
         if (type(service_s) is not int or not 1 <= service_s <= 180 or
                 type(budget_s) is not int or not 0 <= budget_s <= 180 or
-                type(horizon_s) is not int or not 1 <= horizon_s <= 180 or
+                type(horizon_s) is not int or not 1 <= horizon_s <= self.max_horizon_s or
                 len(units) > 12 or any(u.node not in world.xy for u in units)):
             raise DomainError("INVALID", "Invalid lifecycle configuration")
         if any(e.incident_id != r.incident_id or e.received_s > horizon_s for r in runs for e in r.deliveries):
@@ -202,7 +205,7 @@ class CoverageSession(JointSession):
         replay = self._command(confirmation_key, request, expected_revision, reason)
         if replay is not None:
             return replay
-        if self.clock_s >= self.horizon_s or strategy not in {"D", "Dcov"} or type(allow_partial) is not bool:
+        if self.clock_s >= self.horizon_s or strategy not in self.strategies or type(allow_partial) is not bool:
             raise DomainError("INVALID", "Invalid confirmation")
         rec = self.recommend(expected_revision)
         if rec["recommendation_id"] != recommendation_id:

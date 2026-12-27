@@ -39,3 +39,5 @@ Runtime identity gpt-6.3-astra (GPT-6.3 Astra). Owner requested High for this in
 - Submission implementation, 2026-12-27. Runtime GPT-6.2 Sol; effort unknown. Existing scenario evidence reused for integration and release.
 
 - Unified product integration, 2026-12-27. Runtime model GPT-6.2 Sol; picker effort unknown. Reused existing validated domain policy and scenario fixtures.
+
+- Interactive metro integration, 2026-12-27. Runtime model GPT-6.2 Sol; picker effort unknown. Reused the existing tested dispatch and incident reducers.

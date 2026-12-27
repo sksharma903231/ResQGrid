@@ -69,6 +69,7 @@ jobs:
           export RESQGRID_BROWSER_ARTIFACT_DIR="$GITHUB_WORKSPACE/test-results/browser"
           node scripts/verify-phase3a-http.cjs
           RESQGRID_REQUIRE_H3=1 node scripts/verify-phase3b-http.cjs
+          node scripts/verify-metro-browser.cjs
           node scripts/verify-unified-browser.cjs
           node scripts/verify-command-browser.cjs
           node scripts/verify-phase2a-browser.cjs
@@ -87,7 +88,8 @@ jobs:
                  joint-confirmed.png joint-shortage-after-evidence.png joint-three-slot-bundle.png
                  coverage-comparison.png coverage-traveling.png coverage-returned.png
                  command-centre.png intersection-priority.png intersection-mobile.png command-traffic-walkthrough.webm
-                 unified-recommendation.png unified-dispatch.png unified-priority.png unified-response.png unified-mobile.png unified-walkthrough.webm)
+                 unified-recommendation.png unified-dispatch.png unified-priority.png unified-response.png unified-mobile.png unified-walkthrough.webm
+                 metro-map.png metro-comparison.png metro-mobile.png metro-walkthrough.webm)
           if test -f "$GITHUB_WORKSPACE/datasets/hyderabad/roads.json"; then
             files+=(hyderabad-released.png)
           fi

@@ -27,7 +27,7 @@ async function main() {
       assert.equal(response.status(), 200, await response.text());
       return response.json();
     });
-    await page.goto(origin + "/");
+    await page.goto(origin + "/prototype");
     await page.getByRole("heading", {name: "Emergency Command Centre"}).waitFor();
     await page.getByRole("group", {name: "Interactive Hyderabad road map"}).waitFor();
     await button("Fire station 1").focus();
@@ -75,7 +75,7 @@ async function main() {
     assert.equal(second.routes.length, 2);
     assert.equal(second.coverage.covered_weight, 0);
     await page.screenshot({path: path.join(output, "unified-response.png"), fullPage: true});
-    assert.equal(new URL(page.url()).pathname, "/");
+    assert.equal(new URL(page.url()).pathname, "/prototype");
     await page.setViewportSize({width: 390, height: 844});
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({path: path.join(output, "unified-mobile.png"), fullPage: true});

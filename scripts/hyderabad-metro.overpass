@@ -1,0 +1,5 @@
+[out:json][timeout:120][maxsize:268435456];
+way["highway"~"^(motorway|motorway_link|trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link)$"](17.18,78.21,17.65,78.72)->.roads;
+.roads out body;
+rel(bw.roads)["type"~"^restriction"];out body;
+node(w.roads);out body;

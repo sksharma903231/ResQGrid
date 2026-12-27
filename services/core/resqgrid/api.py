@@ -10,6 +10,7 @@ from .domain import Observation, DomainError
 from .simulation import load_fixture, observations, public_config
 from .application import Session
 from .traffic_demo import traffic_demo
+from .metro import frame as metro_frame, setup as metro_setup
 from .command_centre import frame as command_frame, setup as command_setup
 from .progression import load_scenarios, public_catalog, generate_run
 
@@ -230,3 +231,12 @@ def simulator_setup():
 @app.post("/api/simulator")
 def simulator_frame(payload: dict):
     return command_frame(payload)
+
+@app.get("/api/metro")
+def metro_catalog():
+    return metro_setup()
+
+
+@app.post("/api/metro")
+def metro_replay(payload: dict):
+    return metro_frame(payload)

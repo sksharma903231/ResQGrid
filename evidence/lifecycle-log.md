@@ -109,3 +109,7 @@ Verified published c3709ed and [run 6](https://github.com/sksharma903231/ResQGri
 ### Unified Hyderabad command centre — 2026-12-27
 - Default route now runs the incident-to-response flow on one clock. Reused existing evidence schedules, Hyderabad geometry, Dcov, allocation lifecycle and clearance-safe traffic comparison. Signal passage feeds back into route position and arrival. Follow-up recommendations retain the first confirmed route.
 - Local production Playwright walkthrough passed through both confirmations, moving vehicle, priority passage, coverage and reset. Inspected desktop and 390px screenshots. Corrected the initial signal anchor and mobile map height. Strict H3 regression passed 82 tests and the Vercel-mode static export built successfully.
+
+### Interactive metro simulator — 2026-12-27
+- Imported the separately licensed Hyderabad metro and ORR extract with embedded provenance. Connected map placement, configurable evidence, automatic alarm ingestion, directed route calculation, reserve/coverage state and traffic to paired nearest-eligible and Dcov runs.
+- Strict H3 regression passed 85 tests and production Next.js build passed. The metro browser workflow placed three incidents, dispatched under two policies and added the third while units were traveling. Existing advanced labs remain in the local build. Hosted stateless prototype and traffic replay are available separately.

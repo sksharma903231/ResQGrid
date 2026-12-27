@@ -38,7 +38,7 @@ npm run build
 npm run start
 ```
 
-Open [the command centre](http://127.0.0.1:3000/). Select a scenario and start the simulation. It pauses for a ready dispatch recommendation. Confirm the route, then play or step the simulation to follow the vehicle, traffic phase, residual coverage and event timeline. The Advanced labs menu retains the original incident, dispatch, coverage and traffic inspectors on loopback.
+Open [Hyderabad Command Centre](http://127.0.0.1:3000/). Place an incident on the map, set the building and simulated evidence options, and send the alarm. Start or step the shared clock, approve a dispatch and use Compare to inspect both policies. Additional incidents can be placed while the first fleet is responding. Advanced labs remain available through the menu in the local build.
 
 See the [benchmark results and reproduction commands](benchmarks/README.md), [Codex Evidence Pack](evidence/README.md), [release checks](evidence/release/README.md), and [OpenStreetMap dataset provenance](datasets/hyderabad/README.md). Keep both services bound to loopback for the submission demonstration.
 

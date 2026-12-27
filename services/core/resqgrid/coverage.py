@@ -184,7 +184,7 @@ class Coverage:
 
 def coverage_matrix(world: World, units: tuple[Unit, ...], now_s: int) -> Coverage:
     if (len(units) > 12 or len({u.unit_id for u in units}) != len(units)
-            or any(u.node not in world.xy for u in units) or type(now_s) is not int or not 0 <= now_s <= 180):
+            or any(u.node not in world.xy for u in units) or type(now_s) is not int or not 0 <= now_s <= max(180, world.ttl_s)):
         raise DomainError("INVALID", "Invalid bounded coverage snapshot")
     profiles = tuple(sorted(world.profiles, key=lambda p: (p.cell, p.profile_id)))
     ids, diagnostics = [], []

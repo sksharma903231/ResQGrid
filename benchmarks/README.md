@@ -13,3 +13,7 @@ Use the locked runtime in the root README. Traffic output reproduces byte-for-by
 In the full competing-request replay, both policies serve all 11 vehicles. Emergency delay totals 35 s under normal operation and 13 s under priority. Civilian waiting rises from 116 s to 158 s. The civilian-only control gives identical results. The truncated run records observed wait and separates unserved vehicles from completed passages.
 
 The release checks reran both existing oracle suites with 64/64 matches each. In the suboptimal-greedy dispatch fixture, C and D cover the same slots with aggregate ETAs of 52 s and 7 s respectively. In the unfavorable late-base trajectory, coverage-first raises the later summed ETA from 2 s to 28 s. The raw reports include solver limits and equal-outcome cases. These are synthetic development comparisons.
+
+## Interactive Hyderabad metro comparison
+
+`services/core/tests/test_metro.py` records a three-location development replay, including an alarm at simulated t=45 s while previous vehicles are moving. Dispatch approvals occur at 15 and 60 s. At the second incident, Dcov brings specialist support from 2,298 s to 1,527 s, while its base response arrives at 1,884 s versus 1,527 s with nearest eligible. At the first incident, Dcov arrives 24 s later. The later incident has the same base arrival of 1,047 s in both arms. At the 650 s metric snapshot, both policies cover 2 modeled zones. Emergency delay is 0 s versus 4 s and civilian waiting is 3,820 s in both arms. Those outcomes use the same input and the same traffic rules.
