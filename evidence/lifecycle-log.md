@@ -88,3 +88,9 @@ Stage-one milestone committed as 7ea552c (guarded residual coverage, exact-time 
 ## Independent Phase 3B review, 27 December 2026 IST
 
 Verified published c3709ed and [run 6](https://github.com/sksharma903231/ResQGrid/actions/runs/52069127220). Core and web passed, including mandatory actual H3. Browser passed the old three workflows, then timed out on a corrupt heading in the coverage test. No run 6 archive. Reproduced cross-session release at revision 9 and misleading held-demand display. Correction e1d0f58 covers API scoping, TTL evidence history, residual metrics and explanations, browser encoding/assertions and CI checkpoint integrity. Strict local tests 67/67, typecheck, build, both production proxy tests, additional 256 oracle checks and stored experiment replay passed. Local Edge launch blocked, loopback across processes inaccessible. Owner reported pushing the correction, but the public main commit list, Actions list and local tracking ref still showed c3709ed at recheck. Git DNS blocked here. Gate remains open pending publication and corrected browser provenance. See [independent review](phase3b-independent-review.md).
+
+### Phase 3C entry gate — 2026-12-27
+- Added all nine owner-approved efficiency rules to AGENTS.md (360c4ae; documentation only).
+- `git ls-remote origin refs/heads/main` and `git push origin main` failed: Could not resolve host: github.com.
+- Independently opened the public GitHub main commit history and Actions list. Latest published revision remains c3709ed5efc4ae19343d8afb29066d6ec6efdfe0; latest visible run #6 (52069127220) failed. Corrected commits e1d0f58 and e1a8013 are present locally but not yet visible remotely. Corrected CI and browser artifacts cannot be verified until publication.
+- No new application changes or tests; Phase 3C geographic integration remains gated pending corrected CI and artifacts. Next action: normal fast-forward push of local main from the owner's network-enabled terminal.
