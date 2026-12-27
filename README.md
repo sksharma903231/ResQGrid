@@ -38,7 +38,7 @@ npm run build
 npm run start
 ```
 
-Open [Hyderabad Command Centre](http://127.0.0.1:3000/). Place an incident on the map, set the building and simulated evidence options, and send the alarm. Start or step the shared clock, approve a dispatch and use Compare to inspect both policies. Additional incidents can be placed while the first fleet is responding. Advanced labs remain available through the menu in the local build.
+Open [Hyderabad Command Centre](http://127.0.0.1:3000/). Place an incident on the map, set the building and simulated evidence options, and send the alarm. Start or step the shared clock, approve a dispatch and use Compare to inspect both policies. Additional incidents can be placed while the first fleet is responding. Select Follow beside a truck to zoom to its route. Change the traffic profile to replay the same inputs. [Traffic model and assumptions](docs/hyderabad-traffic-model.md). Advanced labs remain available through the menu in the local build.
 
 See the [benchmark results and reproduction commands](benchmarks/README.md), [Codex Evidence Pack](evidence/README.md), [release checks](evidence/release/README.md), and [OpenStreetMap dataset provenance](datasets/hyderabad/README.md). Keep both services bound to loopback for the submission demonstration.
 

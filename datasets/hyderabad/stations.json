@@ -1,0 +1,74 @@
+{
+  "opencity": {
+    "url": "https://data.opencity.in/dataset/hyderabad-fire-stations",
+    "dataset_date": "2018-09",
+    "catalog_resource_updated": "2023-06-06",
+    "license": "Public Domain (catalog label)",
+    "coordinate_use": "KML download denied by upstream HTTP 403; no OpenCity coordinates used"
+  },
+  "department": {
+    "url": "https://tgfireuat.cgg.gov.in/home/Home/knowurfstn",
+    "checked_at": "2026-12-27",
+    "source_date": null,
+    "sha256": "682f4d7f635da54c9e0a24712d682e481b4d1fa16180e4e03b8a3d4fed724c91"
+  },
+  "coordinate_source": {
+    "license": "ODbL-1.0",
+    "endpoint": "https://overpass.kumi.systems/api/interpreter",
+    "snapshot_at": "2026-12-27T17:16:11Z",
+    "retrieved_at": "2026-12-27T17:17:59.1106384+00:00",
+    "raw_sha256": "be2e9337796de7d874651815ba7f07e9e538107e11b5d84780829d93134e895e"
+  },
+  "stations": [
+    {
+      "name": "Punjagutta",
+      "department_identity": "Punjagutta",
+      "position": [
+        17.4127048,
+        78.4088851
+      ],
+      "osm": "https://www.openstreetmap.org/node/8111098052",
+      "cross_check": "OSM spelling Panjagutta"
+    },
+    {
+      "name": "Secunderabad · S P Road",
+      "department_identity": "Secunderabad",
+      "position": [
+        17.4430832,
+        78.4855137
+      ],
+      "osm": "https://www.openstreetmap.org/node/582824404",
+      "cross_check": "OSM S P Road Fire Station and named Secunderabad site on Sardar Patel Road"
+    },
+    {
+      "name": "Kukatpally · JNTU map point",
+      "department_identity": "Kukatpalli",
+      "position": [
+        17.4913591,
+        78.3910857
+      ],
+      "osm": "https://www.openstreetmap.org/node/11736392871",
+      "cross_check": "Official locality match; OSM description JNTU fire station; building identity not independently confirmed"
+    },
+    {
+      "name": "Malakpet",
+      "department_identity": "Malakpet",
+      "position": [
+        17.3684668,
+        78.5018438
+      ],
+      "osm": "https://www.openstreetmap.org/node/3628741330",
+      "cross_check": "Named identity match"
+    },
+    {
+      "name": "Moghalpura",
+      "department_identity": "Moghalpura",
+      "position": [
+        17.3595023,
+        78.4767749
+      ],
+      "osm": "https://www.openstreetmap.org/node/8978092814",
+      "cross_check": "OSM English name Moghulpura; transliteration match"
+    }
+  ]
+}

@@ -1,17 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Map as LeafletMap, LayerGroup } from "leaflet";
+import type { Map as LeafletMap, LayerGroup, Marker } from "leaflet";
 import Link from "next/link";
 import "leaflet/dist/leaflet.css";
 import "./metro.css";
 
 type Point = [number, number];
 type Setup = { bbox: [number, number, number, number]; nodes: number; arcs: number; orr: Point[][]; end: number;
-  scenarios: { id: string; label: string }[]; stations: { id: string; position: Point; specialist: boolean }[] };
+  scenarios: { id: string; label: string }[];
+  stations: { id: string; name: string; position: Point; staging: Point; specialist: boolean; osm: string }[];
+  signals: [number, number, number][]; routable_signals: number; signal_snapshot_at: string;
+  traffic_profiles: { id: string; label: string }[]; default_traffic_profile: string;
+};
 type IncidentInput = { type: string; severity: number; extent: string; sensors: boolean; lat: number; lon: number; time: number };
 type Placement = { id: string; position: Point; selected: Point; time: number };
-type Route = { unit_id: string; incident_id: string; slot_id: string; depart_s: number; arrive_s: number; arrived: boolean; path: Point[] };
+type Route = { unit_id: string; incident_id: string; slot_id: string; depart_s: number; arrive_s: number; arrived: boolean; path: Point[]; legs: [number, number][];
+  signals: { index: number; id: number; enter: number; pass: number; movement: string }[] };
 type Unit = { id: string; state: string; specialist: boolean; position: Point };
 type Decision = { incident: string; slot: string; unit: string | null; eta: number | null; path: Point[] };
 type Case = { id: string; passport: { assertions: Record<string, { value: unknown; status: string; alternatives?: {value: unknown}[] }> };
@@ -19,9 +24,9 @@ type Case = { id: string; passport: { assertions: Record<string, { value: unknow
   evidence: { event_id: string; received_s: number; field: string; source_kind: string; value: unknown }[] };
 type Arm = { units: Unit[]; incidents: Case[]; decisions: Decision[]; routes: Route[];
   coverage: { covered: number; weight: number; backup: number; zones: { position: Point; count: number }[] };
-  waits: { emergency: number; civilian: number }; plan_status: string; traffic: { position: Point; phase: string; green: string[]; queues: Record<string, number> }[];
+  waits: { emergency: number; civilian: number }; plan_status: string; traffic: { id: number; position: Point; phase: string; green: string[]; queues: Record<string, number>; requests: number }[];
   timeline: { revision: number; kind: string; sim_s: number; unit_id?: string }[] };
-type Frame = { time: number; placements: Placement[]; baseline: Arm; resqgrid: Arm };
+type Frame = { time: number; traffic_profile: string; placements: Placement[]; baseline: Arm; resqgrid: Arm };
 type Policy = "baseline" | "resqgrid";
 
 const names = { baseline: "Nearest eligible", resqgrid: "ResQGrid" };
@@ -36,12 +41,32 @@ async function api<T>(data?: unknown): Promise<T> {
   return body;
 }
 
-function MetroMap({ setup, frame, policy, point, pick, selecting, selectCase }: {
-  setup: Setup; frame?: Frame; policy: Policy; point?: Point; pick: (point: Point) => void; selecting: boolean; selectCase: (index: number) => void;
+function truckPoint(route: Route | undefined, now: number, initial: Point): Point {
+  if (!route || !route.legs.length) return initial;
+  let start = 0, end = route.legs.length;
+  while (start < end) {
+    const half = (start + end) >>> 1;
+    if (route.legs[half][1] <= now) start = half + 1;
+    else end = half;
+  }
+  if (start === route.legs.length) return route.path.at(-1)!;
+  const [depart, arrive] = route.legs[start];
+  const position = Math.max(0, (now - depart) / (arrive - depart));
+  const a = route.path[start], b = route.path[start + 1];
+  return [a[0] + (b[0] - a[0]) * position, a[1] + (b[1] - a[1]) * position];
+}
+
+function MetroMap({ setup, frame, policy, point, pick, selecting, selectCase, followId }: {
+  setup: Setup; frame?: Frame; policy: Policy; point?: Point; pick: (point: Point) => void; selecting: boolean; selectCase: (index: number) => void; followId?: string;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const map = useRef<LeafletMap | null>(null);
   const layers = useRef<LayerGroup | null>(null);
+  const signalLayer = useRef<LayerGroup | null>(null);
+  const trucks = useRef(new Map<string, Marker>());
+  const renderedTime = useRef<number | null>(null);
+  const lastPolicy = useRef(policy);
+  const follow = useRef<string | undefined>(undefined);
   const actions = useRef({ pick, selecting, selectCase });
   actions.current = { pick, selecting, selectCase };
   const [leaflet, setLeaflet] = useState<typeof import("leaflet")>();
@@ -66,9 +91,10 @@ function MetroMap({ setup, frame, policy, point, pick, selecting, selectCase }: 
       });
       map.current = instance;
       layers.current = L.layerGroup().addTo(instance);
+      signalLayer.current = L.layerGroup().addTo(instance);
       setLeaflet(L);
     });
-    return () => { cancelled = true; map.current?.remove(); map.current = null; layers.current = null; };
+    return () => { cancelled = true; map.current?.remove(); map.current = null; layers.current = null; signalLayer.current = null; trucks.current.clear(); };
   }, [setup]);
 
   useEffect(() => {
@@ -80,8 +106,8 @@ function MetroMap({ setup, frame, policy, point, pick, selecting, selectCase }: 
     arm?.coverage.zones.forEach(zone => L.circleMarker(zone.position, {
       radius: 21, color: zone.count ? "#0b806e" : "#b91c24", weight: 2, fillOpacity: .18, interactive: false,
     }).addTo(group));
-    setup.stations.forEach((s, i) => L.marker(s.position, { icon: icon(`S${i+1}`, "station-label"), title: `Fictional station ${i+1}` })
-      .bindTooltip(`Fictional station ${i+1}`).addTo(group));
+    setup.stations.forEach((s, i) => L.marker(s.position, { icon: icon(`S${i+1}`, "station-label"), title: s.name })
+      .bindTooltip(s.name).addTo(group));
     arm?.decisions.filter(d => d.path.length > 1).forEach(d => L.polyline(d.path, {
       color: "#006d81", opacity: .85, weight: 4, dashArray: "7 6", interactive: false,
     }).addTo(group));
@@ -94,14 +120,94 @@ function MetroMap({ setup, frame, policy, point, pick, selecting, selectCase }: 
       L.marker(incident.selected, { icon: icon(String(i+1), "incident-label"), title: `Incident ${i+1}` })
         .on("click", () => actions.current.selectCase(i)).bindTooltip(`Incident ${i+1}`).addTo(group);
     });
-    (arm?.units ?? []).forEach(unit => L.circleMarker(unit.position, {
-      radius: 7, color: "#103040", weight: 2, fillOpacity: 1, fillColor: unit.specialist ? "#f1b747" : "#6de9e2",
-    }).bindTooltip(`${unit.id} · ${words(unit.state)}`).addTo(group));
-    arm?.traffic.forEach(signal => L.circleMarker(signal.position, {
-      radius: 5, color: "#172c34", weight: 2, fillOpacity: 1, fillColor: signal.green.includes("east") ? "#4ee48c" : "#ef5260",
-    }).bindTooltip(`${words(signal.phase)} · East ${signal.queues.east} queued · North ${signal.queues.north} queued`).addTo(group));
     if (point) L.circleMarker(point, { radius: 10, color: "#a62742", weight: 3, fillOpacity: .3, interactive: false }).addTo(group);
   }, [leaflet, setup, frame, policy, point]);
+
+  useEffect(() => {
+    if (!leaflet || !map.current || !signalLayer.current) return;
+    const L = leaflet, instance = map.current, layer = signalLayer.current;
+    const arm = frame?.[policy];
+    const ahead = arm?.routes.find(route => route.unit_id === followId)?.signals.find(signal => signal.pass >= (frame?.time ?? 0));
+    const live = new Map((arm?.traffic ?? []).map(signal => [signal.id, signal]));
+    const render = () => {
+      layer.clearLayers();
+      if (host.current) host.current.dataset.zoom = String(instance.getZoom());
+      if (instance.getZoom() >= 13) {
+        const bounds = instance.getBounds();
+        for (const [id, lat, lon] of setup.signals) {
+          if (live.has(id) || !bounds.contains([lat, lon])) continue;
+          L.circleMarker([lat, lon], { radius: 4, color: "#3a4650", weight: 1, fillColor: "#e3e1d5", fillOpacity: 1 })
+            .bindTooltip("Mapped traffic signal").addTo(layer);
+        }
+      }
+      for (const signal of live.values()) {
+        const clearance = signal.phase.startsWith("CLEAR");
+        const movement = ahead?.id === signal.id ? ahead.movement : "east";
+        const color = signal.green.includes(movement) ? "#269941" : "#da3343";
+        L.circleMarker(signal.position, { radius: 6, color: clearance ? "#e99a27" : "#142731", weight: clearance ? 3 : 2, fillOpacity: 1, fillColor: color })
+          .bindTooltip(`${words(signal.phase)} · North ${signal.queues.north} · East ${signal.queues.east} queued · ${signal.requests} priority requests`)
+          .addTo(layer);
+      }
+    };
+    render();
+    instance.on("moveend zoomend", render);
+    return () => { instance.off("moveend zoomend", render); };
+  }, [leaflet, setup, frame, policy, followId]);
+
+  useEffect(() => {
+    if (!leaflet || !map.current) return;
+    const L = leaflet, instance = map.current, arm = frame?.[policy];
+    const vehicles = arm?.units ?? setup.stations.map(s => ({id: s.id, position: s.staging, state: "AVAILABLE", specialist: s.specialist}));
+    const target = frame?.time ?? 0;
+    const initial = lastPolicy.current === policy && (renderedTime.current ?? target) <= target ? renderedTime.current ?? target : target;
+    lastPolicy.current = policy;
+    const animationStart = performance.now();
+    const duration = initial === target ? 0 : 440;
+    const paths = new Map(arm?.routes.map(route => [route.unit_id, route]));
+    for (const unit of vehicles) {
+      if (!trucks.current.has(unit.id)) {
+        const icon = L.divIcon({className: "city-truck", iconSize: [36, 35], iconAnchor: [18, 18],
+          html: `<span aria-hidden="true">🚒</span><b>${unit.id}</b>`});
+        trucks.current.set(unit.id, L.marker(unit.position, {icon, title: `Fire truck ${unit.id}`, zIndexOffset: 500}).addTo(instance));
+      }
+      trucks.current.get(unit.id)?.getElement()?.setAttribute("data-truck", unit.id);
+    }
+    let handle = 0;
+    const render = (wall: number) => {
+      const fraction = duration ? Math.min(1, (wall - animationStart) / duration) : 1;
+      const simulated = initial + Math.max(0, fraction) * (target - initial);
+      renderedTime.current = simulated;
+      for (const unit of vehicles) {
+        const route = paths.get(unit.id);
+        const truck = trucks.current.get(unit.id)!;
+        const position = truckPoint(route, simulated, unit.position);
+        truck.setLatLng(position);
+        const signal = route?.signals.find(s => s.enter <= simulated && simulated < s.pass);
+        const el = truck.getElement();
+        if (el) {
+          el.dataset.position = position.join(",");
+          el.dataset.motion = signal ? "waiting" : unit.state.toLowerCase();
+          el.classList.toggle("truck-waiting", Boolean(signal));
+          el.classList.toggle("truck-specialist", unit.specialist);
+          el.classList.toggle("truck-followed", unit.id === followId);
+        }
+        if (unit.id === followId) {
+          if (follow.current !== followId) {
+            instance.setView(position, Math.max(instance.getZoom(), 15), {animate: false});
+          } else {
+            const pixel = instance.latLngToContainerPoint(position);
+            if (Math.abs(pixel.x - instance.getSize().x / 2) > 65 || Math.abs(pixel.y - instance.getSize().y / 2) > 65) {
+              instance.panTo(position, {animate: false});
+            }
+          }
+        }
+      }
+      follow.current = followId;
+      if (fraction < 1) handle = requestAnimationFrame(render);
+    };
+    handle = requestAnimationFrame(render);
+    return () => cancelAnimationFrame(handle);
+  }, [leaflet, setup, frame, policy, followId]);
 
   return <div className="city-map-wrap">
     <div className={`city-map ${selecting ? "picking" : ""}`} ref={host} role="region" aria-label="Interactive Hyderabad basemap" />
@@ -173,6 +279,8 @@ export default function HyderabadSimulator() {
   const [busy, setBusy] = useState(false);
   const [speed, setSpeed] = useState(5);
   const [policy, setPolicy] = useState<Policy>("resqgrid");
+  const [profile, setProfile] = useState("weekday-day");
+  const [followVehicle, setFollowVehicle] = useState<string>();
   const [selected, setSelected] = useState(0);
   const [compare, setCompare] = useState(false);
   const [error, setError] = useState("");
@@ -182,13 +290,14 @@ export default function HyderabadSimulator() {
   const canDispatch = Boolean(frame && begun && now < (setup?.end ?? 0) && !dispatches.includes(now) &&
     [frame.baseline, frame.resqgrid].some(arm => arm.decisions.some(d => d.unit)));
 
-  async function request(time: number, rows = incidents, commands = dispatches) {
+  async function request(time: number, rows = incidents, commands = dispatches, trafficProfile = profile) {
     if (locked.current) return false;
     locked.current = true;
     setBusy(true);
     setError("");
     try {
-      setFrame(await api<Frame>({ time, incidents: rows, dispatches: commands }));
+      setFrame(await api<Frame>({ time, incidents: rows, dispatches: commands, traffic_profile: trafficProfile }));
+      setProfile(trafficProfile);
       setIncidents(rows);
       setDispatches(commands);
       return true;
@@ -229,14 +338,16 @@ export default function HyderabadSimulator() {
 
   function reset() {
     setPlaying(false); setBegun(false); setFrame(undefined); setIncidents([]); setDispatches([]);
-    setPoint(undefined); setLat(""); setLon(""); setSelected(0); setPlacing(true); setCompare(false); setError("");
+    setFollowVehicle(undefined); setPoint(undefined); setLat(""); setLon(""); setSelected(0); setPlacing(true); setCompare(false); setError("");
   }
 
   const arm = frame?.[policy];
   const placement = frame?.placements[selected];
   const incident = arm?.incidents.find(c => c.id === placement?.id);
   const pending = arm?.decisions.filter(d => d.incident === incident?.id) ?? [];
-  const signal = arm?.traffic[selected];
+  const followedRoute = arm?.routes.find(r => r.unit_id === followVehicle);
+  const nextSignal = followedRoute?.signals.find(s => s.pass >= now);
+  const signal = arm?.traffic.find(s => s.id === nextSignal?.id) ?? arm?.traffic.find(s => s.requests > 0) ?? arm?.traffic.at(0);
   return <main className="metro">
     <header className="metro-top"><div><p>RESQGRID</p><h1>Hyderabad Command Centre</h1></div>
       <div className="metro-links"><span className="metro-badge">Simulation only</span>
@@ -253,6 +364,13 @@ export default function HyderabadSimulator() {
         onClick={() => void request(Math.min(setup?.end ?? now, now + speed))}>Step +{speed}s</button>
       <label>Step size <select value={speed} onChange={e => setSpeed(Number(e.target.value))}><option value={1}>1s</option>
         <option value={5}>5s</option><option value={15}>15s</option><option value={30}>30s</option></select></label>
+      <label>Traffic profile <select value={profile} disabled={busy} onChange={e => {
+        const nextProfile = e.target.value;
+        setPlaying(false);
+        if (frame) void request(now, incidents, dispatches, nextProfile);
+        else setProfile(nextProfile);
+      }}>
+        {setup?.traffic_profiles.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
       <button disabled={busy || incidents.length >= 4} onClick={() => { setPlaying(false); setPlacing(true); setPoint(undefined); setLat(""); setLon(""); }}>Add Incident</button>
       <button className={canDispatch ? "main-action" : ""} disabled={!canDispatch || busy} onClick={() => {
         setPlaying(false); void request(now, incidents, [...dispatches, now]); }}>Dispatch</button>
@@ -260,13 +378,14 @@ export default function HyderabadSimulator() {
       <button disabled={busy} onClick={reset}>Reset</button>
       <output aria-label="Simulation time">{clock(now)}</output>
     </div>
+    <p className="profile-note">Synthetic traffic · IST reference periods · Changing the profile replays the same incidents and dispatch times.</p>
     {error && <p className="metro-error" role="alert">{error}</p>}
     <div className="metro-grid">
       <section className="city-card operations"><header><div><h2>Hyderabad operations map</h2>
-        <p>{setup ? `${setup.nodes.toLocaleString("en-IN")} connected road nodes · ${setup.arcs.toLocaleString("en-IN")} directed segments` : "Loading licensed map data…"}</p></div>
+        <p>{setup ? `${setup.arcs.toLocaleString("en-IN")} directed road segments · ${setup.signals.length} mapped signals` : "Loading licensed map data…"}</p></div>
         <label>Map view <select value={policy} onChange={e => setPolicy(e.target.value as Policy)}><option value="resqgrid">ResQGrid</option>
           <option value="baseline">Nearest eligible</option></select></label></header>
-        {setup && <MetroMap setup={setup} frame={frame} policy={policy} point={point} pick={choose} selecting={placing} selectCase={setSelected} />}
+        {setup && <MetroMap setup={setup} frame={frame} policy={policy} point={point} pick={choose} selecting={placing} selectCase={setSelected} followId={followVehicle} />}
       </section>
       <div className="metro-side">
         {placing && <section className="city-card incident-form"><h2>Place a fire incident</h2>
@@ -301,9 +420,19 @@ export default function HyderabadSimulator() {
             `No compatible vehicle available for ${slotName(d.slot).toLowerCase()}`}</p>)}
         </section>}
         {arm && <section className="city-card fleet"><h2>Response and reserve fleet</h2>
-          <div className="fleet-list">{arm.units.map(u => <div key={u.id}><b>{u.id}</b><span>{u.specialist ? "Specialist" : "Base"}</span><strong>{words(u.state)}</strong></div>)}</div>
+          <p>Station locations sourced. Truck inventory and readiness simulated.</p>
+          <div className="fleet-list">{arm.units.map(u => {
+            const stopped = arm.routes.find(r => r.unit_id === u.id)?.signals.some(s => s.enter <= now && now < s.pass);
+            return <div key={u.id}><b>{u.id}</b><span>{u.specialist ? "Specialist" : "Base"}</span>
+              <strong>{stopped ? "Waiting at signal" : words(u.state)}</strong>
+              <button aria-label={followVehicle === u.id ? `Stop following ${u.id}` : `Follow fire truck ${u.id}`}
+                aria-pressed={followVehicle === u.id} onClick={() => setFollowVehicle(followVehicle === u.id ? undefined : u.id)}>
+                {followVehicle === u.id ? "Following" : "Follow"}
+              </button></div>;
+          })}</div>
           <p>{arm.coverage.covered}/{arm.coverage.weight} modeled zones covered · {arm.coverage.backup} with backup</p>
-          {signal && <p>Signal: {words(signal.phase)} · East queue {signal.queues.east} · North queue {signal.queues.north}</p>}
+          {signal && <p data-testid="signal-phase" data-phase={signal.phase}>Signal {signal.id}: {signal.phase.startsWith("CLEAR") ? "All-red clearance" : words(signal.phase)}
+            {" · "}Green {signal.green.join(", ") || "none"} · East queue {signal.queues.east} · North queue {signal.queues.north} · {signal.requests} priority waiting</p>}
         </section>}
       </div>
     </div>
@@ -314,6 +443,6 @@ export default function HyderabadSimulator() {
         .sort((a, b) => b.t - a.t).slice(0, 12).map(e => <li key={e.k}><time>{clock(e.t)}</time>{e.text}</li>)}</ol>
       </section>}
     <footer>Roads and ORR from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> under ODbL.
-      Fleet locations, fires, timings and sensors are fictional. Routing uses a bounded major-road network and modeled signal approaches.</footer>
+      Station markers use sourced coordinates. Fleet, demand and signal phases are simulated. No live traffic feed. Mapped signals appear at closer zoom levels.</footer>
   </main>;
 }

@@ -34,3 +34,12 @@ body:has(.metro)>.command-nav{display:none}
 .operations header{position:relative;z-index:2;background:#fff}
 .city-map-wrap{isolation:isolate;overflow:hidden}
 .city-map.leaflet-container{position:relative;overflow:hidden}
+
+.city-truck{background:transparent;border:0;text-align:center;white-space:nowrap}
+.city-truck span{display:block;font:24px/24px system-ui,sans-serif;filter:drop-shadow(0 1px 2px #102b36aa)}
+.city-truck b{display:inline-block;background:#103844;color:#fff;border:1px solid white;border-radius:4px;font:700 10px/13px system-ui,sans-serif;padding:0 3px}
+.city-truck.truck-specialist b{background:#704500}.city-truck.truck-waiting b{background:#a63714}
+.city-truck.truck-followed{outline:3px solid #108b93;border-radius:50%}
+.metro .fleet-list div{grid-template-columns:24px minmax(48px,auto) minmax(88px,1fr) auto;align-items:center}
+.metro .fleet-list button{padding:3px 6px;font-size:11px}
+.metro .profile-note{margin:-5px 0 10px;font-size:12px}

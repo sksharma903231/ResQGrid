@@ -32,6 +32,7 @@ nodes = {e["id"]: all_coords[e["id"]] for e in elements if e["type"] == "node"
          and access_ok(e.get("tags", {})) and e.get("tags", {}).get("barrier") in (None, "no")}
 arcs = {}
 orr = []
+ways = {}
 outgoing, incoming = defaultdict(set), defaultdict(set)
 for e in elements:
     if e["type"] != "way":
@@ -48,6 +49,9 @@ for e in elements:
     travel = directions(tags)
     if "oneway" not in tags and road in {"motorway", "motorway_link"}:
         travel = (1,) if travel else ()
+    ways[str(e["id"])] = {key: value for key, value in tags.items()
+                         if key in {"highway", "oneway", "junction", "lanes", "maxspeed", "ref", "name", "access"}
+                         or key.startswith(("lanes:", "maxspeed:", "oneway:"))}
     for a, b in zip(e["nodes"], e["nodes"][1:]):
         if a == b or a not in nodes or b not in nodes or nodes[a] == nodes[b]:
             continue
@@ -78,6 +82,27 @@ result = {"bbox": BBOX, "source": source, "snapshot_at": snapshot, "retrieved_at
           "raw_sha256": sha256(raw).hexdigest(), "license": "ODbL-1.0", "orr": orr,
           "nodes": [[n, *nodes[n]] for n in ids],
           "arcs": [[idx[a], idx[b], w] for (a, b), w in sorted(arcs.items()) if a in keep and b in keep]}
+used_ways = {str(way) for _, _, way in result["arcs"]}
+result["ways"] = {key: ways[key] for key in sorted(used_ways)}
+result["arc_forward"] = []
+# Preserve direction relative to the source way for directional tags.
+order = {item["id"]: {tuple(pair) for pair in zip(item["nodes"], item["nodes"][1:])}
+         for item in elements if item["type"] == "way" and str(item["id"]) in used_ways}
+result["arc_forward"] = [int((ids[a], ids[b]) in order[way]) for a, b, way in result["arcs"]]
+result["signals"] = []
+if len(sys.argv) > 4:
+    points_bytes = Path(sys.argv[4]).read_bytes()
+    points = json.loads(points_bytes)
+    if len(points_bytes) > 5_000_000 or points.get("remark"):
+        raise ValueError("Incomplete signal extract")
+    result["signal_source"] = {"snapshot_at": points["osm3s"]["timestamp_osm_base"],
+                               "retrieved_at": sys.argv[5], "endpoint": sys.argv[6],
+                               "raw_sha256": sha256(points_bytes).hexdigest()}
+    for item in points["elements"]:
+        tags = item.get("tags", {})
+        if item["type"] == "node" and tags.get("highway") == "traffic_signals":
+            result["signals"].append([item["id"], item["lat"], item["lon"], idx.get(item["id"]),
+                                      tags.get("traffic_signals:direction")])
 target = ROOT / "datasets/hyderabad/metro.json.gz"
 target.write_bytes(gzip.compress(json.dumps(result, separators=(",", ":")).encode(), mtime=0))
 print(f"{len(ids)} nodes, {len(result['arcs'])} directed arcs, {len(orr)} ORR segments, {target.stat().st_size} bytes")

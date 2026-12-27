@@ -53,3 +53,5 @@ Browser inspection of public main and signed-in Actions job logs pinpointed a ma
 - Unified product integration, 2026-12-27. Used Playwright to operate the production UI and capture genuine desktop/mobile walkthrough evidence, Python unittest for deterministic state/route assertions, and Vercel project tools for preview preparation.
 
 - Interactive metro integration, 2026-12-27. Bounded Overpass retrieval, Python importer and replay assertions, Playwright browser verification with real OSM tiles, GitHub Actions and Vercel deployment tooling.
+
+- Mapped station and traffic fidelity, 2026-12-27. Used official source metadata, public OSM exports, Python route assertions, Playwright motion and phase checks, and existing publication tooling.
