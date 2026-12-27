@@ -1,0 +1,393 @@
+{
+  "simulation": true,
+  "purpose": "Phase 3B development replay, no new benchmark",
+  "historical_lf_sha256": "4dd138474f03bd1156f16f747197f70b34f3b105ecc34f2016ea93799a9962cb",
+  "replay_parent": "e1d0f58b4e7531a1e0e82641586002607cfd0d96",
+  "python": "3.12.10",
+  "replay_source_sha256_normalized_lf": {
+    "datasets/phase3b-v1.json": "74b805a882851a922b29c42a3705f561ca0b697e3b20e5a39efa11ac152bfdc2",
+    "services/core/resqgrid/coverage.py": "be946aa3bf8bb7122e2fa713d3245ee0ca58c880fcac43e71044bb768baee070",
+    "services/core/resqgrid/coverage_optimizer.py": "c0fe811577d62faef9b04ce030a2ef3153c7ae094af0287ee39d02092d31c8d1",
+    "services/core/resqgrid/coverage_session.py": "03959d77390650b3cf1be2c18ac78e577032a4c54776eb1aafb1b690db29d419",
+    "services/core/resqgrid/coverage_oracle.py": "4b0f86dd813b9f658600945712058f03b46d57a8817abcd035fe79585ef972c4",
+    "services/core/resqgrid/allocation.py": "04d1d993063307fc84e7bacf958b9a1e6c2b2bb55e3f8899c9c78d07b18fd2b7",
+    "services/core/resqgrid/domain.py": "d3f1d225e6a85e8f042278914fd2c726a12d003dadf1bc9347a95aecac23667d",
+    "services/core/resqgrid/routing.py": "93e5e8985ae640c7b07ef9d14bf60d6988764715e5c63c20a4d198fb19546082",
+    "services/core/resqgrid/dispatch.py": "28d6dc1c48f5b1fb00beadbbf280c080602e60b3b6579b01b5435747161ec840",
+    "services/core/resqgrid/joint_session.py": "8ffb188923c0e6416e38cb25bff4b3b893f0df71bd823f2c6d3ff68384b7520b",
+    "services/core/resqgrid/intelligence.py": "09995956df4df4dfe8cc092f2b1728a5841aa0fc3fea923b22f0c0a18106485f",
+    "services/core/resqgrid/progression.py": "e70cadde9c1d789f853cb69b98026e87672dc9ac1c68615c90b3d17c2e3440df",
+    "scripts/run-phase3b-core-experiments.py": "662ebf30db56dba866d8b2819abc022361421c92de250077f1a06e98d86f96fd"
+  },
+  "matched_excluding_timings": {
+    "cases": 34,
+    "trajectories": 5,
+    "oracle": 64,
+    "feasibility_status": 2
+  },
+  "later_outcomes": [
+    {
+      "case": "beneficial-late-specialist",
+      "pair": [
+        {
+          "strategy": "D",
+          "input_sha256": "39804a2df166edde3c13f57388c525f9fdf43b65f469a91109a895f9b181cda0",
+          "later": {
+            "sim_s": 31,
+            "objective": {
+              "high_priority_unmet": 1,
+              "total_unmet": 1,
+              "incidents_with_unmet": 1,
+              "total_eta_s": 27,
+              "specialist_on_base": 0
+            },
+            "slots": [
+              {
+                "incident_id": "later",
+                "slot_id": "base",
+                "unit_id": "U2",
+                "eta_s": 27
+              },
+              {
+                "incident_id": "later",
+                "slot_id": "support",
+                "unit_id": null,
+                "eta_s": null
+              }
+            ],
+            "covered_weight": 2,
+            "weight": 5,
+            "after_coverage_weight": 0,
+            "status": "OPTIMAL",
+            "reviews": [
+              "initial"
+            ]
+          }
+        },
+        {
+          "strategy": "Dcov",
+          "input_sha256": "39804a2df166edde3c13f57388c525f9fdf43b65f469a91109a895f9b181cda0",
+          "later": {
+            "sim_s": 31,
+            "objective": {
+              "high_priority_unmet": 1,
+              "total_unmet": 1,
+              "incidents_with_unmet": 1,
+              "total_eta_s": 10,
+              "specialist_on_base": 0
+            },
+            "slots": [
+              {
+                "incident_id": "later",
+                "slot_id": "base",
+                "unit_id": null,
+                "eta_s": null
+              },
+              {
+                "incident_id": "later",
+                "slot_id": "support",
+                "unit_id": "U1",
+                "eta_s": 10
+              }
+            ],
+            "covered_weight": 5,
+            "weight": 5,
+            "after_coverage_weight": 0,
+            "status": "OPTIMAL",
+            "reviews": [
+              "initial"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "later-arrival-improvement",
+      "pair": [
+        {
+          "strategy": "D",
+          "input_sha256": "9257881cf102b863aa3f36b9c6ecade4e1dbf21027bb959487b4bb67163d4025",
+          "later": {
+            "sim_s": 31,
+            "objective": {
+              "high_priority_unmet": 0,
+              "total_unmet": 0,
+              "incidents_with_unmet": 0,
+              "total_eta_s": 51,
+              "specialist_on_base": 0
+            },
+            "slots": [
+              {
+                "incident_id": "later",
+                "slot_id": "base",
+                "unit_id": "U2",
+                "eta_s": 27
+              },
+              {
+                "incident_id": "later",
+                "slot_id": "support",
+                "unit_id": "U1",
+                "eta_s": 24
+              }
+            ],
+            "covered_weight": 5,
+            "weight": 5,
+            "after_coverage_weight": 0,
+            "status": "OPTIMAL",
+            "reviews": [
+              "initial"
+            ]
+          }
+        },
+        {
+          "strategy": "Dcov",
+          "input_sha256": "9257881cf102b863aa3f36b9c6ecade4e1dbf21027bb959487b4bb67163d4025",
+          "later": {
+            "sim_s": 31,
+            "objective": {
+              "high_priority_unmet": 0,
+              "total_unmet": 0,
+              "incidents_with_unmet": 0,
+              "total_eta_s": 34,
+              "specialist_on_base": 0
+            },
+            "slots": [
+              {
+                "incident_id": "later",
+                "slot_id": "base",
+                "unit_id": "U2",
+                "eta_s": 24
+              },
+              {
+                "incident_id": "later",
+                "slot_id": "support",
+                "unit_id": "U1",
+                "eta_s": 10
+              }
+            ],
+            "covered_weight": 5,
+            "weight": 5,
+            "after_coverage_weight": 0,
+            "status": "OPTIMAL",
+            "reviews": [
+              "initial"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "unfavorable-late-base",
+      "pair": [
+        {
+          "strategy": "D",
+          "input_sha256": "28df6bd46b61e5eb9b95fe557eb75654e6bc600bdb6f0762447c8fc2b7cf02f6",
+          "later": {
+            "sim_s": 31,
+            "objective": {
+              "high_priority_unmet": 0,
+              "total_unmet": 0,
+              "incidents_with_unmet": 0,
+              "total_eta_s": 2,
+              "specialist_on_base": 0
+            },
+            "slots": [
+              {
+                "incident_id": "later",
+                "slot_id": "base",
+                "unit_id": "U2",
+                "eta_s": 2
+              }
+            ],
+            "covered_weight": 2,
+            "weight": 5,
+            "after_coverage_weight": 0,
+            "status": "OPTIMAL",
+            "reviews": [
+              "initial"
+            ]
+          }
+        },
+        {
+          "strategy": "Dcov",
+          "input_sha256": "28df6bd46b61e5eb9b95fe557eb75654e6bc600bdb6f0762447c8fc2b7cf02f6",
+          "later": {
+            "sim_s": 31,
+            "objective": {
+              "high_priority_unmet": 0,
+              "total_unmet": 0,
+              "incidents_with_unmet": 0,
+              "total_eta_s": 28,
+              "specialist_on_base": 1
+            },
+            "slots": [
+              {
+                "incident_id": "later",
+                "slot_id": "base",
+                "unit_id": "U1",
+                "eta_s": 28
+              }
+            ],
+            "covered_weight": 5,
+            "weight": 5,
+            "after_coverage_weight": 0,
+            "status": "OPTIMAL",
+            "reviews": [
+              "initial"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "equal-budget-zero",
+      "pair": [
+        {
+          "strategy": "D",
+          "input_sha256": "6755e2cdd5329e8dc0d06fe736ea91001ed1955b231b3fd35a3c0f8710a1a31f",
+          "later": {
+            "sim_s": 31,
+            "objective": {
+              "high_priority_unmet": 1,
+              "total_unmet": 1,
+              "incidents_with_unmet": 1,
+              "total_eta_s": 27,
+              "specialist_on_base": 0
+            },
+            "slots": [
+              {
+                "incident_id": "later",
+                "slot_id": "base",
+                "unit_id": "U2",
+                "eta_s": 27
+              },
+              {
+                "incident_id": "later",
+                "slot_id": "support",
+                "unit_id": null,
+                "eta_s": null
+              }
+            ],
+            "covered_weight": 2,
+            "weight": 5,
+            "after_coverage_weight": 0,
+            "status": "OPTIMAL",
+            "reviews": [
+              "initial"
+            ]
+          }
+        },
+        {
+          "strategy": "Dcov",
+          "input_sha256": "6755e2cdd5329e8dc0d06fe736ea91001ed1955b231b3fd35a3c0f8710a1a31f",
+          "later": {
+            "sim_s": 31,
+            "objective": {
+              "high_priority_unmet": 1,
+              "total_unmet": 1,
+              "incidents_with_unmet": 1,
+              "total_eta_s": 27,
+              "specialist_on_base": 0
+            },
+            "slots": [
+              {
+                "incident_id": "later",
+                "slot_id": "base",
+                "unit_id": "U2",
+                "eta_s": 27
+              },
+              {
+                "incident_id": "later",
+                "slot_id": "support",
+                "unit_id": null,
+                "eta_s": null
+              }
+            ],
+            "covered_weight": 2,
+            "weight": 5,
+            "after_coverage_weight": 0,
+            "status": "OPTIMAL",
+            "reviews": [
+              "initial"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "release-and-return",
+      "pair": [
+        {
+          "strategy": "D",
+          "input_sha256": "f7e67cf9bdfe42e0e071e079f37c33fa0e8de663f30943940ae72fc1bb0207ff",
+          "later": {
+            "sim_s": 31,
+            "objective": {
+              "high_priority_unmet": 1,
+              "total_unmet": 1,
+              "incidents_with_unmet": 1,
+              "total_eta_s": 27,
+              "specialist_on_base": 0
+            },
+            "slots": [
+              {
+                "incident_id": "later",
+                "slot_id": "base",
+                "unit_id": "U2",
+                "eta_s": 27
+              },
+              {
+                "incident_id": "later",
+                "slot_id": "support",
+                "unit_id": null,
+                "eta_s": null
+              }
+            ],
+            "covered_weight": 2,
+            "weight": 5,
+            "after_coverage_weight": 0,
+            "status": "OPTIMAL",
+            "reviews": [
+              "initial"
+            ]
+          }
+        },
+        {
+          "strategy": "Dcov",
+          "input_sha256": "f7e67cf9bdfe42e0e071e079f37c33fa0e8de663f30943940ae72fc1bb0207ff",
+          "later": {
+            "sim_s": 31,
+            "objective": {
+              "high_priority_unmet": 1,
+              "total_unmet": 1,
+              "incidents_with_unmet": 1,
+              "total_eta_s": 10,
+              "specialist_on_base": 0
+            },
+            "slots": [
+              {
+                "incident_id": "later",
+                "slot_id": "base",
+                "unit_id": null,
+                "eta_s": null
+              },
+              {
+                "incident_id": "later",
+                "slot_id": "support",
+                "unit_id": "U1",
+                "eta_s": 10
+              }
+            ],
+            "covered_weight": 5,
+            "weight": 5,
+            "after_coverage_weight": 0,
+            "status": "OPTIMAL",
+            "reviews": [
+              "initial"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

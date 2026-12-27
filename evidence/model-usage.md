@@ -27,3 +27,7 @@ Phase 2B (2026-12-26 IST): GPT-6.2 family known from environment; exact current 
 2026-12-27 IST Phase 3B implementation kickoff: owner explicitly selected GPT-6.2 Sol with High reasoning effort in approval prompt. Runtime family GPT-6.2; actual picker/effort not independently visible or separately confirmed; record owner-directed selection, not proof of UI change. Rationale exact search/independent oracle, concurrency and event-time lifecycle. No delegation or self-initiated model switch.
 
 2026-12-27 IST Phase 3B stage two: runtime model family GPT-6.2. Exact picker label and reasoning effort are not independently visible and not confirmed for this turn; unknown. Prior owner-directed Sol High was stage-one, not assumed current. Recommendation for integration had been Sol Medium, High for concurrency/verification, not proof of actual settings. No model changes or delegation initiated. Work: validated session/API and schematic UI, strict H3/runtime handling, CI correction, contract and production verification, evidence and publication attempt.
+
+## Independent Phase 3B review, 27 December 2026 IST
+
+Runtime identity gpt-6.3-astra (GPT-6.3 Astra). Owner requested High for this independent audit. Actual effort setting not independently exposed. This assignment warrants checking conflicting reservations, pruning proofs, counterexamples, experimental comparability and signed-in CI diagnostics. No model change or delegation initiated. Result and limits in [review](phase3b-independent-review.md).

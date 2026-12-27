@@ -136,3 +136,7 @@ $env:RESQGRID_BROWSER_ARTIFACT_DIR = Join-Path (Get-Location) "evidence/browser/
 node scripts/verify-phase2b-local.cjs
 ```
 For HTTP-only verification, additionally set RESQGRID_VERIFY_HTTP_ONLY=1; remove it for browser tests. Use RESQGRID_BACKEND_PORT and RESQGRID_WEB_PORT for unused ports if needed. Default normal build after alternate ports. CI uses Chromium with pinned H3 and uploads screenshots only when the job succeeds. See [integration evidence](evidence/tests/phase3b-integration-verification.md). Stage-two implementation is local and verified at HTTP level; browser and remote CI remain review-gate evidence until observed passing.
+
+## Independent Phase 3B review
+
+See the [findings, verification matrix and remaining gate](evidence/phase3b-independent-review.md). From the root, run `python scripts/verify-phase3b-replay.py` using the locked Python 3.12 environment. This recomputes development results into a temporary file and compares all recorded cases, trajectories, oracle and feasibility results excluding timing keys. GitHub run 6 passed the native H3 check and three browser flows, then failed the coverage locator. The corrected browser workflow and archive still need verification.

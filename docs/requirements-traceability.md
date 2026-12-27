@@ -76,3 +76,10 @@ Phase 3B stage-one approved amendments: 3B-AT01 zero-weight/unique cell/group co
 - 3B-AT08 API and production route implemented, typecheck/build PASS; actual backend map values, directed segment position, H3/fallback, before/after comparison, active route/event-time state and recorded experiments verified by API and HTTP. UI browser interaction remains pending (Edge launch blocked before navigation); no new screenshot claimed.
 - 3B-AT05/06/07/09 HTTP integration PASS: four added API tests, 59/59 strict suite (includes 40 prior regressions and 64 independent coverage oracle cases inside a test); competing requests 200/409, stale/reset/session isolation, exact release/return and admitted later incident; Next/FastAPI live same-origin smoke verified. Browser regressions/CI pending.
 - 3B-AT10 existing paired results preserved, served via read-only endpoint, verified five paired cases and input digests; no new benchmark or claim of universal benefit. 3B-AT11 remains plan only. 3B-AT12 pending public commit, Linux CI and genuine browser artifacts. Stop at review gate; no Phase 3C.
+
+### Independent Phase 3B review, 27 December 2026 IST
+
+- AT02 passed Linux native index and boundary test on c3709ed and strict local e1d0f58. Explicit blocked fallback remains covered.
+- AT01/03/04/10 passed bounded review including 256 additional permuted development seeds, adverse outcome, five complete paired replays and 34 snapshots. Distinguish pending shortfall from review-held demand.
+- AT05/06/07 passed local correction tests for cross-session release rejection and expiry history independent of simulation stride. No traffic or real-world assumptions added.
+- AT08/09/12 still open. Run 6 verified the three previous browser workflows but failed Phase 3B. Corrected e1d0f58 passed 67 local tests and production HTTP. Require published rerun and genuine archive inspection. AT11 stays planning only. See [audit](../evidence/phase3b-independent-review.md).
