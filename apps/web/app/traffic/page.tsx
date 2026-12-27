@@ -36,11 +36,23 @@ export default function TrafficPage() {
   const [endpoint, setEndpoint] = useState('/api/traffic/replay');
   const end = (replay?.horizon_s ?? 1) - 1;
   useEffect(() => {
-    const controller = new AbortController();
     const sid = window.location.hash.slice(1);
     const replayUrl = /^[a-f0-9]{32}$/.test(sid) ? `/api/coverage-sessions/${sid}/traffic` : "/api/traffic/replay";
     setEndpoint(replayUrl);
-    fetch(replayUrl, {signal: controller.signal, cache: "no-store"})
+    const syncReplay = () => {
+      const next = window.location.hash.slice(1);
+      setEndpoint(/^[a-f0-9]{32}$/.test(next) ? `/api/coverage-sessions/${next}/traffic` : "/api/traffic/replay");
+    };
+    window.addEventListener("hashchange", syncReplay);
+    return () => window.removeEventListener("hashchange", syncReplay);
+  }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    setReplay(undefined);
+    setError(false);
+    setTime(0);
+    setPlaying(false);
+    fetch(endpoint, {signal: controller.signal, cache: "no-store"})
       .then(response => {
         if (!response.ok) throw new Error("Replay unavailable");
         return response.json();
@@ -48,7 +60,7 @@ export default function TrafficPage() {
       .then(setReplay)
       .catch(() => { if (!controller.signal.aborted) setError(true); });
     return () => controller.abort();
-  }, []);
+  }, [endpoint]);
   const active = playing && time < end;
   useEffect(() => {
     if (!active) return;

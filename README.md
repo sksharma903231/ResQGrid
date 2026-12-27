@@ -2,7 +2,7 @@
 
 **SIMULATION ONLY.** Hyderabad-inspired emergency-response engineering experiment, not an operational service, safety-certified system, fire prediction, or traffic controller.
 
-Status: Phase 2B implementation checkpoint. Phase 2A published and CI passed at af52924; Phase 2B 28/28 Python tests and frontend typecheck/build passed. Four synthetic incident families with evolving evidence and capability review; new browser run, publication and CI pending. No live integration, benchmark or release.
+The submission build brings incident intelligence, joint dispatch, coverage routing and emergency traffic replay into one local command centre.
 
 ## Run the submission build locally
 

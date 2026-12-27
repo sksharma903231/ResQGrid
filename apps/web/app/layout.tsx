@@ -7,7 +7,7 @@ export default function Layout({children}: {children: ReactNode}) {
     <nav className="command-nav" aria-label="Workspaces">
       <Link href="/command" className="command-brand">ResQGrid</Link>
       <Link href="/">Incidents</Link><Link href="/joint">Dispatch</Link>
-      <Link href="/coverage">Coverage</Link><Link href="/traffic">Traffic</Link>
+      <Link href="/coverage">Coverage</Link><a href="/traffic">Traffic</a>
     </nav>
     {children}
   </body></html>;

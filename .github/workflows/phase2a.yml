@@ -18,6 +18,11 @@ jobs:
         env:
           RESQGRID_REQUIRE_H3: "1"
       - run: python -c "from resqgrid.api import app; print(app.title)"
+      - name: Reproduce recorded traffic benchmark
+        working-directory: .
+        run: |
+          python scripts/run-traffic-benchmark.py /tmp/resqgrid-traffic.json
+          cmp benchmarks/traffic-replay.json /tmp/resqgrid-traffic.json
   web:
     runs-on: ubuntu-latest
     defaults:
