@@ -105,3 +105,15 @@ Use Python core because simulation and optimization tooling, type annotations/da
 | existing incident GET/recommend/confirm | evidence-only snapshot, policy, revision-bound reservation; no automatic override |
 
 See docs/phase2b-methodology.md. API and typed UI contracts extended with additive snapshot fields; scope fixed one compartment and one active incident per dynamic run. Legacy test suite preserved. No real infrastructure or H3 integration.
+
+## Phase 3A implemented extension
+JointSession owns two sealed Phase 2B observable queues, per-incident journals/history/passport, current slot counts, one shared fleet, graph and CAS revision. The reducer is reused; fictional-multi-slot-v1 projects tags into separate slots. Allocation module receives only eligible visible DTOs and graph; no hidden/future state. Pure candidate_matrix -> A/B/C/D plan outputs; independently tested exhaustive oracle. Shared reservation map keyed case/slot; atomic staged bundle under session RLock with explicit partial, stale/session-bound token checks, idempotency. Prior reservation remains until a later modeled release policy (not implemented). User-approved all strategies use the same mandatory eligibility; no traffic or coverage yet.
+
+| Endpoint | Contract |
+|---|---|
+| POST /api/joint-sessions | seed, optional replace_session_id -> new session id and snapshot, bounded registry (16); 201 |
+| GET /api/joint-sessions/{id} | admitted passport/journal/evidence revision/history/requirements/counts/reservations per incident, fleet, audit |
+| POST /api/joint-sessions/{id}/step | expected_revision -> same shared clock advances, all due observations admitted; 409 stale/horizon |
+| POST /api/joint-sessions/{id}/compare | expected_revision -> session-bound comparison, four deterministic strategy plans, outputs by slot, review cases, version, objectives |
+| POST /api/joint-sessions/{id}/confirm | expected_revision, recommendation_id, strategy, confirmation_key, reason, allow_partial -> atomic bundle snapshot; 409 stale, incompatible or no new assignments, incomplete acknowledgement missing; 422 invalid |
+UI /joint links from original UI; uses actual API, candidate/slot and audit views with current vs historical comparison. No second optimizer or clock. Separate registry is deliberately additive, local-only and non-durable. See phase3a-methodology.md.

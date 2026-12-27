@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "provenance": "SYNTHETIC",
+  "scenario_id": "residential-warehouse",
+  "families": ["residential", "warehouse"],
+  "sites": ["site-a", "site-b"],
+  "ttl_s": 120,
+  "coordinates_m": {"station-a":[0,0],"station-b":[100,100],"station-c":[200,0],"station-d":[250,200],"site-a":[100,0],"site-b":[300,0]},
+  "edges": [
+    {"start":"station-a","end":"site-a","cost_s":8},
+    {"start":"station-a","end":"site-b","cost_s":12},
+    {"start":"station-b","end":"site-a","cost_s":12},
+    {"start":"station-b","end":"site-b","cost_s":70},
+    {"start":"station-c","end":"site-a","cost_s":25},
+    {"start":"station-c","end":"site-b","cost_s":10},
+    {"start":"station-d","end":"site-a","cost_s":35},
+    {"start":"station-d","end":"site-b","cost_s":20}
+  ],
+  "units": [
+    {"unit_id":"J-01","node":"station-a","state":"AVAILABLE","ready":true,"tags":["CAP_BASE","CAP_SUPPORT_A"],"turnout_s":5,"observed_s":0},
+    {"unit_id":"J-02","node":"station-b","state":"AVAILABLE","ready":true,"tags":["CAP_BASE"],"turnout_s":5,"observed_s":0},
+    {"unit_id":"J-03","node":"station-c","state":"AVAILABLE","ready":true,"tags":["CAP_BASE"],"turnout_s":5,"observed_s":0},
+    {"unit_id":"J-04","node":"station-d","state":"BUSY","ready":true,"tags":["CAP_BASE","CAP_SUPPORT_A"],"turnout_s":5,"observed_s":0}
+  ]
+}

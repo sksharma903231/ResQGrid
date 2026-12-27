@@ -90,3 +90,5 @@ Metrics:
 - Acceptance invariants AT-01–16; performance thresholds selected after initial baseline before final holdout; no scientific/real impact validation.
 
 Phase 2B implementation supersedes the candidate M1 nonlinear transfer equation for this increment: actual ordinal integer finite-state transition, source-specific delivery jitter/forced faults/dropout and distinct TTLs are in [phase2b-methodology.md](phase2b-methodology.md). All proposed numerical rates and real physical quantities remain unimplemented; no claim of fire dynamics calibration. Later M3–M6 scope unchanged.
+
+Phase 3A supersedes earlier M3/M5 and baseline mismatch proposal for this increment: shared hard eligibility for A-D, distinct unit per confirmed slot, review-held demand and prior reservations shown separately, lexicographic shortage/ETA/specialist objective and bounded deterministic branch-and-bound. See [phase3a-methodology.md](phase3a-methodology.md) for actual model, provenance, formal constraints and oracle. Coverage/traffic/realized arrival metrics remain planned only.

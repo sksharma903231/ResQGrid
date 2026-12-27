@@ -83,3 +83,20 @@ node scripts/verify-phase2b-local.cjs
 ```
 
 This runner builds, starts both loopback services on 8001/3001 (configurable unused ports), runs both Playwright scripts, saves genuine PNGs under evidence/browser/phase2b, and stops only its own child servers. It does not change security settings. If using default ports separately, use root README setup; browser scripts default 3000 and Next backend default 8000. Override RESQGRID_BACKEND_PORT at build and start, RESQGRID_WEB_PORT for browser; both constrained to loopback. After alternate-port verification, run the normal frontend build without the override for default setup. CI has a new Chromium browser job and upload-artifact step; its result is not yet verified. No actual fire, temperature, smoke, real route, or official response policy is claimed.
+
+## Phase 3A joint dispatch laboratory (SIMULATION ONLY)
+The existing single-incident route remains at /. Open /joint from the page link. Start the seeded residential + warehouse world; advance 10s; compare A-D (same eligibility, no traffic priority). Review each incident's evidence, slot counts, candidate explanations and objective vector. Confirm a simulated bundle with a reason; explicit partial acknowledgement required if shortage/review-held demand. Advance to 40s after confirming at 10s to observe later specialist demand while prior reservations remain unchanged. Reset creates a new session. No real dispatch.
+
+Reproduce using existing locked dependencies (no new packages):
+- services/core: .venv-312-approved/Scripts/python.exe -m unittest discover -s tests -v (on POSIX use python from approved 3.12 environment)
+- repo root: services/core/.venv-312-approved/Scripts/python.exe scripts/run-phase3a-experiments.py (optional output path; use new path to preserve committed measured artifact)
+- apps/web: npm run typecheck; npm run build
+- Actual local production verification from repo root, Windows PowerShell with installed Edge and approved Python env:
+  ```powershell
+  $env:Path = "C:\Program Files\nodejs;$env:Path"
+  $env:RESQGRID_BROWSER_CHANNEL = "msedge"
+  $env:RESQGRID_VERIFY_JOINT = "1"
+  $env:RESQGRID_BROWSER_ARTIFACT_DIR = Join-Path (Get-Location) "evidence/browser/phase3a"
+  node scripts/verify-phase2b-local.cjs
+  ```
+  Runner rebuilds, starts same-origin Next/FastAPI loopback (default 3001/8001; override unused port vars if required), executes three Playwright workflows. Do not overwrite phase2b evidence. For HTTP-only actual production proxy smoke (not browser), set RESQGRID_VERIFY_HTTP_ONLY=1 before runner; remove it for browser. CI uses headless Chromium. All phase outputs are synthetic; summed ETA is not realized travel. See docs/phase3a-methodology.md and evidence/tests/phase3a-experiments.json.

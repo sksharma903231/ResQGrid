@@ -11,7 +11,7 @@ const py=process.env.RESQGRID_PYTHON || (process.platform==="win32"?path.join(co
 const backend=Number(process.env.RESQGRID_BACKEND_PORT||8001);
 const frontend=Number(process.env.RESQGRID_WEB_PORT||3001);
 const env={...process.env,RESQGRID_BACKEND_PORT:String(backend),RESQGRID_WEB_PORT:String(frontend),
-  RESQGRID_BROWSER_ARTIFACT_DIR:path.join(root,"evidence","browser","phase2b")};
+  RESQGRID_BROWSER_ARTIFACT_DIR:process.env.RESQGRID_BROWSER_ARTIFACT_DIR||path.join(root,"evidence","browser","phase2b")};
 const children=[];
 function execute(command,args,cwd){
   const r=spawnSync(command,args,{cwd,env,stdio:"inherit"});
@@ -47,9 +47,10 @@ async function main(){
   await ready(backend,api);
   const ui=launch(process.execPath,[next,"start","--hostname","127.0.0.1","--port",String(frontend)],web);
   await ready(frontend,ui);
+  if(process.env.RESQGRID_VERIFY_HTTP_ONLY==="1"){execute(process.execPath,[path.join(__dirname,"verify-phase3a-http.cjs")],root);return;}
   execute(process.execPath,[path.join(__dirname,"verify-phase2a-browser.cjs")],root);
   execute(process.execPath,[path.join(__dirname,"verify-phase2b-browser.cjs")],root);
-  console.log("PASS: both production browser workflows");
+  if(process.env.RESQGRID_VERIFY_JOINT==="1"){execute(process.execPath,[path.join(__dirname,"verify-phase3a-browser.cjs")],root); console.log("PASS: all three production browser workflows");}else console.log("PASS: both production browser workflows");
 }
 process.on("SIGINT",()=>{stop();process.exit(130);});
 main().catch(e=>{console.error(e.message);process.exitCode=1}).finally(stop);

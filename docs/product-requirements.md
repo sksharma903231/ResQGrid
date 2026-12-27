@@ -50,3 +50,6 @@ Zero modeled invariant violations in registered tests, exact deterministic outco
 
 ## Data status conventions
 REAL_PUBLIC (licensed, dated, checked), RESEARCH_DERIVED (source and derivation; validity domain), SYNTHETIC (fixture or generated observation, seed/version), USER_CONFIGURED (input and assumptions). Unknown provenance means not admissible in scientific claim. A fictional scenario informed by research remains SYNTHETIC; derived values carry input refs, unit, time, quality, method/version. All map and ETA labels distinguish real geometry from fictional network/calculation.
+
+## Phase 3A approved refinement
+A/B/C/D all share mandatory eligibility (not an unsafe offline baseline); confirmable only under same atomic simulation-only contract. Phase 3A implements bounded simultaneous multi-slot dispatch with separate observed high ordinal tier, review-held demand, shortages, reservations and transparent lexicographic objective. RQ-09 coverage and RQ-11/12 traffic are deliberately deferred. No final benchmark; preliminary paired correctness experiments only.

@@ -81,7 +81,7 @@ export default function Home(){
 
   return <main>
     <header><div><strong>ResQGrid</strong><h1>Incident response laboratory</h1></div><span className="badge">SIMULATION ONLY</span></header>
-    <p>Fictional evidence, capability requirements, route costs and units. No real emergency or traffic connection.</p>
+    <p>Fictional evidence, capability requirements, route costs and units. No real emergency or traffic connection.</p><p><a href="/joint">Open joint dispatch laboratory →</a></p>
     <section>
       <h2>1. Synthetic incident</h2>
       <label>Scenario <select value={scenario} disabled={busy} onChange={e=>setScenario(e.target.value)}><option value="legacy">Phase 2A fixed fixture</option>{catalog.map(f=><option key={f.id} value={f.id}>{f.label}</option>)}</select></label>

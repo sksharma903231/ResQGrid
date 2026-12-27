@@ -1,4 +1,4 @@
-name: Phase 2A and 2B checks
+name: ResQGrid core, web and browser checks
 on: [push, pull_request]
 jobs:
   core:
@@ -45,7 +45,7 @@ jobs:
         working-directory: apps/web
       - run: npm run build
         working-directory: apps/web
-      - name: Verify both browser workflows against loopback
+      - name: Verify three browser workflows against loopback
         shell: bash
         run: |
           (cd services/core && exec python -m uvicorn resqgrid.api:app --host 127.0.0.1 --port 8000) > /tmp/resqgrid-api.log 2>&1 &
@@ -56,8 +56,10 @@ jobs:
           curl --fail --silent --show-error --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/api/scenarios
           curl --fail --silent --show-error --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/api/scenarios
           export RESQGRID_BROWSER_ARTIFACT_DIR="$GITHUB_WORKSPACE/test-results/browser"
+          node scripts/verify-phase3a-http.cjs
           node scripts/verify-phase2a-browser.cjs
           node scripts/verify-phase2b-browser.cjs
+          node scripts/verify-phase3a-browser.cjs
       - uses: actions/upload-artifact@v4
         if: success()
         with:

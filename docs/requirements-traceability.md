@@ -29,3 +29,18 @@ Later update each row with test artifact path, test ID, command, revision, obser
 
 ## Phase 2B gate closure (2026-12-27)
 RQ-02/03/04/06/10/14: actual owner production browser verification and independent published browser CI passed, four genuine screenshots inspected; RQ-15/18: public e80ea44 Actions run 52052150897 all three jobs success. See evidence/browser/phase2b/README.md for reproduction, checksums and limitations. Remaining map, multi-unit, traffic, final benchmark and production security work still pending.
+
+## Phase 3A measured verification (2026-12-27)
+| Requirement | Updated acceptance / measured outcome |
+|---|---|
+| RQ-02/03/04 | PARTIAL: two concurrent admitted journals/revision histories, deterministic 7-tick replay and future evidence isolation, original hidden-truth metamorphic tests preserved. No calibrated physics or production role ACL. |
+| RQ-05/06 | PASS for Phase 3A bounded scope: shared AVAILABLE/ready/fresh/reachable and capability filter across A-D; multiple slots, repeated same capability count, multifunction unit counted once, unknown requirement withheld, explicit unmet, retained reservations. Dynamic fleet status and richer capability counts remain pending. |
+| RQ-07 | PARTIAL: common synthetic planar distance/road Dijkstra candidate matrix; directed costs/closed edges/no-path tests retained. H3 and real geography deferred. |
+| RQ-08 | PASS for joint allocation scope: four deterministic strategies, canonical tie and independent Cartesian oracle 64/64 seeded tiny instances, exact objective/tie; deterministic capped fallback FEASIBLE_LIMIT at dense 8x12; all strategies safe eligibility (supersedes old mismatch A/B clause). Coverage/traffic extension deferred. |
+| RQ-10 | PASS for local atomic multi-unit scope: revision-bound session token, atomic staged rollback after second invalid resource, race exactly one accepted, retry unchanged, stale/old-session rejected, explicit partial, evidence change retained; no release/persistence/authenticated dispatcher or responder projection. |
+| RQ-13 | PARTIAL: registered synthetic development cases equal, sequential suboptimal, insufficient, scarce, pre/post evidence-confirm plus dense cap. Identical per-case input hash and raw outcomes/times; no full paired trajectory, final benchmark or holdout. |
+| RQ-14 | PARTIAL: /joint production typecheck/build, successful live HTTP workflow via Next proxy, browser automation authored; local Edge launch and in-app loopback blocked. Phase 2B screenshot evidence independently verified. No new Phase 3A screenshot or browser pass asserted. |
+| RQ-15/16/18 | PARTIAL: 40 backend tests, compileall, dependency/type/build, HTTP production proxy, reproducible raw artifacts, local commits; actual publication/CI of 3A pending at this point; no auth/rate-limit/deployment. |
+| RQ-09/11/12/17/19 | NOT RUN / deferred; no coverage, queue kernel, priority, public geometry or calibrated scientific adapter implemented. |
+
+See docs/phase3a-methodology.md, evidence/tests/phase3a-experiments.json and evidence/tests/phase3a-results.txt. Phase 3A review gate includes browser/CI confirmation as pending; do not advance independently.

@@ -147,3 +147,67 @@ def confirmation(session_id: str, incident_id: str, request: Confirmation):
     if not request.recommendation_id.startswith(prefix):
         raise DomainError("CONFLICT", "Recommendation belongs to another simulation run")
     return session.confirm(incident_id, request.recommendation_id[len(prefix):], request.expected_revision, request.confirmation_key, request.reason)
+
+# Joint worlds use the same local-only safety boundary and separate bounded registry.
+from .joint_session import JointSession, create_joint, POLICY
+
+joint_sessions: dict[str, JointSession] = {}
+
+
+class JointSeed(Seed):
+    replace_session_id: str | None = Field(default=None, min_length=1, max_length=80)
+
+
+class JointConfirmation(Confirmation):
+    strategy: str = Field(pattern="^[ABCD]$")
+    allow_partial: bool = False
+
+
+def find_joint(session_id: str) -> JointSession:
+    with sessions_lock:
+        result = joint_sessions.get(session_id)
+    if result is None:
+        raise HTTPException(404, "Unknown joint simulation session")
+    return result
+
+
+@app.post("/api/joint-sessions", status_code=201)
+def new_joint(request: JointSeed):
+    session = create_joint(request.seed)
+    with sessions_lock:
+        old = request.replace_session_id
+        if old is not None and old not in joint_sessions:
+            raise HTTPException(404, "Unknown joint simulation session")
+        if old is None and len(joint_sessions) >= 16:
+            raise HTTPException(429, "Local joint session limit")
+        sid = uuid4().hex
+        if old is not None:
+            del joint_sessions[old]
+        joint_sessions[sid] = session
+    return {"session_id": sid, "snapshot": session.snapshot(), "simulation": True}
+
+
+@app.get("/api/joint-sessions/{sid}")
+def joint_snapshot(sid: str):
+    return find_joint(sid).snapshot()
+
+
+@app.post("/api/joint-sessions/{sid}/step")
+def joint_step(sid: str, request: Recommendation):
+    return find_joint(sid).advance(request.expected_revision)
+
+
+@app.post("/api/joint-sessions/{sid}/compare")
+def joint_compare(sid: str, request: Recommendation):
+    result = find_joint(sid).recommend(request.expected_revision)
+    return {**result, "recommendation_id": f"{sid}-{result['recommendation_id']}"}
+
+
+@app.post("/api/joint-sessions/{sid}/confirm")
+def joint_confirm(sid: str, request: JointConfirmation):
+    session = find_joint(sid)
+    prefix = f"{sid}-"
+    if not request.recommendation_id.startswith(prefix):
+        raise DomainError("CONFLICT", "Recommendation belongs to another simulation run")
+    return session.confirm(request.expected_revision, request.recommendation_id[len(prefix):],
+                           request.strategy, request.confirmation_key, request.reason, request.allow_partial)
