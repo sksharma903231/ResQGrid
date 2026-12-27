@@ -23,6 +23,6 @@ Remove-Item Env:RESQGRID_VERIFY_HTTP_ONLY -ErrorAction SilentlyContinue
 $env:RESQGRID_BROWSER_ARTIFACT_DIR = Join-Path (Get-Location) "test-results/phase3a-replay"
 node scripts/verify-phase2b-local.cjs
 ```
-Runner starts/stops its own loopback servers; use unused ports if necessary. Do not overwrite these historical artifacts. CI reproduction: see .github/workflows/ci.yml (workflow at published commit). Browser screenshots are synthetic only, not a real emergency or measured response. Exact byte equality across browser installations is not expected. No new local browser execution claimed at this gate; independently verified published CI and supplied artifact contents.
+Runner starts/stops its own loopback servers; use unused ports if necessary. Do not overwrite these historical artifacts. CI reproduction: see .github/workflows/phase2a.yml (workflow at published commit). Browser screenshots are synthetic only, not a real emergency or measured response. Exact byte equality across browser installations is not expected. No new local browser execution claimed at this gate; independently verified published CI and supplied artifact contents.
 
 Git: local main and cached origin/main matched 7758c942 prior to closure; configured origin is https://github.com/sksharma903231/ResQGrid.git. Direct git ls-remote failed DNS in restricted environment; public GitHub browser showed successful run for that commit.

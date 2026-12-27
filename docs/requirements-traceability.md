@@ -47,3 +47,16 @@ See docs/phase3a-methodology.md, evidence/tests/phase3a-experiments.json and evi
 
 ## Phase 3A gate closure (2026-12-27 IST)
 RQ-02/03/04/05/06/08/10/14: owner reports all three production browser workflows passed; seven supplied repository screenshots visually inspected and checksummed, with two distinct joint reservation paths and post-evidence shortage corroborated. RQ-15/18: independently verified public run 52060890623 for 7758c94, all core/web/browser jobs successful; uploaded screenshot archive digest and reproduction instructions in evidence/browser/phase3a/README.md. This closes the Phase 3A functional/browser review gate, not final project release, coverage, H3, traffic, persistence, or security gates. Existing 40-test/64-oracle results remain historical. No new local test execution claimed.
+
+## Phase 3B planning gate (2026-12-27)
+No Phase 3B implementation before owner review. Requirements below extend previous outcomes; all planned/unexecuted.
+| Real-world problem/evidence -> requirement | Component / logic | Acceptance / measured outcome |
+|---|---|---|
+| Road reachability vs geometric proximity R17/R31 -> RQ-07 | versioned synthetic road graph + actual H3 adapter, full-pool Dijkstra, local map | 3B-AT01/02/08 PLANNED |
+| Busy and scarce resources erode coverage R51-56/R31 -> RQ-09 | per-profile compatible count, union/weighted gap, backups, explicit no-path | 3B-AT01/03 PLANNED |
+| Immediate response vs reserve availability R31/49/R51 -> RQ-08/09 | D0 comparator and Dcov epsilon, high guard, exact cap semantics, independent oracle | 3B-AT03/04/10 PLANNED |
+| Time-dependent availability/reassignment R54-56 -> RQ-05/06/10 | deterministic lifecycle, completion/reopen, explicit return, shared revision and CAS | 3B-AT05/06/09 PLANNED |
+| Uncertain and admitted evidence R29/R46/PROJECT -> RQ-02/04/16 | late scenario arrival from admitted event stream only, no future/hidden state, local safe contracts | 3B-AT07/09 PLANNED |
+| Transparent synthetic comparison R31-34 -> RQ-13/14/15/18 | actual map, paired witnesses + independent oracle, registered sensitivities, raw exports, reproducible build/browser/CI/evidence | 3B-AT08/09/10/12 PLANNED |
+| Public geometry currency/licensing R18/19/38/57-61 -> RQ-19 | Phase 3C ingestion plan only, source/license manifests and fictional attributes | 3B-AT11 PLAN documented, data verification/import not run |
+Full measurable criteria and anticipated hand results in docs/phase3b-engineering-plan.md. No new tests or results claimed.

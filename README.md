@@ -100,3 +100,6 @@ Reproduce using existing locked dependencies (no new packages):
   node scripts/verify-phase2b-local.cjs
   ```
   Runner rebuilds, starts same-origin Next/FastAPI loopback (default 3001/8001; override unused port vars if required), executes three Playwright workflows. Do not overwrite phase2b evidence. For HTTP-only actual production proxy smoke (not browser), set RESQGRID_VERIFY_HTTP_ONLY=1 before runner; remove it for browser. CI uses headless Chromium. All phase outputs are synthetic; summed ETA is not realized travel. See docs/phase3a-methodology.md and evidence/tests/phase3a-experiments.json.
+
+## Phase 3B planning checkpoint (not implemented)
+See [proposed Phase 3B engineering plan](docs/phase3b-engineering-plan.md), [Hyderabad dataset preparation](docs/phase3c-data-ingestion-plan.md), and [Phase 3A browser closure](evidence/browser/phase3a/README.md). No application code, packages or new measured results yet; existing setup unchanged. Owner review required before implementing coverage, resource lifecycle, local map or experiments.
