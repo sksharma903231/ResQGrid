@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const workspaces = [
-  { href: "/", title: "Incident intelligence", copy: "Generate a scenario, inspect the incident passport and review a simulated dispatch." },
+  { href: "/incident", title: "Incident intelligence", copy: "Generate a scenario, inspect the incident passport and review a simulated dispatch." },
   { href: "/joint", title: "Joint dispatch", copy: "Compare A–D and allocate a shared fleet across competing incidents." },
   { href: "/coverage", title: "Coverage and routing", copy: "Inspect routes and remaining coverage on the synthetic network or offline Hyderabad roads." },
   { href: "/traffic", title: "Intersection replay", copy: "Compare signal phases, emergency passage and civilian queues under identical demand." },

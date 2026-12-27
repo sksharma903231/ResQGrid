@@ -10,6 +10,7 @@ from .domain import Observation, DomainError
 from .simulation import load_fixture, observations, public_config
 from .application import Session
 from .traffic_demo import traffic_demo
+from .command_centre import frame as command_frame, setup as command_setup
 from .progression import load_scenarios, public_catalog, generate_run
 
 app = FastAPI(title="ResQGrid SIMULATION ONLY", version="0.2.0")
@@ -220,3 +221,12 @@ app.include_router(coverage_router)
 @app.get("/api/traffic/replay")
 def traffic_replay():
     return traffic_demo()
+
+@app.get("/api/simulator")
+def simulator_setup():
+    return command_setup()
+
+
+@app.post("/api/simulator")
+def simulator_frame(payload: dict):
+    return command_frame(payload)

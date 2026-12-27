@@ -49,3 +49,5 @@ Browser inspection of public main and signed-in Actions job logs pinpointed a ma
 - Synthetic traffic backend, 2026-12-27. PowerShell, Python unittest, and Git verified deterministic traffic replay and core regressions. No dependencies added.
 
 - Submission implementation, 2026-12-27. Used PowerShell, core regression and experiment runners, Next.js production build, npm audit and GitHub Actions browser workflow for loopback release verification.
+
+- Unified product integration, 2026-12-27. Used Playwright to operate the production UI and capture genuine desktop/mobile walkthrough evidence, Python unittest for deterministic state/route assertions, and Vercel project tools for preview preparation.

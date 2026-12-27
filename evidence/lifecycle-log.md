@@ -105,3 +105,7 @@ Verified published c3709ed and [run 6](https://github.com/sksharma903231/ResQGri
 
 ### Runnable submission candidate — 2026-12-27
 - Added a shared command centre, paired traffic visualization, a confirmed-route replay link and reproducible traffic exports. Reused existing joint and coverage experiment runners (64/64 oracle matches each); traffic evidence replayed byte-for-byte. Local strict H3 suite 78/78, production build passed, pip check clean and npm audit reported zero vulnerabilities. Publication and browser verification are tracked by the release workflow.
+
+### Unified Hyderabad command centre — 2026-12-27
+- Default route now runs the incident-to-response flow on one clock. Reused existing evidence schedules, Hyderabad geometry, Dcov, allocation lifecycle and clearance-safe traffic comparison. Signal passage feeds back into route position and arrival. Follow-up recommendations retain the first confirmed route.
+- Local production Playwright walkthrough passed through both confirmations, moving vehicle, priority passage, coverage and reset. Inspected desktop and 390px screenshots. Corrected the initial signal anchor and mobile map height. Strict H3 regression passed 82 tests and the Vercel-mode static export built successfully.

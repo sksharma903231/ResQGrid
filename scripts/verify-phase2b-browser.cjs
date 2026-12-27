@@ -14,7 +14,7 @@ async function main() {
     page.on("pageerror", e=>errors.push(e.message));
     const port=Number(process.env.RESQGRID_WEB_PORT||3000);
     assert.ok(Number.isInteger(port)&&port>=1024&&port<=65535);
-    const response=await page.goto(`http://127.0.0.1:${port}/`,{waitUntil:"networkidle"});
+    const response=await page.goto(`http://127.0.0.1:${port}/incident`,{waitUntil:"networkidle"});
     assert.equal(response.status(),200);
     const passport=page.locator("section").filter({has:page.getByRole("heading",{name:"2. Incident passport"})});
     const recommendation=page.locator("section").filter({has:page.getByRole("heading",{name:"3. Resource recommendation"})});

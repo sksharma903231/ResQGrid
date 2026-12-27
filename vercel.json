@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --prefix apps/web",
+  "buildCommand": "NEXT_PUBLIC_RESQGRID_PREVIEW=1 npm --prefix apps/web run build",
+  "outputDirectory": "apps/web/out",
+  "cleanUrls": true,
+  "functions": {
+    "api/simulator.py": {
+      "includeFiles": "{services/core/resqgrid/**,datasets/phase2b.json,datasets/hyderabad/roads.json}"
+    }
+  },
+  "redirects": [
+    { "source": "/:lab(incident|joint|coverage|traffic|command)", "destination": "/", "permanent": false }
+  ]
+}

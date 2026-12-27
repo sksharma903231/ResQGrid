@@ -193,6 +193,9 @@ class CoverageSession(JointSession):
     def advance(self, expected_revision):
         return self.advance_to(expected_revision, min(self.clock_s+self.step_s, self.horizon_s))
 
+    def _time_reservations(self, reservations):
+        return reservations
+
     @atomic
     def confirm(self, expected_revision, recommendation_id, strategy, confirmation_key, reason, allow_partial):
         request = ("confirm", expected_revision, recommendation_id, strategy, reason, allow_partial)
@@ -229,15 +232,20 @@ class CoverageSession(JointSession):
                  "eta_s": c["eta_s"], "reserved_s": self.clock_s, "depart_s": depart, "arrive_s": arrive,
                  "service_possible_s": arrive+self.service_s, "service_elapsed": False,
                  "evidence_revision": len(self.histories[key[0]]), "strategy": strategy, "reason": reason}
-            self.units[uid] = replace(unit, state="RESERVED")
-            self.reservations[key] = r
-            self._schedule(depart, "DEPARTED", uid, identity)
-            self._schedule(arrive, "ARRIVED", uid, identity)
-            self._schedule(arrive+self.service_s, "SERVICE_DURATION_ELAPSED", uid, identity)
-            additions.append(deepcopy(r))
+            additions.append(r)
         if not additions:
             raise DomainError("CONFLICT", "No new eligible reservation")
-        self._record("BUNDLE_RESERVED", reservations=additions, strategy=strategy, reason=reason)
+        if len({r['unit_id'] for r in additions}) != len(additions):
+            raise DomainError('CONFLICT', 'Bundle reserves a unit more than once')
+        additions = self._time_reservations(additions)
+        for r in additions:
+            uid, identity = r["unit_id"], r["assignment_id"]
+            self.units[uid] = replace(self.units[uid], state="RESERVED")
+            self.reservations[r["incident_id"], r["slot_id"]] = r
+            self._schedule(r["depart_s"], "DEPARTED", uid, identity)
+            self._schedule(r["arrive_s"], "ARRIVED", uid, identity)
+            self._schedule(r["service_possible_s"], "SERVICE_DURATION_ELAPSED", uid, identity)
+        self._record("BUNDLE_RESERVED", reservations=deepcopy(additions), strategy=strategy, reason=reason)
         self._drain()  # zero-turnout and same-node arrival at the exact reservation time
         return self._finish(confirmation_key, request)
 

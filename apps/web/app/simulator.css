@@ -1,0 +1,65 @@
+:root:has(.simulator){color-scheme:dark;background:#0b1521}
+body:has(.simulator){background:#0b1521;color:#e7edf6}
+body:has(.simulator)>.command-nav{display:none}
+.simulator{width:min(100%,1600px);max-width:none;padding:24px 34px 18px;font:14px/1.45 system-ui,sans-serif}
+.simulator p{margin:0;color:#9eb1c6}
+.simulator h1,.simulator h2,.simulator h3{margin:0;line-height:1.2}
+.simulator h1{font-size:clamp(24px,3vw,38px);font-weight:720;letter-spacing:-.035em}
+.simulator h2{font-size:16px;color:#f0f5fa}
+.simulator h3{font-size:13px;color:#e6edf8}
+.simulator section{margin:0;overflow:visible;background:#122131;border:1px solid #2a3c50;border-radius:12px}
+.sim-top{padding-bottom:20px}.simulator .sim-kicker{color:#65e3cb;font-weight:750;margin-bottom:5px;letter-spacing:.07em}
+.top-actions,.sim-toolbar,.sim-controls,.map-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sim-badge{border:1px solid #394962;background:#17263a;color:#d0e3fa;padding:6px 10px;border-radius:6px;font-weight:670}
+.sim-badge i,.traffic-status i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#63e2bf;margin-right:6px}
+.advanced{position:relative}.advanced summary{cursor:pointer;color:#b3c5d8}
+.advanced div{position:absolute;right:0;top:26px;width:160px;background:#162b3e;border:1px solid #395169;padding:8px;z-index:3;border-radius:7px}
+.advanced a{display:block;padding:6px;color:#c3e3fb}
+.sim-toolbar{background:#112131;border:1px solid #293e53;border-radius:12px;padding:12px 15px;margin-bottom:14px}
+.simulator button,.simulator select{font:inherit;font-weight:650;background:#1b3146;border:1px solid #385369;border-radius:7px;color:#e6f3fe;padding:7px 10px;margin:0}
+.simulator button:enabled:hover,.simulator select:enabled:hover{border-color:#64c6c4;background:#25455b}
+.simulator .sim-primary{background:#65dbc6;color:#092a2b;border-color:#65dbc6;padding:8px 14px}
+.simulator .sim-primary:enabled:hover{background:#9af5e5;color:#091c24}
+.simulator :focus-visible{outline:3px solid #ffc477;outline-offset:2px}
+.simulator label{display:flex;align-items:center;gap:7px;color:#a8bed2;font-weight:650}
+.sim-clock{display:flex;align-items:center;gap:8px;margin-left:auto;color:#acbfd2}
+.sim-clock output{font-variant-numeric:tabular-nums;color:#fff;font-size:20px;font-weight:730}
+.sim-grid{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(285px,1fr);gap:14px;align-items:start}
+.simulator .sim-map{padding:0;overflow:hidden;background:#0f1c2a;min-width:0}
+.map-header,.map-caption{padding:12px 15px;background:#142537}
+.map-header p{margin-top:3px;font-size:12px}
+.sim-map svg{width:100%;height:clamp(375px,53vh,680px);display:block}
+.simulator .sim-loading{height:470px;display:grid;place-items:center}
+.map-caption{border-top:1px solid #294056;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px}
+.map-caption a{color:#b7d7ed}.map-caption strong{color:#dbeafa}
+.map-road-outline,.map-road,.map-route{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.map-road-outline{stroke:#9fb1ba;stroke-width:9}.map-road{stroke:#d3dee0;stroke-width:5}
+.map-route{stroke:#41defa;stroke-width:5}.map-route.proposed{stroke:#79d9fd;stroke-dasharray:7 5}.map-route.route-1{stroke:#c4a1ff}
+.coverage-orb{fill:#42d9a522;stroke:#42d9a58c;stroke-width:2}.coverage-orb.backup{fill:#4cdb9f40;stroke:#61ebaf}.coverage-orb.gap{fill:#ff686733;stroke:#ff6867;stroke-dasharray:4 5}
+.map-marker{cursor:pointer;outline:none}.marker-target{fill:transparent}
+.map-marker:hover .marker-target,.map-marker:focus-visible .marker-target{stroke:#ffd480;stroke-width:2}
+.map-marker rect{stroke:#0c1926;stroke-width:2;fill:#9ab7f5}
+.map-marker text{font-size:12px;font-weight:800;fill:#0a2135;pointer-events:none}
+.map-marker.vehicle rect{fill:#76e8fb}.map-marker.incident path{fill:#ff796f;stroke:#6a2d3e;stroke-width:2}
+.map-marker.incident text{fill:#ffe4e1;stroke:#102331;stroke-width:4;paint-order:stroke}.incident-halo{stroke:#ff796f;fill:#ff796f27;stroke-width:1}
+.map-marker.junction rect{fill:#283840;stroke:#b1c5d7;stroke-width:1.3}
+.sim-sidebar,.sim-bottom{display:grid;gap:12px}.sim-bottom{grid-template-columns:1fr 1.25fr 1fr;margin-top:14px}
+.simulator .sim-panel{padding:13px 15px;min-width:0}.sim-panel h2{margin-bottom:8px}.sim-panel h3{margin-top:9px}.sim-panel .incident-name{color:#88e2d1;font-weight:690;margin-bottom:6px}
+.evidence-fields{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:0}.evidence-fields dt{font-size:12px;color:#a5b9cc}.evidence-fields dd{margin:1px 0 0;overflow-wrap:anywhere;color:#e2edf7}
+.simulator small{color:#a6bbcf}.req-list{list-style:none;padding:0;margin:4px 0 0}.req-list li{display:flex;justify-content:space-between;gap:6px}.req-list li span{color:#90dacc}
+.dispatch-panel .sim-primary{margin-top:8px}.dispatch-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;border-top:1px solid #294055;margin-top:7px;padding-top:6px}.dispatch-row span{text-transform:capitalize}.dispatch-row small{flex-basis:100%}
+.sim-panel .dispatch-status{color:#88e2d1}.coverage-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.coverage-stats strong{font-size:25px;color:#8ce5d5;display:block}.coverage-stats span{color:#a7bdd1;font-size:12px}
+.traffic-status{display:flex;flex-wrap:wrap;gap:4px 10px;margin-bottom:4px;color:#aec5d9;font-size:12px}
+.traffic-status b{color:#dbedfb}.traffic-status i{background:#ff7f84}.traffic-status i.is-green{background:#66e3af}
+.simulator table{font-size:12px;color:#dce9f5}.simulator th,.simulator td{border-color:#31475d;padding:4px 6px}.simulator table thead{color:#a6bdd2}
+.timeline-panel ol{list-style:none;padding:0;margin:0;max-height:125px;overflow:auto}.timeline-panel li{display:flex;gap:7px;padding:3px 0;border-bottom:1px solid #2b4055}
+.timeline-panel time{color:#79e4cf;min-width:32px;font-variant-numeric:tabular-nums}.timeline-panel li b{text-transform:capitalize}.timeline-panel li span{color:#a1b7cb;display:block;font-size:12px}
+.sim-foot{margin-top:12px;color:#97aec0;font-size:12px}.simulator .sim-error{color:#ffd0d0;margin-bottom:10px}
+@media(max-width:1000px){.simulator{padding:18px}.sim-grid{grid-template-columns:minmax(0,1.6fr) minmax(255px,1fr)}}
+@media(max-width:730px){.simulator{padding:12px}.sim-grid,.sim-bottom{grid-template-columns:1fr}.sim-map svg{height:340px}.sim-clock{margin-left:0}.sim-toolbar{gap:10px}.sim-top,.map-header{flex-direction:row;align-items:center}.map-header{gap:6px}.sim-badge{white-space:nowrap}.top-actions{justify-content:flex-end}.simulator h1{font-size:24px}}
+
+.simulator .sim-map{position:relative}
+.map-orientation{position:absolute;top:83px;right:16px;padding:4px 8px;border-radius:5px;background:#172b3f;color:#e0edf5;font-weight:700;pointer-events:none}
+.simulator .proposal-note{margin:8px 0 2px}
+@media(max-width:730px){.sim-map svg{height:300px}.map-orientation{right:11px;top:78px}}

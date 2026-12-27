@@ -9,3 +9,9 @@ The runnable release is the public repository checkout with locked dependencies.
 The initial integrated submission candidate at `c136fc4` passed all three jobs in [GitHub Actions run 52098515567](https://github.com/sksharma903231/ResQGrid/actions/runs/52098515567). The workflow page lists subsequent runs by commit.
 
 To record a slower walkthrough from the same running production build, run `node scripts/verify-command-browser.cjs` after installing the locked Playwright Chromium. Set `RESQGRID_DEMO_HOLD_MS=26000` to hold each demonstration checkpoint long enough for a presentation. The browser verify script uses live simulated workflows and saves a WebM alongside its screenshots.
+
+## Unified command-centre preview
+
+The default page drives the existing scenario evidence, coverage optimizer, dispatch lifecycle, directed OSM routing, and traffic kernel with one virtual clock. The preview sends a bounded scenario, time and at most two simulated confirmations to `/api/simulator`. The function reconstructs and validates the run on each request so cold starts and separate instances preserve deterministic behavior without shared mutable state. Reset starts a new browser replay. The preview hosts the unified workflow. The original labs remain runnable on loopback.
+
+Run `node scripts/verify-unified-browser.cjs` with the locked Playwright Chromium and both local services running to capture the single-page walkthrough and desktop/mobile screenshots. The hosted build exports the Next.js UI and runs the same Python replay via the project-root Vercel function.

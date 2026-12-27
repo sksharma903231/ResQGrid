@@ -16,7 +16,7 @@ async function main() {
     page.on("pageerror", error => errors.push(error.message));
     const port = Number(process.env.RESQGRID_WEB_PORT || 3000);
     assert.ok(Number.isInteger(port) && port >= 1024 && port <= 65535);
-    const response = await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle" });
+    const response = await page.goto(`http://127.0.0.1:${port}/incident`, { waitUntil: "networkidle" });
     assert.equal(response.status(), 200);
     await page.getByText("SIMULATION ONLY", { exact: true }).waitFor();
     await page.getByRole("spinbutton", { name: "Seed" }).fill("42");

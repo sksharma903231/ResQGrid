@@ -38,7 +38,7 @@ npm run build
 npm run start
 ```
 
-Open [the command centre](http://127.0.0.1:3000/command). Use **Incidents** to generate and inspect a simulated incident passport, **Dispatch** to compare joint allocation, and **Coverage** to review and confirm a route. Use the confirmed-route replay link to project the assigned vehicle into a fictional intersection. The **Traffic** workspace also offers a standalone paired scenario, play/step/reset controls and a JSON download.
+Open [the command centre](http://127.0.0.1:3000/). Select a scenario and start the simulation. It pauses for a ready dispatch recommendation. Confirm the route, then play or step the simulation to follow the vehicle, traffic phase, residual coverage and event timeline. The Advanced labs menu retains the original incident, dispatch, coverage and traffic inspectors on loopback.
 
 See the [benchmark results and reproduction commands](benchmarks/README.md), [Codex Evidence Pack](evidence/README.md), [release checks](evidence/release/README.md), and [OpenStreetMap dataset provenance](datasets/hyderabad/README.md). Keep both services bound to loopback for the submission demonstration.
 

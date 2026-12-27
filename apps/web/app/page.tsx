@@ -1,159 +1,253 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import "./simulator.css";
 
-type Observation = {event_id:string;incident_id:string;source_id:string;source_kind:string;field:string;value:string|number|boolean;occurred_s:number;received_s:number};
-type Assertion = {status:string;value:string|number|boolean|null;evidence_ids:string[];alternatives?:{value:string|number|boolean;event_id:string;source_id:string}[]};
-type Requirement = {tag:string;status:string;reason:string;evidence_ids:string[]};
-type History = {revision:number;sim_s:number;changed_fields:string[];severity_estimate:Assertion;resource_requirements:Requirement[];requirements_changed:boolean};
-type Candidate = {unit_id:string;eligible:boolean;reason:string;path:string[]|null;eta_s:number|null;travel_s:number|null};
-type Snapshot = {
-  revision:number;sim_s:number;
-  passport:{incident_id:string;provenance:string;assertions:Record<string,Assertion>;severity_estimate:Assertion & {basis:string};resource_requirements?:Requirement[];missing_information?:string[];policy_version?:string};
-  progression?:{scenario_id:string;step_s:number;horizon_s:number;mode:string};
-  revision_history?:History[];
-  observations:Observation[];
-  slots:{slot_id:string;required_tags:string[]}[];
-  review_reason:string|null; re_review_needed:boolean;
-  assignment:{unit_id:string;state:string;eta_s:number;route:string[];reason:string}|null;
-  units:{unit_id:string;state:string;tags:string[];ready:boolean|null}[];
-  audit:{revision:number;kind:string;sim_s:number;incident_id?:string;event_id?:string;unit_id?:string;reason?:string}[];
+type Point = [number, number];
+type Setup = {
+  horizon_s: number; scenarios: { id: string; label: string }[]; sites: Record<string, string>;
+  nodes: Record<string, Point>; latlon: Record<string, Point>; roads: [string, string][];
+  stations: { node: string; label: string }[]; fleet: { id: string; node: string; tags: string[] }[];
+  coverage_sites: { node: string; weight: number }[]; snapshot_at: string;
 };
-type Recommendation = {revision:number;recommendation_id:string;status:string;reason:string;selected:Candidate|null;candidates:Candidate[]};
+type Evidence = { value: string | boolean | number | null; status: string; alternatives?: { value: string }[] };
+type Fleet = { id: string; tags: string[]; state: string; position_m: Point };
+type Traffic = { phase: string; green: string[]; queues: Record<string, number>; wait_s: { emergency: number; civilian: number } };
+type Route = { unit_id: string; path: string[]; depart_s: number; arrive_s: number; signal_enter_s?: number; signal_pass_s?: number };
+type Frame = {
+  time_s: number;
+  incident: { node: string; passport: { assertions: Record<string, Evidence> }; requirements: { slot_id: string; required_tags: string[]; state: string }[]; review_reason: string | null };
+  fleet: Fleet[]; routes: Route[];
+  recommendation: { assignments: { slot: string; unit: string; eta_s: number; path: string[] }[]; can_confirm: boolean } | null;
+  coverage: { covered_weight: number; backup_weight: number; weight: number; rows: { node: string; n: number }[] };
+  timeline: { time_s: number; kind: string; text: string; value: string | boolean | number | null }[];
+  traffic: { node: string; normal: Traffic; priority: Traffic };
+};
 
-async function api<T>(path:string, data?:unknown):Promise<T> {
-  const response=await fetch("/api/"+path, {
-    method:data===undefined?"GET":"POST",
-    headers:{"Content-Type":"application/json"},
-    body:data===undefined?undefined:JSON.stringify(data),
-    cache:"no-store"
-  });
-  const result=await response.json().catch(()=>null);
-  if(!response.ok) {
-    const message=result?.message??result?.detail;
-    throw new Error(typeof message==="string"?message:"Request failed (HTTP "+response.status+")");
-  }
-  if(result===null) throw new Error("Server returned no JSON");
-  return result as T;
+const readable = (value: string) => value.toLowerCase().replaceAll("_", " ");
+const displayState = (unit: Fleet, route: Route | undefined, now: number) =>
+  route?.signal_enter_s !== undefined && route.signal_pass_s !== undefined &&
+  now >= route.signal_enter_s && now < route.signal_pass_s ? "Waiting at signal" : readable(unit.state);
+const capabilities: Record<string, string> = { CAP_BASE: "Base response", CAP_SUPPORT_A: "Specialist support" };
+const fieldLabels: Record<string, string> = { cause: "Suspected cause", scale: "Reported scale", activity_proxy: "Activity", hazard: "Hazards", power_state: "Power status", occupancy_report: "Occupancy", evacuation_status: "Evacuation" };
+
+async function getData<T>(input?: { scenario: string; time_s: number; confirmations: number[] }, signal?: AbortSignal): Promise<T> {
+  const response = await fetch("/api/simulator", { cache: "no-store", signal,
+    ...(input && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(input) }) });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.message ?? "Simulation request failed");
+  return data;
 }
 
-const display = (v: Assertion["value"]) => v===null?"Unknown":String(v);
+function MapView({ setup, frame, scenario }: { setup: Setup; frame?: Frame; scenario: string }) {
+  const [zoom, setZoom] = useState(1);
+  const [focus, setFocus] = useState<{ label: string; point: Point; text: string }>();
+  const incident = frame?.incident.node ?? setup.sites[scenario];
+  const xs = Object.values(setup.nodes).map(p => p[0]);
+  const ys = Object.values(setup.nodes).map(p => p[1]);
+  const minX = Math.min(...xs) - 52, maxX = Math.max(...xs) + 52;
+  const minY = Math.min(...ys) - 55, maxY = Math.max(...ys) + 55;
+  const center = focus?.point ?? [(minX + maxX) / 2, (minY + maxY) / 2];
+  const w = (maxX - minX) / zoom, h = (maxY - minY) / zoom;
+  const fleet = frame?.fleet ?? setup.fleet.map(u => ({ id: u.id, tags: u.tags, state: "AVAILABLE", position_m: setup.nodes[u.node] }));
+  const paths = [
+    ...(frame?.routes ?? []).map(r => ({ path: r.path, unit_id: r.unit_id, confirmed: true })),
+    ...(frame?.recommendation?.assignments ?? []).map(r => ({ path: r.path, unit_id: r.unit, confirmed: false })),
+  ];
+  const coords = (path: string[]) => path.map(node => { const [x, y] = setup.nodes[node]; return `${x},${-y}`; }).join(" ");
+  const marker = (point: Point, label: string, text: string, kind: string, content: React.ReactNode) =>
+    <g className={`map-marker ${kind}`} transform={`translate(${point[0]} ${-point[1]})`}
+      role="button" tabIndex={0} aria-label={label} onClick={() => setFocus({ label, point, text })}
+      onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFocus({ label, point, text }); } }}>
+      <circle r="22" className="marker-target" /><title>{label}</title>{content}
+    </g>;
+  return <section className="sim-map" aria-label="Hyderabad operations map">
+    <header className="map-header"><div><h2>Hyderabad</h2><p>Bounded OpenStreetMap road network</p></div>
+      <div className="map-actions"><button aria-label="Zoom out" onClick={() => setZoom(Math.max(1, zoom - .35))} disabled={zoom === 1}>−</button>
+        <button aria-label="Zoom in" onClick={() => setZoom(Math.min(2.75, zoom + .35))} disabled={zoom >= 2.75}>+</button>
+        <button onClick={() => { setZoom(1); setFocus(undefined); }}>Fit map</button></div>
+    </header>
+    <svg role="group" aria-label="Interactive Hyderabad road map" viewBox={`${(zoom === 1 ? (minX + maxX) / 2 : center[0]) - w / 2} ${-(zoom === 1 ? (minY + maxY) / 2 : center[1]) - h / 2} ${w} ${h}`}>
+      <defs>
+        <pattern id="map-grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M 36 0 L 0 0 0 36" fill="none" stroke="#243747" strokeWidth="1" /></pattern>
+      </defs>
+      <rect x="-2000" y="-2000" width="4000" height="4000" fill="url(#map-grid)" />
+      {frame?.coverage.rows.map(row => <circle key={row.node} cx={setup.nodes[row.node][0]} cy={-setup.nodes[row.node][1]} r="34"
+        className={`coverage-orb ${row.n > 1 ? "backup" : row.n ? "covered" : "gap"}`}><title>{row.n} compatible ready units in range</title></circle>)}
+      {setup.roads.map(([a, b]) => <polyline key={a + b} points={coords([a, b])} className="map-road-outline" />)}
+      {setup.roads.map(([a, b]) => <polyline key={a + b} points={coords([a, b])} className="map-road" />)}
+      {paths.map((r, i) => <polyline key={r.unit_id} points={coords(r.path)} className={`map-route ${r.confirmed ? "confirmed" : "proposed"} route-${i}`} />)}
+      {setup.stations.map((s, i) => <g key={s.node}>{marker(setup.nodes[s.node], s.label, "Fictional station staging location on sourced roads.", "station",
+        <><rect x="-13" y="-13" width="26" height="26" rx="5" /><text y="5" textAnchor="middle">S{i + 1}</text></>)}</g>)}
+      {incident && marker(setup.nodes[incident], "Incident location", "Fictional incident location assigned to an OSM road node.", "incident",
+        <><circle r="24" className="incident-halo" /><path d="M0 -12 L12 0 L0 12 L-12 0Z" /><text x="17" y="4">Incident</text></>)}
+      {frame && marker([setup.nodes[frame.traffic.node][0] + 18, setup.nodes[frame.traffic.node][1] + 17], "Simulated traffic signal",
+        "Fictional signal at the controlled approach. Inspect queues in Traffic below.", "junction",
+        <><rect x="-8" y="-12" width="16" height="24" rx="5" /><circle r="4" fill={frame.traffic.priority.green.includes("east") ? "#57e3ab" : "#ff757d"} /></>)}
+      {fleet.map((unit, index) => {
+        const [x, y] = unit.position_m;
+        const nearby = fleet.some(other => other.id !== unit.id && Math.hypot(x - other.position_m[0], y - other.position_m[1]) < 16);
+        const offset = nearby ? (index === 0 ? -18 : 18) : 0;
+        return <g key={unit.id}>{marker([x + offset, y - 17], `Vehicle ${unit.id}`, `${displayState(unit, frame?.routes.find(r => r.unit_id === unit.id), frame?.time_s ?? 0)} · ${unit.tags.map(t => capabilities[t] ?? t).join(", ")}`, "vehicle",
+          <><line x1="0" y1="-9" x2={-offset} y2="-17" stroke="#9de5ff" strokeWidth="2" /><rect x="-15" y="-9" width="30" height="18" rx="5" /><text textAnchor="middle" y="4">{unit.id}</text></>)}</g>;
+      })}
+    </svg>
+    <div className="map-orientation" aria-hidden="true"><span>↑ N</span></div>
+    <div className="map-caption">
+      {focus ? <p><strong>{focus.label}</strong> · {focus.text}</p> : <p><strong>Map layers</strong> · Stations, fleet, incidents, signals and residual coverage</p>}
+      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+    </div>
+  </section>;
+}
 
-export default function Home(){
-  const [seed,setSeed]=useState(42);
-  const [activeSeed,setActiveSeed]=useState<number|null>(null);
-  const [sid,setSid]=useState("");
-  const [state,setState]=useState<Snapshot|null>(null);
-  const [rec,setRec]=useState<Recommendation|null>(null);
-  const [error,setError]=useState("");
-  const [notice,setNotice]=useState("");
-  const [busy,setBusy]=useState(false);
-  const [reason,setReason]=useState("");
-  const [scenario,setScenario]=useState("legacy");
-  const [catalog,setCatalog]=useState<{id:string;label:string}[]>([]);
-  const [catalogError,setCatalogError]=useState("");
-  useEffect(()=>{let active=true;api<{scenarios:{id:string;label:string}[]}>("scenarios").then(result=>{
-    if(active)setCatalog(result.scenarios);
-  }).catch(()=>{if(active)setCatalogError("Scenario catalog unavailable; legacy fixture remains available.")});return()=>{active=false}},[]);
-  async function run(action:()=>Promise<void>){
-    setBusy(true);setError("");setNotice("");
-    try{await action()}catch(e){setError(e instanceof Error?e.message:"Unknown error")}
-    finally{setBusy(false)}
-  }
-  const incidentPath=state?"sessions/"+sid+"/incidents/"+state.passport.incident_id:"";
+function DispatchPanel({ frame, onConfirm, busy }: { frame?: Frame; onConfirm: () => void; busy: boolean }) {
+  const plan = frame?.recommendation;
+  return <section className="sim-panel dispatch-panel">
+    <h2>Dispatch</h2>
+    {!frame && <p>Start the simulation to admit incident reports and calculate eligible routes.</p>}
+    {frame && frame.routes.length > 0 && <><p className="dispatch-status">Confirmed by simulated dispatcher</p>
+      {frame.routes.map(route => {
+        const unit = frame.fleet.find(candidate => candidate.id === route.unit_id);
+        return <div key={route.unit_id} className="dispatch-row">
+          <b>{route.unit_id}</b><span>{unit ? displayState(unit, route, frame.time_s) : "Assigned"}</span>
+          <small>Depart {route.depart_s}s · Arrival {route.arrive_s}s
+            {route.signal_enter_s !== undefined && route.signal_pass_s !== undefined &&
+              ` · Signal delay ${route.signal_pass_s - route.signal_enter_s}s`}</small>
+        </div>;
+      })}</>}
+    {frame && (plan?.assignments.length ? <>
+      <p className="proposal-note">{frame.routes.length ? "Follow-up recommendation" : "Review the proposed allocation."}</p>
+      {plan.assignments.map(assignment => <div key={assignment.slot} className="dispatch-row">
+        <b>{assignment.unit}</b><span>{assignment.slot}</span><small>{assignment.eta_s}s free-flow ETA</small>
+      </div>)}
+      <button className="sim-primary" disabled={!plan.can_confirm || busy} onClick={onConfirm}>Confirm simulated dispatch</button>
+    </> : !frame.routes.length && <p>{frame.incident.review_reason ?? "Awaiting an eligible resource recommendation."}</p>)}
+  </section>;
+}
 
-  async function generate(){
-    if(!Number.isInteger(seed)||seed<0||seed>2147483647)throw new Error("Enter a whole-number seed in the allowed range.");
-    if(scenario!=="legacy"){
-      const session=await api<{session_id:string;snapshot:Snapshot}>("scenario-sessions",{scenario_id:scenario,seed,replace_session_id:sid||null});
-      setSid(session.session_id);setState(session.snapshot);setRec(null);setReason("");setActiveSeed(seed);
-      setNotice("Synthetic scenario initialized. Clock paused between manual steps.");return;
+export default function Simulator() {
+  const [setup, setSetup] = useState<Setup>();
+  const [scenario, setScenario] = useState("residential");
+  const [frame, setFrame] = useState<Frame>();
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(2);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const confirmations = useRef<number[]>([]);
+  const reviewPaused = useRef(-1);
+  const locked = useRef(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    getData<Setup>(undefined, controller.signal).then(setSetup).catch(e => {
+      if (!controller.signal.aborted) setError(String(e.message));
+    });
+    return () => controller.abort();
+  }, [loadAttempt]);
+
+  const now = frame?.time_s ?? 0;
+  const end = setup?.horizon_s ?? 180;
+  async function update(time: number, confirm: number[], start = false) {
+    if (locked.current) return;
+    locked.current = true;
+    setBusy(true);
+    setError("");
+    try {
+      const next = await getData<Frame>({ scenario, time_s: time, confirmations: confirm });
+      confirmations.current = confirm;
+      setFrame(next);
+      if (start) setPlaying(true);
+      if (next.recommendation?.can_confirm && reviewPaused.current !== confirm.length) {
+        reviewPaused.current = confirm.length;
+        setPlaying(false);
+      }
+      if (time === end) setPlaying(false);
+    } catch (e) {
+      setPlaying(false);
+      setError(e instanceof Error ? e.message : "Simulation request failed");
+    } finally {
+      setBusy(false);
+      locked.current = false;
     }
-    const session=await api<{session_id:string}>(sid?"sessions/"+sid+"/reset":"sessions",{});
-    setSid(session.session_id);setState(null);setRec(null);setReason("");setActiveSeed(seed);
-    const prefix="sessions/"+session.session_id;
-    const generated=await api<{events:Observation[]}>(prefix+"/generate",{seed});
-    for(const event of generated.events) {
-      setState(await api<Snapshot>(prefix+"/incidents",event));
-    }
-    setNotice("Synthetic replay completed.");
   }
-
-  return <main>
-    <header><div><strong>ResQGrid</strong><h1>Incident response laboratory</h1></div><span className="badge">SIMULATION ONLY</span></header><p><Link href="/coverage">Coverage dispatch laboratory</Link></p>
-    <p>Fictional evidence, capability requirements, route costs and units. No real emergency or traffic connection.</p><p><a href="/joint">Open joint dispatch laboratory →</a></p>
-    <section>
-      <h2>1. Synthetic incident</h2>
-      <label>Scenario <select value={scenario} disabled={busy} onChange={e=>setScenario(e.target.value)}><option value="legacy">Phase 2A fixed fixture</option>{catalog.map(f=><option key={f.id} value={f.id}>{f.label}</option>)}</select></label>
-      {catalogError&&<p role="alert">{catalogError}</p>}
-      <label>Seed <input type="number" min={0} max={2147483647} step={1} value={seed} onChange={e=>setSeed(Number(e.target.value))}/></label>
-      <button disabled={busy} onClick={()=>run(generate)}>{sid?"Reset and replay":"Generate and ingest"}</button>
-      {activeSeed!==null&&<p>Active scenario seed: {activeSeed}. Timestamp values are synthetic scenario seconds, not wall time.</p>}
-      {state?.progression&&<><p>Active scenario: {catalog.find(f=>f.id===state.progression?.scenario_id)?.label||state.progression.scenario_id} | {state.sim_s}s / {state.progression.horizon_s}s | {state.sim_s===state.progression.horizon_s?"Horizon reached":"Paused between steps"}</p>
-      <button disabled={busy||state.sim_s>=state.progression.horizon_s} onClick={()=>run(async()=>{
-        const next=await api<Snapshot>("sessions/"+sid+"/step",{expected_revision:state.revision});
-        setState(next);setNotice("Simulation advanced; evidence and requirements re-evaluated.");
-      })}>Advance {state.progression.step_s} seconds</button></>}
-      {state&&<button disabled={busy} onClick={()=>run(async()=>{
-        const alarm=state.observations.find(e=>e.field==="alarm");
-        if(!alarm)throw new Error("No alarm to replay");
-        const result=await api<Snapshot>("sessions/"+sid+"/incidents",alarm);
-        setState(result);
-        setNotice(result.revision===state.revision?"Duplicate alarm: existing case preserved; revision unchanged.":"State changed; refresh recommendation.");
-        if(result.revision!==state.revision)setRec(null);
-      })}>Replay duplicate alarm</button>}
-    </section>
-    {error&&<p role="alert" className="error">{error}</p>}
-    {notice&&<p role="status">{notice}</p>}
-    {state&&<>
-      <section>
-        <h2>2. Incident passport</h2>
-        <p>{state.passport.incident_id} | Simulated t={state.sim_s}s | Revision {state.revision} | {state.passport.provenance}</p>
-        <table><thead><tr><th>Field</th><th>Value</th><th>Evidence status</th></tr></thead><tbody>
-          {Object.entries(state.passport.assertions).map(([field,a])=><tr key={field}><td>{field}</td><td>{display(a.value)}{a.alternatives?.map(h=><small key={h.event_id}>Reported hypothesis: {String(h.value)} ({h.source_id})</small>)}</td><td>{a.status}<small>{a.evidence_ids.join(", ")}</small></td></tr>)}
-        </tbody></table>
-        <p><strong>Estimated severity (evidence-only proxy):</strong> {display(state.passport.severity_estimate.value)} — {state.passport.severity_estimate.status}</p>
-        <small>{state.passport.severity_estimate.basis}. Evidence: {state.passport.severity_estimate.evidence_ids.join(", ")||"None"}</small>
-        <p>Required fictional capabilities: {state.slots.map(s=>s.required_tags.join(" + ")).join("; ")||"Awaiting review"}</p>
-        {state.passport.resource_requirements&&<><h3>Capability evidence — {state.passport.policy_version}</h3><ul>{state.passport.resource_requirements.map(r=><li key={r.tag}><strong>{r.tag}: {r.status}</strong> — {r.reason}<small>{r.evidence_ids.join(", ")||"No admitted evidence"}</small></li>)}</ul>
-        <p>Missing, stale or conflicting information: {state.passport.missing_information?.join(", ")||"None in this model"}</p></>}
-        {state.review_reason&&<p>{state.review_reason}</p>}
-        <h3>Supporting observations</h3>
-        <table><thead><tr><th>Field / observed value</th><th>Source</th><th>Occurred / received</th></tr></thead><tbody>
-          {state.observations.map(e=><tr key={e.event_id}><td>{e.field}: {String(e.value)}<small>{e.event_id}</small></td><td>{e.source_kind}<small>{e.source_id}</small></td><td>{e.occurred_s}s / {e.received_s}s</td></tr>)}
-        </tbody></table>
+  useEffect(() => {
+    if (!playing || busy || now >= end) return;
+    const timer = window.setTimeout(() => void update(Math.min(end, now + 1), confirmations.current), 1000 / speed);
+    return () => window.clearTimeout(timer);
+  });
+  function reset() {
+    setPlaying(false);
+    confirmations.current = [];
+    reviewPaused.current = -1;
+    setFrame(undefined);
+    setError("");
+  }
+  const assertions = frame?.incident.passport.assertions;
+  const traffic = frame?.traffic;
+  return <main className="simulator">
+    <header className="sim-top">
+      <div><p className="sim-kicker">ResQGrid</p><h1>Emergency Command Centre</h1></div>
+      <div className="top-actions"><span className="sim-badge"><i /> Simulation only</span>
+        {process.env.NEXT_PUBLIC_RESQGRID_PREVIEW !== "1" &&
+          <details className="advanced"><summary>Advanced labs</summary>
+            <div><Link href="/incident">Incident intelligence</Link><Link href="/joint">Joint dispatch</Link>
+              <Link href="/coverage">Coverage analysis</Link><Link href="/traffic">Traffic replay</Link></div>
+          </details>}
+      </div>
+    </header>
+    <div className="sim-toolbar" aria-label="Simulation controls">
+      <label>Scenario<select value={scenario} disabled={Boolean(frame) || busy} onChange={e => setScenario(e.target.value)}>
+        {(setup?.scenarios ?? [{ id: "residential", label: "High-rise residential" }]).map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
+      </select></label>
+      {frame ? <div className="sim-controls">
+        <button onClick={() => setPlaying(!playing)} disabled={now === end}>{playing ? "Ⅱ Pause" : "▶ Play"}</button>
+        <button disabled={busy || playing || now === end} onClick={() => void update(now + 1, confirmations.current)}>Step +1s</button>
+        <label>Speed<select value={speed} onChange={e => setSpeed(Number(e.target.value))}><option value={1}>1×</option><option value={2}>2×</option><option value={4}>4×</option><option value={8}>8×</option></select></label>
+        <button onClick={reset} disabled={busy}>Reset</button>
+      </div> : <button className="sim-primary" disabled={!setup || busy} onClick={() => void update(0, [], true)}>▶ Start Simulation</button>}
+      <div className="sim-clock"><span>Simulation time</span><output aria-label="Simulation time">{String(Math.floor(now / 60)).padStart(2, "0")}:{String(now % 60).padStart(2, "0")}</output></div>
+    </div>
+    {error && <p role="alert" className="sim-error">{error} {!setup && <button onClick={() => { setError(""); setLoadAttempt(attempt => attempt + 1); }}>Retry</button>}</p>}
+    <div className="sim-grid">
+      {setup ? <MapView key={scenario} setup={setup} frame={frame} scenario={scenario} /> :
+        <section className="sim-map sim-loading" aria-label="Hyderabad operations map"><p role="status">Loading Hyderabad road network…</p></section>}
+      <aside className="sim-sidebar">
+        <section className="sim-panel"><h2>Incident evidence</h2>
+          <p className="incident-name">{(assertions?.building_name?.value as string) ?? setup?.scenarios.find(s => s.id === scenario)?.label ?? "High-rise residential"}</p>
+          <dl className="evidence-fields">{Object.entries(fieldLabels).map(([key, label]) => {
+            const evidence = assertions?.[key];
+            return <div key={key}><dt>{label}</dt><dd>{evidence?.value == null ? readable(evidence?.status ?? "UNKNOWN") : String(evidence.value)}
+              {evidence?.status === "CONTRADICTED" && evidence.alternatives?.length ? <small>{evidence.alternatives.map(a => a.value).join(" / ")}</small> : null}</dd></div>;
+          })}</dl>
+          <h3>Resource requirements</h3>
+          {frame?.incident.requirements.length ? <ul className="req-list">{frame.incident.requirements.map(r =>
+            <li key={r.slot_id}>{r.required_tags.map(t => capabilities[t] ?? t).join(", ")} <span>{readable(r.state)}</span></li>)}</ul> :
+            <p>Awaiting verified location and capability evidence.</p>}
+        </section>
+        <DispatchPanel frame={frame} busy={busy} onConfirm={() => { setPlaying(false); void update(now, [...confirmations.current, now]); }} />
+      </aside>
+    </div>
+    <div className="sim-bottom">
+      <section className="sim-panel"><h2>Residual coverage</h2>
+        {frame ? <div className="coverage-stats"><div><strong>{frame.coverage.covered_weight}/{frame.coverage.weight}</strong><span>Demand weight covered</span></div>
+          <div><strong>{frame.coverage.backup_weight}/{frame.coverage.weight}</strong><span>Demand weight with backup</span></div></div>
+          : <p>Coverage updates as resources are committed.</p>}
       </section>
-      {state.revision_history&&<section><h2>Incident passport revisions</h2><table><thead><tr><th>Time / revision</th><th>Activity estimate</th><th>Requirement decision</th><th>Changed evidence fields</th></tr></thead><tbody>{state.revision_history.map(h=><tr key={h.revision}><td>{h.sim_s}s / #{h.revision}</td><td>{display(h.severity_estimate.value)}</td><td>{h.resource_requirements.map(r=>r.tag+": "+r.status).join("; ")}{h.requirements_changed&&<small>Requirement decision changed</small>}</td><td>{h.changed_fields.join(", ")||"No value/status change"}</td></tr>)}</tbody></table></section>}
-      <section>
-        <h2>3. Resource recommendation</h2>
-        <table><thead><tr><th>Fictional unit</th><th>State / readiness</th><th>Fictional tags</th></tr></thead><tbody>
-          {state.units.map(u=><tr key={u.unit_id}><td>{u.unit_id}</td><td>{u.state} / {u.ready===null?"unknown":u.ready?"ready":"not ready"}</td><td>{u.tags.join(", ")}</td></tr>)}
-        </tbody></table>
-        <button disabled={busy||!!state.assignment} onClick={()=>run(async()=>setRec(await api<Recommendation>(incidentPath+"/recommend",{expected_revision:state.revision})))}>Calculate eligible routes</button>
-        {rec&&<>
-          <p>Decision at revision {rec.revision}. {rec.revision!==state.revision?"Historical recommendation — current evidence or resource state has changed.":"Current recommendation."}</p>
-          <p>{rec.status} — {rec.reason}</p>
-          <table><thead><tr><th>Unit</th><th>Eligibility / explanation</th><th>Simulated ETA</th></tr></thead><tbody>
-            {rec.candidates.map(c=><tr key={c.unit_id}><td>{c.unit_id}</td><td>{c.reason}{c.path&&<small>{c.path.join(" → ")}</small>}</td><td>{c.eta_s===null?"—":c.eta_s+"s"}{c.travel_s!==null&&c.eta_s!==null&&<small>{c.travel_s}s travel + {c.eta_s-c.travel_s}s turnout</small>}</td></tr>)}
-          </tbody></table>
-          {rec.selected&&<p>Selected: <strong>{rec.selected.unit_id}</strong> ({rec.selected.eta_s}s)</p>}
-        </>}
+      <section className="sim-panel"><h2>Traffic and performance</h2>
+        {traffic ? <><div className="traffic-status"><b>{traffic.priority.phase === "PRIORITY" ? "Emergency priority" : traffic.priority.phase === "NORMAL" ? "Ordinary green" : "All-red clearance"}</b>
+          {(["north", "east"] as const).map(approach => <span key={approach}><i className={traffic.priority.green.includes(approach) ? "is-green" : ""} />{approach} · {traffic.priority.queues[approach]} queued</span>)}</div>
+          <table><thead><tr><th>Wait to date</th><th>Normal</th><th>Priority</th></tr></thead>
+            <tbody><tr><th scope="row">Emergency delay</th><td>{traffic.normal.wait_s.emergency}s</td><td>{traffic.priority.wait_s.emergency}s</td></tr>
+              <tr><th scope="row">Civilian wait</th><td>{traffic.normal.wait_s.civilian}s</td><td>{traffic.priority.wait_s.civilian}s</td></tr></tbody></table></>
+          : <p>Both policies replay identical fictional arrivals.</p>}
       </section>
-      <section>
-        <h2>4. Simulated dispatcher confirmation</h2>
-        {state.assignment?<><p>Reserved {state.assignment.unit_id} — {state.assignment.state}; route {state.assignment.route.join(" → ")}</p><p>Review: {state.assignment.reason}</p>{state.re_review_needed&&<p>New evidence requires simulated re-review; existing reservation retained.</p>}</>:<>
-          <label>Review reason <input value={reason} maxLength={200} onChange={e=>setReason(e.target.value)}/></label>
-          <button disabled={busy||!rec?.selected||rec.revision!==state.revision||!reason.trim()} onClick={()=>run(async()=>{
-            if(!rec)return;
-            setState(await api<Snapshot>(incidentPath+"/confirm",{recommendation_id:rec.recommendation_id,expected_revision:rec.revision,confirmation_key:"review-"+rec.recommendation_id,reason}));
-          })}>Confirm simulation reservation</button>
-        </>}
+      <section className="sim-panel timeline-panel"><h2>Event timeline</h2>
+        {frame?.timeline.length ? <ol aria-label="Simulation events">{[...frame.timeline].reverse().map((event, i) => <li key={i}>
+          <time>{event.time_s}s</time><div><b>{readable(event.text)}</b><span>{readable(event.kind)}{event.value !== null ? ` · ${String(event.value)}` : ""}</span></div>
+        </li>)}</ol> : <p>Events appear as reports are received.</p>}
       </section>
-      <section>
-        <h2>Audit timeline</h2>
-        <ol>{state.audit.map(a=><li key={a.revision}>#{a.revision} | {a.sim_s}s | {a.kind}{a.unit_id?" | "+a.unit_id:""}{a.event_id&&<small>{a.event_id}</small>}{a.reason&&<small>{a.reason}</small>}</li>)}</ol>
-      </section>
-    </>}
-  </main>
+    </div>
+    <footer className="sim-foot">Hyderabad roads from OpenStreetMap{setup ? ` · snapshot ${setup.snapshot_at.slice(0, 10)}` : ""}. Station locations, incidents, fleet capabilities and traffic are fictional.</footer>
+  </main>;
 }
