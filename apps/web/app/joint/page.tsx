@@ -55,7 +55,7 @@ export default function Joint(){
     setNotice("Simulated bundle reserved");setPartial(false);setReason("");
   }
   return <main className="joint-main">
-    <header><div><strong>ResQGrid</strong><h1>Joint dispatch laboratory</h1></div><span className="badge">SIMULATION ONLY</span></header>
+    <header><div><strong>ResQGrid</strong><h1>Joint dispatch laboratory</h1></div><span className="badge">SIMULATION ONLY</span></header><p><Link href="/coverage">Coverage dispatch laboratory</Link></p>
     <p><Link href="/">← Single-incident laboratory</Link></p>
     <p>Fictional residential and warehouse incidents share a synthetic fleet and road graph. No actual dispatch or traffic control.</p>
     <section>

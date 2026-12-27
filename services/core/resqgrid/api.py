@@ -211,3 +211,7 @@ def joint_confirm(sid: str, request: JointConfirmation):
         raise DomainError("CONFLICT", "Recommendation belongs to another simulation run")
     return session.confirm(request.expected_revision, request.recommendation_id[len(prefix):],
                            request.strategy, request.confirmation_key, request.reason, request.allow_partial)
+
+# Stage 3B: additive isolated coverage laboratory.
+from .coverage_api import router as coverage_router
+app.include_router(coverage_router)

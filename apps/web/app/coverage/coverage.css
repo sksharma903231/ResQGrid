@@ -1,0 +1,12 @@
+.coverage-main {max-width: 1440px;margin: auto}
+.coverage-map-layout,.coverage-columns {display:grid;grid-template-columns: 1fr 1fr;gap:1rem}
+.coverage-map {width:100%;background:#132232;border:1px solid #3c5067;border-radius:8px;min-height:340px}
+.coverage-map text {fill:#e2ebf5;font-size:11px;pointer-events:none}
+.coverage-map [role=button] {cursor:pointer;outline-offset:3px}
+.coverage-map [role=button]:focus {outline:2px solid #fff}
+.coverage-inspector {white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;font-size:.8rem}
+.coverage-main article {border-top:1px solid #718096;padding:.5rem 0}
+.coverage-main label {display:inline-block;margin:.4rem}
+.coverage-main table {width:100%}
+.coverage-main select {padding:.4rem}
+@media(max-width:800px){.coverage-map-layout,.coverage-columns {grid-template-columns:1fr}}

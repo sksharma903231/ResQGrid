@@ -47,10 +47,11 @@ async function main(){
   await ready(backend,api);
   const ui=launch(process.execPath,[next,"start","--hostname","127.0.0.1","--port",String(frontend)],web);
   await ready(frontend,ui);
-  if(process.env.RESQGRID_VERIFY_HTTP_ONLY==="1"){execute(process.execPath,[path.join(__dirname,"verify-phase3a-http.cjs")],root);return;}
+  if(process.env.RESQGRID_VERIFY_HTTP_ONLY==="1"){execute(process.execPath,[path.join(__dirname,"verify-phase3a-http.cjs")],root);if(process.env.RESQGRID_VERIFY_COVERAGE==="1")execute(process.execPath,[path.join(__dirname,"verify-phase3b-http.cjs")],root);return;}
   execute(process.execPath,[path.join(__dirname,"verify-phase2a-browser.cjs")],root);
   execute(process.execPath,[path.join(__dirname,"verify-phase2b-browser.cjs")],root);
   if(process.env.RESQGRID_VERIFY_JOINT==="1"){execute(process.execPath,[path.join(__dirname,"verify-phase3a-browser.cjs")],root); console.log("PASS: all three production browser workflows");}else console.log("PASS: both production browser workflows");
+  if(process.env.RESQGRID_VERIFY_COVERAGE==="1"){execute(process.execPath,[path.join(__dirname,"verify-phase3b-browser.cjs")],root);}
 }
 process.on("SIGINT",()=>{stop();process.exit(130);});
 main().catch(e=>{console.error(e.message);process.exitCode=1}).finally(stop);

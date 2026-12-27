@@ -12,8 +12,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install --require-hashes -r requirements.lock
-      - run: python -m pip install --only-binary=:all: --no-deps --require-hashes -r requirements-h3.lock
+      - run: >-
+          python -m pip install --only-binary=:all: --no-deps --require-hashes -r requirements-h3.lock
       - run: python -m unittest discover -s tests -v
+        env:
+          RESQGRID_REQUIRE_H3: "1"
       - run: python -c "from resqgrid.api import app; print(app.title)"
   web:
     runs-on: ubuntu-latest
@@ -40,13 +43,15 @@ jobs:
         with:
           node-version: '26'
       - run: python -m pip install --require-hashes -r services/core/requirements.lock
+      - run: >-
+          python -m pip install --only-binary=:all: --no-deps --require-hashes -r services/core/requirements-h3.lock
       - run: npm ci --no-audit --no-fund
         working-directory: apps/web
       - run: npx --no-install playwright install --with-deps chromium
         working-directory: apps/web
       - run: npm run build
         working-directory: apps/web
-      - name: Verify three browser workflows against loopback
+      - name: Verify four browser workflows against loopback
         shell: bash
         run: |
           (cd services/core && exec python -m uvicorn resqgrid.api:app --host 127.0.0.1 --port 8000) > /tmp/resqgrid-api.log 2>&1 &
@@ -58,9 +63,11 @@ jobs:
           curl --fail --silent --show-error --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/api/scenarios
           export RESQGRID_BROWSER_ARTIFACT_DIR="$GITHUB_WORKSPACE/test-results/browser"
           node scripts/verify-phase3a-http.cjs
+          RESQGRID_REQUIRE_H3=1 node scripts/verify-phase3b-http.cjs
           node scripts/verify-phase2a-browser.cjs
           node scripts/verify-phase2b-browser.cjs
           node scripts/verify-phase3a-browser.cjs
+          RESQGRID_REQUIRE_H3=1 node scripts/verify-phase3b-browser.cjs
       - uses: actions/upload-artifact@v4
         if: success()
         with:

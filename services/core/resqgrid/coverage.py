@@ -89,17 +89,28 @@ def load_world(path: Path = FIXTURE, threshold_s=None, weights=None):
     return world, units
 
 
+def h3_runtime():
+    """Probe native import, not merely package metadata. Never suppress operation errors."""
+    try:
+        import h3
+    except (ImportError, OSError) as exc:
+        blocked = "application control" in str(exc).lower()
+        return {"status": "ENVIRONMENT_BLOCKED" if blocked else "UNAVAILABLE",
+                "version": None, "detail": str(exc)}
+    if h3.__version__ != "4.4.2":
+        return {"status": "VERSION_MISMATCH", "version": h3.__version__}
+    return {"status": "AVAILABLE", "version": h3.__version__}
+
+
 def spatial_cells(world: World, mode: str = "LOCAL_CELL") -> list[dict]:
     """No fake H3 IDs. H3 binding is required in H3 mode; local IDs are explicit."""
     if mode not in {"LOCAL_CELL", "H3"}:
         raise DomainError("INVALID", "Unknown spatial index mode")
     if mode == "H3":
-        try:
-            import h3
-        except ImportError as exc:
-            raise DomainError("DEPENDENCY", "Actual H3 binding unavailable") from exc
-        if h3.__version__ != "4.4.2":
-            raise DomainError("DEPENDENCY", "H3 version does not match reviewed lock")
+        runtime = h3_runtime()
+        if runtime["status"] != "AVAILABLE":
+            raise DomainError("DEPENDENCY", "Actual H3 binding unavailable: " + runtime["status"])
+        import h3
     scale = 180 / (pi * 6371000)
     cells = []
     for cell, node in sorted({(p.cell, p.node) for p in world.profiles}):

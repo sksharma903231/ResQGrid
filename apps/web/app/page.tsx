@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 type Observation = {event_id:string;incident_id:string;source_id:string;source_kind:string;field:string;value:string|number|boolean;occurred_s:number;received_s:number};
 type Assertion = {status:string;value:string|number|boolean|null;evidence_ids:string[];alternatives?:{value:string|number|boolean;event_id:string;source_id:string}[]};
@@ -80,7 +81,7 @@ export default function Home(){
   }
 
   return <main>
-    <header><div><strong>ResQGrid</strong><h1>Incident response laboratory</h1></div><span className="badge">SIMULATION ONLY</span></header>
+    <header><div><strong>ResQGrid</strong><h1>Incident response laboratory</h1></div><span className="badge">SIMULATION ONLY</span></header><p><Link href="/coverage">Coverage dispatch laboratory</Link></p>
     <p>Fictional evidence, capability requirements, route costs and units. No real emergency or traffic connection.</p><p><a href="/joint">Open joint dispatch laboratory →</a></p>
     <section>
       <h2>1. Synthetic incident</h2>

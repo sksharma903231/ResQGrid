@@ -1,9 +1,9 @@
-import importlib.util
+import os
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from resqgrid.allocation import Demand, OBJECTIVE, candidate_matrix
-from resqgrid.coverage import World, Profile, load_world, coverage_matrix, spatial_cells
+from resqgrid.coverage import World, Profile, load_world, coverage_matrix, spatial_cells, h3_runtime
 from resqgrid.coverage_optimizer import compare_coverage, coverage_solve
 from resqgrid.coverage_oracle import independent, random_case
 from resqgrid.coverage_session import create_coverage_session, CoverageSession, observed_case
@@ -118,12 +118,16 @@ class CoverageTests(unittest.TestCase):
 
     def test_explicit_local_index(self):
         self.assertTrue(all(c["mode"]=="LOCAL_CELL" and c["boundary_m"] is None for c in spatial_cells(self.world)))
-        if importlib.util.find_spec("h3") is None:
+        if h3_runtime()["status"] != "AVAILABLE":
             with self.assertRaises(DomainError):
                 spatial_cells(self.world,"H3")
 
-    @unittest.skipUnless(importlib.util.find_spec("h3"), "actual H3 binding not installed")
     def test_actual_h3_index_boundary_roundtrip(self):
+        runtime = h3_runtime()
+        if runtime["status"] != "AVAILABLE":
+            if os.environ.get("RESQGRID_REQUIRE_H3") == "1":
+                self.fail(str(runtime))
+            self.skipTest(str(runtime))
         import h3
         cells=spatial_cells(self.world,"H3")
         for cell in cells:
