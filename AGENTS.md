@@ -30,3 +30,14 @@
 - Diagnose real errors and try supported alternatives; request narrowly scoped approval only when available and necessary. Never bypass sandbox, OS security, or repo permissions. Consolidate unavoidable manual intervention (authentication, unavailable execution) into one precise request; verify actual results.
 - Inspect genuine screenshots and test artifacts directly where accessible; do not ask the owner for evidence we can inspect ourselves. No invented results or backdating. Record actual model picker only if verified, unknown otherwise.
 - Pause for major architecture/scope changes, unjustified consequential scientific assumptions, destructive/costly/unavailable-permission actions, required owner authentication, or formal review gates. Document independent decisions; stop before next phase.
+
+## Engineering efficiency (owner-approved Phase 3C)
+- Prefer simple, maintainable solutions. If 10 lines solve a problem correctly, do not write 100.
+- Avoid unnecessary abstractions, dependencies, architectural changes and overengineering.
+- Read only relevant files. Reuse existing research and verified evidence.
+- Do not repeat completed analysis without a concrete reason.
+- Run targeted tests during development and full regression tests at milestone completion.
+- Use the lowest sufficient reasoning effort.
+- Keep responses concise. Report only meaningful results, decisions, failures and blockers.
+- Execute routine operations autonomously.
+- Optimize token usage without sacrificing correctness or reproducibility.
