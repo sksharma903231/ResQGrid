@@ -81,14 +81,14 @@ class Observation:
 class Unit:
     unit_id: str
     node: str
-    state: Literal["AVAILABLE", "RESERVED", "ASSIGNED", "BUSY", "OUT_OF_SERVICE"]
+    state: Literal["AVAILABLE", "RESERVED", "ASSIGNED", "BUSY", "OUT_OF_SERVICE", "TRAVELING", "AT_INCIDENT", "RELEASED_PENDING", "RETURNING", "REPOSITIONING"]
     ready: bool | None
     tags: tuple[str, ...]
     turnout_s: int
     observed_s: int
 
     def __post_init__(self):
-        if not identifier(self.unit_id) or not identifier(self.node) or self.state not in {"AVAILABLE", "RESERVED", "ASSIGNED", "BUSY", "OUT_OF_SERVICE"}:
+        if not identifier(self.unit_id) or not identifier(self.node) or self.state not in {"AVAILABLE", "RESERVED", "ASSIGNED", "BUSY", "OUT_OF_SERVICE", "TRAVELING", "AT_INCIDENT", "RELEASED_PENDING", "RETURNING", "REPOSITIONING"}:
             raise DomainError("INVALID", "Invalid unit")
         if self.ready is not None and type(self.ready) is not bool:
             raise DomainError("INVALID", "Invalid readiness")

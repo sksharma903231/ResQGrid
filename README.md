@@ -103,3 +103,11 @@ Reproduce using existing locked dependencies (no new packages):
 
 ## Phase 3B planning checkpoint (not implemented)
 See [proposed Phase 3B engineering plan](docs/phase3b-engineering-plan.md), [Hyderabad dataset preparation](docs/phase3c-data-ingestion-plan.md), and [Phase 3A browser closure](evidence/browser/phase3a/README.md). No application code, packages or new measured results yet; existing setup unchanged. Owner review required before implementing coverage, resource lifecycle, local map or experiments.
+
+## Phase 3B stage-one core (2026-12-27 IST)
+Approved amendments in docs/phase3b-engineering-plan.md. Implemented pure coverage matrix and Dcov, exact event-time session, independent oracle and preliminary experiments. New API/map not exposed. Run from services/core:
+```powershell
+.\.venv-312-approved\Scripts\python.exe -m pip install --only-binary=:all: --no-deps --require-hashes -r requirements-h3.lock
+.\.venv-312-approved\Scripts\python.exe -m unittest discover -s tests -v
+```
+H3 pin 4.4.2 reviewed CPython 3.12 Windows x86-64/Linux glibc x86-64 wheel hashes. If registry unavailable, local core remains functional; H3 test explicitly skipped, H3 mode refuses missing binding. No fake H3 cell IDs. CI core now installs pinned H3, not yet run remotely. From root run `services/core/.venv-312-approved/Scripts/python.exe scripts/run-phase3b-core-experiments.py <new-output-path>` (keep historical measured JSON). All outcomes synthetic; later-arrival improvement and adverse outcomes both documented. No Phase 3C ingestion.

@@ -1,0 +1,6 @@
+# Optional stage-one spatial indexing binding; reviewed PyPI 4.4.2 CPython 3.12 wheel metadata.
+# Windows x86-64 and Linux glibc x86-64 (CI); core works with explicitly labelled LOCAL_CELL fallback.
+# Source https://pypi.org/project/h3/4.4.2/ retrieved 2026-12-27; install/runtime not yet verified.
+h3==4.4.2 \
+    --hash=sha256:8d612b6dc0ccca41fe4bdcfe3b59915c9455aa791db031b49f05d48f243fcc05 \
+    --hash=sha256:0947c86532005870eb5565bda80270dc37029f34ffa4903e5f353ce5d4acab41

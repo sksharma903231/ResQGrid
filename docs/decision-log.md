@@ -53,3 +53,5 @@ Prefer bounded integer ordinal activity in one fictional compartment to the cand
 - ADR-029: additive coverage session, explicit deterministic scheduled movement, arrival, completion+release, ready at actual incident node, explicit nonpreemptive return/reposition, stale/readiness gates, completion generation and reopen; no auto release or teleport, no hidden fire truth. Reuse atomic contracts; no production persistence. RQ-05/06/10; 3B-AT05/06/07/09.
 - ADR-030: Hyderabad candidate source/ODbL/Indian geospatial compliance research only; bounded area, verified public locations, fictional fleet, read-only offline snapshot after separate 3C approval/rights review. R18/19/38/57-61, 3B-AT11. No real operational coverage claims.
 Review engineering plan before implementation; no code decisions accepted yet.
+
+2026-12-27 IST: owner approves ADR-027..030 with mandatory amendments (phase3b-engineering-plan.md). Accept core implementation only; API/map and Hyderabad remain deferred. Individual and incident delay caps, zero-weight diagnostics, full-service feasibility/limit distinction, exact event timestamps and paired future demand are binding.

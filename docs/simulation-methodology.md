@@ -95,3 +95,6 @@ Phase 3A supersedes earlier M3/M5 and baseline mismatch proposal for this increm
 
 ## Phase 3B proposed mathematical methodology (not implemented)
 See [phase3b-engineering-plan.md](phase3b-engineering-plan.md) for exact directed graph fixture, parameter provenance, coverage and backup counts, weighted gap and overlapping profiles, guarded epsilon constraint, monotone search bound, event lifecycle/clock ordering, hand oracle and paired sensitivity plan. Weights/thresholds and service clock are synthetic, not official Indian norms, observed demand or actual fire response. R51-56 and R31 justify concepts only. No numeric results of 3B tests or experiments yet.
+
+### Approved Phase 3B stage-one amendment
+See phase3b-engineering-plan.md owner-approved amendment: same served identities, individual high delay zero and nonhigh <= min(B,10s), per-incident positive-delay sum <= B, aggregate delta <= B. Zero total weight yields null ratios but diagnostic counts valid; unique cells/profile partition; no summed capability overlap. Exact-time timestamped lifecycle, truthful OPTIMAL/FEASIBLE_LIMIT/REFERENCE_LIMIT/INFEASIBLE/UNKNOWN_LIMIT, independent exhaustive oracle, identical paired later incident and sensitivity verification. No empirical performance claim.

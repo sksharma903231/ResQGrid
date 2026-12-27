@@ -1,0 +1,9 @@
+{
+  "schema_version": 1, "provenance": "SYNTHETIC", "id": "coverage-counterexample-v1",
+  "ttl_s": 120, "horizon_s": 180, "service_s": 10, "threshold_s": 30, "budget_s": 10,
+  "coordinates_m": {"S1":[0,0],"S2":[200,0],"X":[100,100],"R":[0,200],"Z":[300,200]},
+  "stations": ["S1","S2"],
+  "edges": [{"start":"S1","end":"X","cost_s":10},{"start":"S2","end":"X","cost_s":13},{"start":"S1","end":"R","cost_s":8},{"start":"S2","end":"R","cost_s":25},{"start":"X","end":"S1","cost_s":14},{"start":"X","end":"S2","cost_s":16},{"start":"X","end":"R","cost_s":22},{"start":"R","end":"S1","cost_s":11},{"start":"R","end":"S2","cost_s":23}],
+  "units": [{"unit_id":"U1","node":"S1","state":"AVAILABLE","ready":true,"tags":["CAP_BASE","CAP_SUPPORT_A"],"turnout_s":2,"observed_s":0},{"unit_id":"U2","node":"S2","state":"AVAILABLE","ready":true,"tags":["CAP_BASE"],"turnout_s":2,"observed_s":0}],
+  "cell_weights": {"X":2,"R":3}, "profiles": [{"cell":"X","node":"X","profile_id":"base","tags":["CAP_BASE"],"weight":2},{"cell":"R","node":"R","profile_id":"support","tags":["CAP_SUPPORT_A"],"weight":3}]
+}
