@@ -34,6 +34,18 @@ async function main(){
   const rows=page.getByTestId("coverage-comparison").locator("tbody tr");
   assert.match(await rows.nth(0).innerText(),/12\s+2\/5/);
   assert.match(await rows.nth(1).innerText(),/15\s+5\/5/);
+  await page.getByRole("combobox",{name:"Coverage overlay"}).selectOption("before");
+  await page.getByRole("button",{name:"Cell R",exact:true}).focus();
+  await page.keyboard.press("Enter");
+  await page.getByRole("heading",{name:"Cell R",exact:true}).waitFor();
+  assert.match(await page.locator(".coverage-inspector").first().innerText(),/"n": 1/);
+  await page.getByRole("combobox",{name:"Coverage overlay"}).selectOption("after");
+  await page.getByRole("combobox",{name:"Map proposal"}).selectOption("D");
+  await page.getByRole("button",{name:"Cell R",exact:true}).focus();
+  await page.keyboard.press("Enter");
+  await page.getByRole("heading",{name:"Cell R",exact:true}).waitFor();
+  assert.match(await page.locator(".coverage-inspector").first().innerText(),/"n": 0/);
+  await page.getByRole("combobox",{name:"Map proposal"}).selectOption("Dcov");
   await page.getByRole("button",{name:"Cell R",exact:true}).focus();
   await page.keyboard.press("Enter");
   await page.getByRole("heading",{name:"Cell R",exact:true}).waitFor();
