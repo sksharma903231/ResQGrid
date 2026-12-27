@@ -44,3 +44,6 @@ RQ-02/03/04/06/10/14: actual owner production browser verification and independe
 | RQ-09/11/12/17/19 | NOT RUN / deferred; no coverage, queue kernel, priority, public geometry or calibrated scientific adapter implemented. |
 
 See docs/phase3a-methodology.md, evidence/tests/phase3a-experiments.json and evidence/tests/phase3a-results.txt. Phase 3A review gate includes browser/CI confirmation as pending; do not advance independently.
+
+## Phase 3A gate closure (2026-12-27 IST)
+RQ-02/03/04/05/06/08/10/14: owner reports all three production browser workflows passed; seven supplied repository screenshots visually inspected and checksummed, with two distinct joint reservation paths and post-evidence shortage corroborated. RQ-15/18: independently verified public run 52060890623 for 7758c94, all core/web/browser jobs successful; uploaded screenshot archive digest and reproduction instructions in evidence/browser/phase3a/README.md. This closes the Phase 3A functional/browser review gate, not final project release, coverage, H3, traffic, persistence, or security gates. Existing 40-test/64-oracle results remain historical. No new local test execution claimed.
