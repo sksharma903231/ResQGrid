@@ -1,5 +1,5 @@
 """Loopback coverage adapter. All values come from admitted state or fixture geometry."""
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from threading import RLock
 from typing import Literal
@@ -13,6 +13,8 @@ from .coverage import h3_runtime, spatial_cells
 from .coverage_session import CoverageSession, create_coverage_session, observed_case
 from . import hyderabad
 from .domain import DomainError
+from .traffic import compare as compare_traffic, reservation_arrival
+from .traffic_demo import DEMAND, PLAN
 
 router = APIRouter(prefix="/api/coverage-sessions")
 registry = {}
@@ -228,3 +230,20 @@ def experiments():
             "trajectories": [{"case": t["case"], "pair": [
                 {k: p[k] for k in ("strategy", "config", "input_sha256", "comparisons", "final_coverage_weight")}
                 for p in t["pair"]]} for t in data["trajectories"]]}
+
+@router.get("/{sid}/traffic")
+def replay_traffic(sid: str):
+    with registry_lock:
+        session = lookup(sid)[0]
+        candidates = sorted(
+            (r for r in session.reservations.values() if len(r["path"]) > 1),
+            key=lambda r: (r["depart_s"], r["assignment_id"]),
+        )
+        if not candidates:
+            raise HTTPException(409, "Confirm an assignment with a route first")
+        route = candidates[0]
+        edge = tuple(route["path"][-2:])
+        arrival = reservation_arrival(route, session.edges, edge, "east")
+        assigned = replace(arrival, vehicle_id="E3")
+    replay = compare_traffic(PLAN, (*DEMAND, assigned), max(36, assigned.enter_s + 36))
+    return {**replay, "confirmed_approach": {"edge": edge, "enter_s": assigned.enter_s, "vehicle_id": "E3"}}

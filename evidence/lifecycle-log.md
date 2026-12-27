@@ -102,3 +102,6 @@ Verified published c3709ed and [run 6](https://github.com/sksharma903231/ResQGri
 ### Synthetic backend intersection replay — 2026-12-27
 - Implemented the single-intersection scope of roadmap AT-11 through AT-13 in services/core/resqgrid/traffic.py, with the model and paired fixture documented in docs/traffic-simulation.md.
 - From repo root with PYTHONPATH=services/core and RESQGRID_REQUIRE_H3=1, the approved CPython 3.12 environment ran unittest discover -s services/core/tests. All 78 passed, including five traffic tests. Fixture emergency delay 35 to 13 seconds and civilian waiting 116 to 158 seconds.
+
+### Runnable submission candidate — 2026-12-27
+- Added a shared command centre, paired traffic visualization, a confirmed-route replay link and reproducible traffic exports. Reused existing joint and coverage experiment runners (64/64 oracle matches each); traffic evidence replayed byte-for-byte. Local strict H3 suite 78/78, production build passed, pip check clean and npm audit reported zero vulnerabilities. Publication and browser verification are tracked by the release workflow.

@@ -47,3 +47,5 @@ Browser inspection of public main and signed-in Actions job logs pinpointed a ma
 - Phase 3C, 2026-12-27. Used curl with the checked-in Overpass query, the existing offline importer, Python unittest with H3 required, and the Next.js production build. Geographic browser verification runs in CI.
 
 - Synthetic traffic backend, 2026-12-27. PowerShell, Python unittest, and Git verified deterministic traffic replay and core regressions. No dependencies added.
+
+- Submission implementation, 2026-12-27. Used PowerShell, core regression and experiment runners, Next.js production build, npm audit and GitHub Actions browser workflow for loopback release verification.

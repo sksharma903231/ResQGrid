@@ -51,7 +51,7 @@ jobs:
         working-directory: apps/web
       - run: npm run build
         working-directory: apps/web
-      - name: Verify four browser workflows against loopback
+      - name: Verify production workflows against loopback
         shell: bash
         run: |
           (cd services/core && exec python -m uvicorn resqgrid.api:app --host 127.0.0.1 --port 8000) > /tmp/resqgrid-api.log 2>&1 &
@@ -64,6 +64,7 @@ jobs:
           export RESQGRID_BROWSER_ARTIFACT_DIR="$GITHUB_WORKSPACE/test-results/browser"
           node scripts/verify-phase3a-http.cjs
           RESQGRID_REQUIRE_H3=1 node scripts/verify-phase3b-http.cjs
+          node scripts/verify-command-browser.cjs
           node scripts/verify-phase2a-browser.cjs
           node scripts/verify-phase2b-browser.cjs
           node scripts/verify-phase3a-browser.cjs
@@ -71,14 +72,15 @@ jobs:
           if test -f datasets/hyderabad/roads.json; then
             RESQGRID_REQUIRE_H3=1 node scripts/verify-phase3c-browser.cjs
           fi
-      - name: Require all ten browser checkpoints and record provenance
+      - name: Require browser checkpoints and record provenance
         shell: bash
         working-directory: test-results/browser
         run: |
           set -euo pipefail
           files=(phase2a-confirmed.png residential-initial.png residential-confirmed.png warehouse-stale.png
                  joint-confirmed.png joint-shortage-after-evidence.png joint-three-slot-bundle.png
-                 coverage-comparison.png coverage-traveling.png coverage-returned.png)
+                 coverage-comparison.png coverage-traveling.png coverage-returned.png
+                 command-centre.png intersection-priority.png intersection-mobile.png command-traffic-walkthrough.webm)
           if test -f "$GITHUB_WORKSPACE/datasets/hyderabad/roads.json"; then
             files+=(hyderabad-released.png)
           fi
@@ -92,6 +94,7 @@ jobs:
           if-no-files-found: error
           path: |
             test-results/browser/*.png
+            test-results/browser/command-traffic-walkthrough.webm
             test-results/browser/SHA256SUMS
             test-results/browser/provenance.txt
       - name: Keep partial checkpoints separate for diagnosis

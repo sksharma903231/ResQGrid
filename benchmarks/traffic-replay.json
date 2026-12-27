@@ -1,0 +1,2264 @@
+{
+  "cases": {
+    "civilian-only": {
+      "input_sha256": "9beb0e2df371b16c8e5525dbec98e7f91201d89d66a0927857fc9f04135050ae",
+      "inputs": {
+        "arrivals": [
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C0"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C1"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C2"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C3"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C4"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C5"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C6"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C7"
+          },
+          {
+            "emergency": false,
+            "enter_s": 4,
+            "movement": "north",
+            "vehicle_id": "CN"
+          }
+        ],
+        "horizon_s": 36,
+        "plan": {
+          "clearance_s": 2,
+          "conflicts": [
+            [
+              "north",
+              "east"
+            ]
+          ],
+          "green_s": 4,
+          "phases": [
+            [
+              "north"
+            ],
+            [
+              "east"
+            ]
+          ]
+        }
+      },
+      "replay": {
+        "horizon_s": 36,
+        "normal": {
+          "metrics": {
+            "civilian": {
+              "total_observed_wait_s": 116,
+              "unserved": 0,
+              "vehicles": 9
+            },
+            "emergency": {
+              "total_observed_wait_s": 0,
+              "unserved": 0,
+              "vehicles": 0
+            }
+          },
+          "trace": [
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 0
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 1
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 2
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 3
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 4
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 5
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C0"
+              ],
+              "phase": "NORMAL",
+              "time_s": 6
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C1"
+              ],
+              "phase": "NORMAL",
+              "time_s": 7
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C2"
+              ],
+              "phase": "NORMAL",
+              "time_s": 8
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C3"
+              ],
+              "phase": "NORMAL",
+              "time_s": 9
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 10
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 11
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [
+                "CN"
+              ],
+              "phase": "NORMAL",
+              "time_s": 12
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 13
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 14
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 15
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 16
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 17
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C4"
+              ],
+              "phase": "NORMAL",
+              "time_s": 18
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C5"
+              ],
+              "phase": "NORMAL",
+              "time_s": 19
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C6"
+              ],
+              "phase": "NORMAL",
+              "time_s": 20
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C7"
+              ],
+              "phase": "NORMAL",
+              "time_s": 21
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 22
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 23
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 24
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 25
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 26
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 27
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 28
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 29
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 30
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 31
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 32
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 33
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 34
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 35
+            }
+          ],
+          "vehicles": [
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 6,
+              "passage_s": 6,
+              "vehicle_id": "C0"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 7,
+              "passage_s": 7,
+              "vehicle_id": "C1"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 8,
+              "passage_s": 8,
+              "vehicle_id": "C2"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 9,
+              "passage_s": 9,
+              "vehicle_id": "C3"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 18,
+              "passage_s": 18,
+              "vehicle_id": "C4"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 19,
+              "passage_s": 19,
+              "vehicle_id": "C5"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 20,
+              "passage_s": 20,
+              "vehicle_id": "C6"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 21,
+              "passage_s": 21,
+              "vehicle_id": "C7"
+            },
+            {
+              "emergency": false,
+              "enter_s": 4,
+              "movement": "north",
+              "observed_wait_s": 8,
+              "passage_s": 12,
+              "vehicle_id": "CN"
+            }
+          ]
+        },
+        "priority": {
+          "metrics": {
+            "civilian": {
+              "total_observed_wait_s": 116,
+              "unserved": 0,
+              "vehicles": 9
+            },
+            "emergency": {
+              "total_observed_wait_s": 0,
+              "unserved": 0,
+              "vehicles": 0
+            }
+          },
+          "trace": [
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 0
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 1
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 2
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 3
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 4
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 5
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C0"
+              ],
+              "phase": "NORMAL",
+              "time_s": 6
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C1"
+              ],
+              "phase": "NORMAL",
+              "time_s": 7
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C2"
+              ],
+              "phase": "NORMAL",
+              "time_s": 8
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C3"
+              ],
+              "phase": "NORMAL",
+              "time_s": 9
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 10
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 11
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [
+                "CN"
+              ],
+              "phase": "NORMAL",
+              "time_s": 12
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 13
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 14
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 15
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 16
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 17
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C4"
+              ],
+              "phase": "NORMAL",
+              "time_s": 18
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C5"
+              ],
+              "phase": "NORMAL",
+              "time_s": 19
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C6"
+              ],
+              "phase": "NORMAL",
+              "time_s": 20
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C7"
+              ],
+              "phase": "NORMAL",
+              "time_s": 21
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 22
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 23
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 24
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 25
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 26
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 27
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 28
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 29
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 30
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 31
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 32
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 33
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 34
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 35
+            }
+          ],
+          "vehicles": [
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 6,
+              "passage_s": 6,
+              "vehicle_id": "C0"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 7,
+              "passage_s": 7,
+              "vehicle_id": "C1"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 8,
+              "passage_s": 8,
+              "vehicle_id": "C2"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 9,
+              "passage_s": 9,
+              "vehicle_id": "C3"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 18,
+              "passage_s": 18,
+              "vehicle_id": "C4"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 19,
+              "passage_s": 19,
+              "vehicle_id": "C5"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 20,
+              "passage_s": 20,
+              "vehicle_id": "C6"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 21,
+              "passage_s": 21,
+              "vehicle_id": "C7"
+            },
+            {
+              "emergency": false,
+              "enter_s": 4,
+              "movement": "north",
+              "observed_wait_s": 8,
+              "passage_s": 12,
+              "vehicle_id": "CN"
+            }
+          ]
+        },
+        "provenance": "SYNTHETIC_SIMULATION_V1"
+      }
+    },
+    "competing": {
+      "input_sha256": "0f680064268f19ab95c8964b5765cb4633dbb2c811f68b52e72d7c0ae0d130ab",
+      "inputs": {
+        "arrivals": [
+          {
+            "emergency": true,
+            "enter_s": 4,
+            "movement": "east",
+            "vehicle_id": "E1"
+          },
+          {
+            "emergency": true,
+            "enter_s": 4,
+            "movement": "north",
+            "vehicle_id": "E2"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C0"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C1"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C2"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C3"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C4"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C5"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C6"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C7"
+          },
+          {
+            "emergency": false,
+            "enter_s": 4,
+            "movement": "north",
+            "vehicle_id": "CN"
+          }
+        ],
+        "horizon_s": 36,
+        "plan": {
+          "clearance_s": 2,
+          "conflicts": [
+            [
+              "north",
+              "east"
+            ]
+          ],
+          "green_s": 4,
+          "phases": [
+            [
+              "north"
+            ],
+            [
+              "east"
+            ]
+          ]
+        }
+      },
+      "replay": {
+        "horizon_s": 36,
+        "normal": {
+          "metrics": {
+            "civilian": {
+              "total_observed_wait_s": 116,
+              "unserved": 0,
+              "vehicles": 9
+            },
+            "emergency": {
+              "total_observed_wait_s": 35,
+              "unserved": 0,
+              "vehicles": 2
+            }
+          },
+          "trace": [
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 0
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 1
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 2
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 3
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 4
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 5
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C0"
+              ],
+              "phase": "NORMAL",
+              "time_s": 6
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C1"
+              ],
+              "phase": "NORMAL",
+              "time_s": 7
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C2"
+              ],
+              "phase": "NORMAL",
+              "time_s": 8
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C3"
+              ],
+              "phase": "NORMAL",
+              "time_s": 9
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 10
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 11
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [
+                "CN"
+              ],
+              "phase": "NORMAL",
+              "time_s": 12
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [
+                "E2"
+              ],
+              "phase": "NORMAL",
+              "time_s": 13
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 14
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 15
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 16
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 17
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C4"
+              ],
+              "phase": "NORMAL",
+              "time_s": 18
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C5"
+              ],
+              "phase": "NORMAL",
+              "time_s": 19
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C6"
+              ],
+              "phase": "NORMAL",
+              "time_s": 20
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C7"
+              ],
+              "phase": "NORMAL",
+              "time_s": 21
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 22
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 23
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 24
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 25
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 26
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 27
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 28
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 29
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "E1"
+              ],
+              "phase": "NORMAL",
+              "time_s": 30
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 31
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 32
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 33
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 34
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 35
+            }
+          ],
+          "vehicles": [
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 6,
+              "passage_s": 6,
+              "vehicle_id": "C0"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 7,
+              "passage_s": 7,
+              "vehicle_id": "C1"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 8,
+              "passage_s": 8,
+              "vehicle_id": "C2"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 9,
+              "passage_s": 9,
+              "vehicle_id": "C3"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 18,
+              "passage_s": 18,
+              "vehicle_id": "C4"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 19,
+              "passage_s": 19,
+              "vehicle_id": "C5"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 20,
+              "passage_s": 20,
+              "vehicle_id": "C6"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 21,
+              "passage_s": 21,
+              "vehicle_id": "C7"
+            },
+            {
+              "emergency": false,
+              "enter_s": 4,
+              "movement": "north",
+              "observed_wait_s": 8,
+              "passage_s": 12,
+              "vehicle_id": "CN"
+            },
+            {
+              "emergency": true,
+              "enter_s": 4,
+              "movement": "east",
+              "observed_wait_s": 26,
+              "passage_s": 30,
+              "vehicle_id": "E1"
+            },
+            {
+              "emergency": true,
+              "enter_s": 4,
+              "movement": "north",
+              "observed_wait_s": 9,
+              "passage_s": 13,
+              "vehicle_id": "E2"
+            }
+          ]
+        },
+        "priority": {
+          "metrics": {
+            "civilian": {
+              "total_observed_wait_s": 158,
+              "unserved": 0,
+              "vehicles": 9
+            },
+            "emergency": {
+              "total_observed_wait_s": 13,
+              "unserved": 0,
+              "vehicles": 2
+            }
+          },
+          "trace": [
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 0
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 1
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 2
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 3
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 4
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 5
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "E1"
+              ],
+              "phase": "PRIORITY",
+              "time_s": 6
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_AFTER",
+              "time_s": 7
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_AFTER",
+              "time_s": 8
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C0"
+              ],
+              "phase": "NORMAL",
+              "time_s": 9
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C1"
+              ],
+              "phase": "NORMAL",
+              "time_s": 10
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C2"
+              ],
+              "phase": "NORMAL",
+              "time_s": 11
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C3"
+              ],
+              "phase": "NORMAL",
+              "time_s": 12
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 13
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 14
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [
+                "E2"
+              ],
+              "phase": "PRIORITY",
+              "time_s": 15
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_AFTER",
+              "time_s": 16
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_AFTER",
+              "time_s": 17
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [
+                "CN"
+              ],
+              "phase": "NORMAL",
+              "time_s": 18
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 19
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 20
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 21
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 22
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 23
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C4"
+              ],
+              "phase": "NORMAL",
+              "time_s": 24
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C5"
+              ],
+              "phase": "NORMAL",
+              "time_s": 25
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C6"
+              ],
+              "phase": "NORMAL",
+              "time_s": 26
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C7"
+              ],
+              "phase": "NORMAL",
+              "time_s": 27
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 28
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 29
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 30
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 31
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 32
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 33
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 34
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 35
+            }
+          ],
+          "vehicles": [
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 9,
+              "passage_s": 9,
+              "vehicle_id": "C0"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 10,
+              "passage_s": 10,
+              "vehicle_id": "C1"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 11,
+              "passage_s": 11,
+              "vehicle_id": "C2"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 12,
+              "passage_s": 12,
+              "vehicle_id": "C3"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 24,
+              "passage_s": 24,
+              "vehicle_id": "C4"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 25,
+              "passage_s": 25,
+              "vehicle_id": "C5"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 26,
+              "passage_s": 26,
+              "vehicle_id": "C6"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 27,
+              "passage_s": 27,
+              "vehicle_id": "C7"
+            },
+            {
+              "emergency": false,
+              "enter_s": 4,
+              "movement": "north",
+              "observed_wait_s": 14,
+              "passage_s": 18,
+              "vehicle_id": "CN"
+            },
+            {
+              "emergency": true,
+              "enter_s": 4,
+              "movement": "east",
+              "observed_wait_s": 2,
+              "passage_s": 6,
+              "vehicle_id": "E1"
+            },
+            {
+              "emergency": true,
+              "enter_s": 4,
+              "movement": "north",
+              "observed_wait_s": 11,
+              "passage_s": 15,
+              "vehicle_id": "E2"
+            }
+          ]
+        },
+        "provenance": "SYNTHETIC_SIMULATION_V1"
+      }
+    },
+    "cutoff": {
+      "input_sha256": "9b2ffd738f8347b180998c0512ee59add66cf18bb91bf0ee12ea0c1413a9c6bb",
+      "inputs": {
+        "arrivals": [
+          {
+            "emergency": true,
+            "enter_s": 4,
+            "movement": "east",
+            "vehicle_id": "E1"
+          },
+          {
+            "emergency": true,
+            "enter_s": 4,
+            "movement": "north",
+            "vehicle_id": "E2"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C0"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C1"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C2"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C3"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C4"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C5"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C6"
+          },
+          {
+            "emergency": false,
+            "enter_s": 0,
+            "movement": "east",
+            "vehicle_id": "C7"
+          },
+          {
+            "emergency": false,
+            "enter_s": 4,
+            "movement": "north",
+            "vehicle_id": "CN"
+          }
+        ],
+        "horizon_s": 15,
+        "plan": {
+          "clearance_s": 2,
+          "conflicts": [
+            [
+              "north",
+              "east"
+            ]
+          ],
+          "green_s": 4,
+          "phases": [
+            [
+              "north"
+            ],
+            [
+              "east"
+            ]
+          ]
+        }
+      },
+      "replay": {
+        "horizon_s": 15,
+        "normal": {
+          "metrics": {
+            "civilian": {
+              "total_observed_wait_s": 98,
+              "unserved": 4,
+              "vehicles": 9
+            },
+            "emergency": {
+              "total_observed_wait_s": 20,
+              "unserved": 1,
+              "vehicles": 2
+            }
+          },
+          "trace": [
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 0
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 1
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 2
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 3
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 4
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 5
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C0"
+              ],
+              "phase": "NORMAL",
+              "time_s": 6
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C1"
+              ],
+              "phase": "NORMAL",
+              "time_s": 7
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C2"
+              ],
+              "phase": "NORMAL",
+              "time_s": 8
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C3"
+              ],
+              "phase": "NORMAL",
+              "time_s": 9
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 10
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 11
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [
+                "CN"
+              ],
+              "phase": "NORMAL",
+              "time_s": 12
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [
+                "E2"
+              ],
+              "phase": "NORMAL",
+              "time_s": 13
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 14
+            }
+          ],
+          "vehicles": [
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 6,
+              "passage_s": 6,
+              "vehicle_id": "C0"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 7,
+              "passage_s": 7,
+              "vehicle_id": "C1"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 8,
+              "passage_s": 8,
+              "vehicle_id": "C2"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 9,
+              "passage_s": 9,
+              "vehicle_id": "C3"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 15,
+              "passage_s": null,
+              "vehicle_id": "C4"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 15,
+              "passage_s": null,
+              "vehicle_id": "C5"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 15,
+              "passage_s": null,
+              "vehicle_id": "C6"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 15,
+              "passage_s": null,
+              "vehicle_id": "C7"
+            },
+            {
+              "emergency": false,
+              "enter_s": 4,
+              "movement": "north",
+              "observed_wait_s": 8,
+              "passage_s": 12,
+              "vehicle_id": "CN"
+            },
+            {
+              "emergency": true,
+              "enter_s": 4,
+              "movement": "east",
+              "observed_wait_s": 11,
+              "passage_s": null,
+              "vehicle_id": "E1"
+            },
+            {
+              "emergency": true,
+              "enter_s": 4,
+              "movement": "north",
+              "observed_wait_s": 9,
+              "passage_s": 13,
+              "vehicle_id": "E2"
+            }
+          ]
+        },
+        "priority": {
+          "metrics": {
+            "civilian": {
+              "total_observed_wait_s": 113,
+              "unserved": 5,
+              "vehicles": 9
+            },
+            "emergency": {
+              "total_observed_wait_s": 13,
+              "unserved": 1,
+              "vehicles": 2
+            }
+          },
+          "trace": [
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 0
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 1
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 2
+            },
+            {
+              "green": [
+                "north"
+              ],
+              "passed": [],
+              "phase": "NORMAL",
+              "time_s": 3
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 4
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 5
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "E1"
+              ],
+              "phase": "PRIORITY",
+              "time_s": 6
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_AFTER",
+              "time_s": 7
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_AFTER",
+              "time_s": 8
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C0"
+              ],
+              "phase": "NORMAL",
+              "time_s": 9
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C1"
+              ],
+              "phase": "NORMAL",
+              "time_s": 10
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C2"
+              ],
+              "phase": "NORMAL",
+              "time_s": 11
+            },
+            {
+              "green": [
+                "east"
+              ],
+              "passed": [
+                "C3"
+              ],
+              "phase": "NORMAL",
+              "time_s": 12
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 13
+            },
+            {
+              "green": [],
+              "passed": [],
+              "phase": "CLEAR_BEFORE",
+              "time_s": 14
+            }
+          ],
+          "vehicles": [
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 9,
+              "passage_s": 9,
+              "vehicle_id": "C0"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 10,
+              "passage_s": 10,
+              "vehicle_id": "C1"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 11,
+              "passage_s": 11,
+              "vehicle_id": "C2"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 12,
+              "passage_s": 12,
+              "vehicle_id": "C3"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 15,
+              "passage_s": null,
+              "vehicle_id": "C4"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 15,
+              "passage_s": null,
+              "vehicle_id": "C5"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 15,
+              "passage_s": null,
+              "vehicle_id": "C6"
+            },
+            {
+              "emergency": false,
+              "enter_s": 0,
+              "movement": "east",
+              "observed_wait_s": 15,
+              "passage_s": null,
+              "vehicle_id": "C7"
+            },
+            {
+              "emergency": false,
+              "enter_s": 4,
+              "movement": "north",
+              "observed_wait_s": 11,
+              "passage_s": null,
+              "vehicle_id": "CN"
+            },
+            {
+              "emergency": true,
+              "enter_s": 4,
+              "movement": "east",
+              "observed_wait_s": 2,
+              "passage_s": 6,
+              "vehicle_id": "E1"
+            },
+            {
+              "emergency": true,
+              "enter_s": 4,
+              "movement": "north",
+              "observed_wait_s": 11,
+              "passage_s": null,
+              "vehicle_id": "E2"
+            }
+          ]
+        },
+        "provenance": "SYNTHETIC_SIMULATION_V1"
+      }
+    }
+  },
+  "simulation": true,
+  "source_sha256_normalized_lf": {
+    "scripts/run-traffic-benchmark.py": "01f3d436fd0ce32e5117b89c1edbe35717252608a142137238b7e90bcc03b260",
+    "services/core/resqgrid/traffic.py": "327f1e0f043145beabdd7e7731a7965c6ae6548560ebef5d58b2fc857695499c",
+    "services/core/resqgrid/traffic_demo.py": "cc6fb2179dde38c13edd63348ec91ce75dd56eb4c8a41780c878d01ef5eb973e"
+  }
+}

@@ -4,6 +4,44 @@
 
 Status: Phase 2B implementation checkpoint. Phase 2A published and CI passed at af52924; Phase 2B 28/28 Python tests and frontend typecheck/build passed. Four synthetic incident families with evolving evidence and capability review; new browser run, publication and CI pending. No live integration, benchmark or release.
 
+## Run the submission build locally
+
+Clone the repository and use Python 3.12 and Node.js 26. First-time installation needs registry access. The running application uses loopback and requires no API keys.
+
+In the backend terminal, from the checkout root on Linux (Windows PowerShell equivalents follow):
+
+```sh
+cd services/core
+python3.12 -m venv .venv
+.venv/bin/python -m pip install --require-hashes -r requirements.lock
+.venv/bin/python -m pip install --only-binary=:all: --no-deps --require-hashes -r requirements-h3.lock
+RESQGRID_REQUIRE_H3=1 .venv/bin/python -m unittest discover -s tests
+.venv/bin/python -m uvicorn resqgrid.api:app --host 127.0.0.1 --port 8000
+```
+
+```powershell
+cd services/core
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements.lock
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: --no-deps --require-hashes -r requirements-h3.lock
+$env:RESQGRID_REQUIRE_H3='1'
+.\.venv\Scripts\python.exe -m unittest discover -s tests
+.\.venv\Scripts\python.exe -m uvicorn resqgrid.api:app --host 127.0.0.1 --port 8000
+```
+
+In a second terminal from the root:
+
+```sh
+cd apps/web
+npm ci
+npm run build
+npm run start
+```
+
+Open [the command centre](http://127.0.0.1:3000/command). Use **Incidents** to generate and inspect a simulated incident passport, **Dispatch** to compare joint allocation, and **Coverage** to review and confirm a route. Use the confirmed-route replay link to project the assigned vehicle into a fictional intersection. The **Traffic** workspace also offers a standalone paired scenario, play/step/reset controls and a JSON download.
+
+See the [benchmark results and reproduction commands](benchmarks/README.md), [Codex Evidence Pack](evidence/README.md), [release checks](evidence/release/README.md), and [OpenStreetMap dataset provenance](datasets/hyderabad/README.md). Keep both services bound to loopback for the submission demonstration.
+
 ## Purpose
 
 Compare sequential nearest/ETA/equipment-aware dispatch with joint equipment- and coverage-aware allocation plus simulated corridor priority on reproducible, evolving fictional incidents. The contribution is an inspectable experiment and development lifecycle, not first-of-kind dispatch, equipment selection, green corridors or demonstrated real-world benefit.

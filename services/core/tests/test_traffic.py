@@ -6,13 +6,7 @@ from resqgrid.domain import DomainError
 from resqgrid.traffic import Arrival, SignalPlan, compare, reservation_arrival
 
 
-PLAN = SignalPlan((("north",), ("east",)), (("north", "east"),), 4, 2)
-DEMAND = (
-    Arrival("E1", "east", 4, True),
-    Arrival("E2", "north", 4, True),
-    *(Arrival(f"C{i}", "east", 0) for i in range(8)),
-    Arrival("CN", "north", 4),
-)
+from resqgrid.traffic_demo import DEMAND, PLAN
 
 
 class TrafficTests(unittest.TestCase):
