@@ -26,3 +26,6 @@ Every row connects motivation/evidence to implementation, observable acceptance 
 
 ## Outcome discipline
 Later update each row with test artifact path, test ID, command, revision, observed count/metric and result (PASS/FAIL/BLOCKED). No invented results. Phase 2A tests and pending gates are recorded in evidence/tests/phase2a.txt.
+
+## Phase 2B gate closure (2026-12-27)
+RQ-02/03/04/06/10/14: actual owner production browser verification and independent published browser CI passed, four genuine screenshots inspected; RQ-15/18: public e80ea44 Actions run 52052150897 all three jobs success. See evidence/browser/phase2b/README.md for reproduction, checksums and limitations. Remaining map, multi-unit, traffic, final benchmark and production security work still pending.
