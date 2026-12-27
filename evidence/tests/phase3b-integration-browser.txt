@@ -1,0 +1,72 @@
+# Captured command stdout/stderr; local path, expired session IDs and browser launch arguments redacted where present.
+Γû▓ Next.js 16.5.3 (Turbopack)
+Γ£ô Running next.config.ts took 89ms
+
+  Creating an optimized production build ...
+Γ£ô Compiled successfully in 395ms
+  Running TypeScript ...
+  Finished TypeScript in 2.4s ...
+  Collecting page data using 6 workers ...
+  Generating static pages using 6 workers (0/5) ...
+  Generating static pages using 6 workers (1/5) 
+  Generating static pages using 6 workers (2/5) 
+  Generating static pages using 6 workers (3/5) 
+Γ£ô Generating static pages using 6 workers (5/5) in 302ms
+  Finalizing page optimization ...
+
+Route (app)
+Γöî Γùï /
+Γö£ Γùï /_not-found
+Γö£ Γùï /coverage
+Γöö Γùï /joint
+
+
+Γùï  (Static)  prerendered as static content
+
+INFO:     Started server process [13692]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8004 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49839 - "GET /api/scenarios HTTP/1.1" 200 OK
+Γû▓ Next.js 16.5.3
+- Local:         http://127.0.0.1:3004
+- Network:       http://127.0.0.1:3004
+Γ£ô Ready in 518ms
+Γ£ô Running next.config.ts took 117ms
+INFO:     127.0.0.1:49843 - "GET /api/scenarios HTTP/1.1" 200 OK
+browserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<browser launch arguments omitted; actual launch failure below>
+<launched> pid=5964
+[pid=5964][err] [1227/115033.653:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)
+Call log:
+<browser launch arguments omitted; actual launch failure below>
+  - <launched> pid=5964
+  - [pid=5964][err] [1227/115033.653:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)
+  - [pid=5964] <gracefully close start>
+  - [pid=5964] <kill>
+  - [pid=5964] <will force kill>
+  - [pid=5964] taskkill stderr: ERROR: The user name or password is incorrect.
+  - [pid=5964] <process did exit: exitCode=0, signal=null>
+  - [pid=5964] starting temporary directories cleanup
+  - [pid=5964] finished temporary directories cleanup
+  - [pid=5964] <gracefully close end>
+
+    at main (<repo>\scripts\verify-phase2a-browser.cjs:12:34)
+    at Object.<anonymous> (<repo>\scripts\verify-phase2a-browser.cjs:60:1) {
+  log: [
+<browser launch arguments omitted; actual launch failure below>
+    '  - <launched> pid=5964',
+    '  - [pid=5964][err] [1227/115033.653:ERROR:third_party\\crashpad\\crashpad\\util\\win\\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)',
+    '  - [pid=5964] <gracefully close start>',
+    '  - [pid=5964] <kill>',
+    '  - [pid=5964] <will force kill>',
+    '  - [pid=5964] taskkill stderr: ERROR: The user name or password is incorrect.',
+    '  - [pid=5964] <process did exit: exitCode=0, signal=null>',
+    '  - [pid=5964] starting temporary directories cleanup',
+    '  - [pid=5964] finished temporary directories cleanup',
+    '  - [pid=5964] <gracefully close end>'
+  ]
+}
+Command failed: C:\Program Files\nodejs\node.exe (exit 1)

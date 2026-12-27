@@ -111,3 +111,28 @@ Approved amendments in docs/phase3b-engineering-plan.md. Implemented pure covera
 .\.venv-312-approved\Scripts\python.exe -m unittest discover -s tests -v
 ```
 H3 pin 4.4.2 reviewed CPython 3.12 Windows x86-64/Linux glibc x86-64 wheel hashes. If registry unavailable, local core remains functional; H3 test explicitly skipped, H3 mode refuses missing binding. No fake H3 cell IDs. CI core now installs pinned H3, not yet run remotely. From root run `services/core/.venv-312-approved/Scripts/python.exe scripts/run-phase3b-core-experiments.py <new-output-path>` (keep historical measured JSON). All outcomes synthetic; later-arrival improvement and adverse outcomes both documented. No Phase 3C ingestion.
+
+## Phase 3B stage two - coverage dispatcher integration
+Open /coverage from either existing laboratory. The map is a local schematic, not a real map or GPS feed. Start with synthetic threshold 30 s, ETA budget 10 s, and modeled service 10 s (configurable before start). Step to t=1 and compare D/Dcov; select a proposal, inspect cells/vehicles/routes via click or keyboard, enter a fictional review reason, confirm the bundle, advance to t=26 (Dcov default), explicitly complete/release U2 and move it toward S2. Later incident evidence arrives from the fixture at t=30-31; return arrival is t=42 if moved at t=26. Play advances one simulated second per API request; pause stops requests, not event timing. Reset replays the same config in a new ID. Recorded paired experiments include adverse and equal cases.
+
+Verification with pinned Python 3.12 and H3 4.4.2:
+```powershell
+cd services/core
+$env:RESQGRID_REQUIRE_H3 = "1"
+.\.venv-312-approved\Scripts\python.exe -m unittest discover -s tests -v
+Remove-Item Env:RESQGRID_REQUIRE_H3
+cd ../../apps/web
+npm run typecheck
+npm run build
+cd ../..
+```
+Local AUTO picks actual H3 only if the pinned binding loads and all spatial operations succeed; otherwise explicit LOCAL_CELL only for unavailable native import/version. H3 operations never silently substitute fake indices. A stricter H3 request fails closed. CI requires actual H3 for both backend and full production HTTP/browser workflow. No OS policy changes. To run four production workflows from an authorized regular PowerShell terminal (existing Edge, pinned dependencies, unused loopback ports):
+```powershell
+$env:Path = "C:\Program Files\nodejs;$env:Path"
+$env:RESQGRID_BROWSER_CHANNEL = "msedge"
+$env:RESQGRID_VERIFY_JOINT = "1"
+$env:RESQGRID_VERIFY_COVERAGE = "1"
+$env:RESQGRID_BROWSER_ARTIFACT_DIR = Join-Path (Get-Location) "evidence/browser/phase3b"
+node scripts/verify-phase2b-local.cjs
+```
+For HTTP-only verification, additionally set RESQGRID_VERIFY_HTTP_ONLY=1; remove it for browser tests. Use RESQGRID_BACKEND_PORT and RESQGRID_WEB_PORT for unused ports if needed. Default normal build after alternate ports. CI uses Chromium with pinned H3 and uploads screenshots only when the job succeeds. See [integration evidence](evidence/tests/phase3b-integration-verification.md). Stage-two implementation is local and verified at HTTP level; browser and remote CI remain review-gate evidence until observed passing.

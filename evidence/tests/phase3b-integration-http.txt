@@ -1,0 +1,58 @@
+# Captured command stdout/stderr; local path, expired session IDs and browser launch arguments redacted where present.
+Γû▓ Next.js 16.5.3 (Turbopack)
+Γ£ô Running next.config.ts took 92ms
+
+  Creating an optimized production build ...
+Γ£ô Compiled successfully in 399ms
+  Running TypeScript ...
+  Finished TypeScript in 3.5s ...
+  Collecting page data using 6 workers ...
+  Generating static pages using 6 workers (0/5) ...
+  Generating static pages using 6 workers (1/5) 
+  Generating static pages using 6 workers (2/5) 
+  Generating static pages using 6 workers (3/5) 
+Γ£ô Generating static pages using 6 workers (5/5) in 295ms
+  Finalizing page optimization ...
+
+Route (app)
+Γöî Γùï /
+Γö£ Γùï /_not-found
+Γö£ Γùï /coverage
+Γöö Γùï /joint
+
+
+Γùï  (Static)  prerendered as static content
+
+INFO:     Started server process [7824]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8005 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49857 - "GET /api/scenarios HTTP/1.1" 200 OK
+Γû▓ Next.js 16.5.3
+- Local:         http://127.0.0.1:3005
+- Network:       http://127.0.0.1:3005
+Γ£ô Ready in 500ms
+Γ£ô Running next.config.ts took 109ms
+INFO:     127.0.0.1:49861 - "GET /api/scenarios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49861 - "POST /api/joint-sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49861 - "POST /api/joint-sessions/<session>/step HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49861 - "POST /api/joint-sessions/<session>/compare HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49861 - "POST /api/joint-sessions/<session>/confirm HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49861 - "POST /api/joint-sessions/<session>/step HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49861 - "POST /api/joint-sessions/<session>/step HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49861 - "POST /api/joint-sessions/<session>/step HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49861 - "POST /api/joint-sessions/<session>/compare HTTP/1.1" 200 OK
+PASS: production Next route, same-origin proxy, live FastAPI multi-incident compare/confirm, advancement and preserved reservations (HTTP only; not browser)
+INFO:     127.0.0.1:49861 - "POST /api/coverage-sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49861 - "POST /api/coverage-sessions/<session>/advance HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49861 - "POST /api/coverage-sessions/<session>/compare HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49861 - "POST /api/coverage-sessions/<session>/confirm HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49865 - "POST /api/coverage-sessions/<session>/confirm HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:49865 - "POST /api/coverage-sessions/<session>/advance HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49865 - "POST /api/coverage-sessions/<session>/complete HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49865 - "POST /api/coverage-sessions/<session>/move HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49865 - "POST /api/coverage-sessions/<session>/advance HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49865 - "POST /api/coverage-sessions/<session>/reset HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49865 - "POST /api/coverage-sessions/<session>/advance HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49865 - "GET /api/coverage-sessions/experiments/recorded HTTP/1.1" 200 OK
+PASS: production proxy coverage lifecycle, concurrency, numerical values, subsequent incident, reset, recorded experiments; index=H3; native=AVAILABLE

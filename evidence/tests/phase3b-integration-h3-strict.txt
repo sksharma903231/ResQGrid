@@ -1,0 +1,67 @@
+# Captured command stdout/stderr; local path, expired session IDs and browser launch arguments redacted where present.
+<repo>\services\core\.venv-312-approved\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_cross_session_recommendation_rejected (test_api.ApiContract.test_cross_session_recommendation_rejected) ... ok
+test_incident_to_confirm (test_api.ApiContract.test_incident_to_confirm) ... ok
+test_invalid_inputs_and_duplicates (test_api.ApiContract.test_invalid_inputs_and_duplicates) ... ok
+test_racing_confirmations_and_no_eligible (test_api.ApiContract.test_racing_confirmations_and_no_eligible) ... ok
+test_reset_replay_isolated (test_api.ApiContract.test_reset_replay_isolated) ... ok
+test_actual_h3_index_boundary_roundtrip (test_coverage.CoverageTests.test_actual_h3_index_boundary_roundtrip) ... ok
+test_explicit_local_index (test_coverage.CoverageTests.test_explicit_local_index) ... ok
+test_guard_limits_and_infeasible (test_coverage.CoverageTests.test_guard_limits_and_infeasible) ... ok
+test_hand_coverage (test_coverage.CoverageTests.test_hand_coverage) ... ok
+test_independent_64_seeded_cases (test_coverage.CoverageTests.test_independent_64_seeded_cases) ... ok
+test_nonhigh_individual_cap_even_when_aggregate_budget_allows (test_coverage.CoverageTests.test_nonhigh_individual_cap_even_when_aggregate_budget_allows) ... ok
+test_positive_incident_delay_cap_not_offset_by_faster_slot (test_coverage.CoverageTests.test_positive_incident_delay_cap_not_offset_by_faster_slot) ... ok
+test_unreachable_threshold_and_status (test_coverage.CoverageTests.test_unreachable_threshold_and_status) ... ok
+test_weight_partition_zero_and_overlap (test_coverage.CoverageTests.test_weight_partition_zero_and_overlap) ... ok
+test_atomic_bundle_failure (test_coverage.LifecycleTests.test_atomic_bundle_failure) ... ok
+test_completion_reopen_and_unknown_readiness (test_coverage.LifecycleTests.test_completion_reopen_and_unknown_readiness) ... ok
+test_concurrency_retry_and_session_scope (test_coverage.LifecycleTests.test_concurrency_retry_and_session_scope) ... ok
+test_exact_times_release_return_reopen (test_coverage.LifecycleTests.test_exact_times_release_return_reopen) ... ok
+test_future_evidence_isolation_and_stride_invariance (test_coverage.LifecycleTests.test_future_evidence_isolation_and_stride_invariance) ... ok
+test_zero_time_and_horizon_censor (test_coverage.LifecycleTests.test_zero_time_and_horizon_censor) ... ok
+test_concurrent_stale_and_isolated (test_coverage_api.CoverageAPI.test_concurrent_stale_and_isolated) ... ok
+test_explicit_blocked_runtime_fallback (test_coverage_api.CoverageAPI.test_explicit_blocked_runtime_fallback) ... ok
+test_lifecycle_map_replay (test_coverage_api.CoverageAPI.test_lifecycle_map_replay) ... ok
+test_validation_and_runtime (test_coverage_api.CoverageAPI.test_validation_and_runtime) ... ok
+test_cases (test_joint.AllocationTests.test_cases) ... ok
+test_independent_oracle_64_seeds (test_joint.AllocationTests.test_independent_oracle_64_seeds) ... ok
+test_limit_and_tie (test_joint.AllocationTests.test_limit_and_tie) ... ok
+test_multi_tag_not_double_counted (test_joint.AllocationTests.test_multi_tag_not_double_counted) ... ok
+test_repeated_capability_count_requires_distinct_units (test_joint.AllocationTests.test_repeated_capability_count_requires_distinct_units) ... ok
+test_shared_eligibility (test_joint.AllocationTests.test_shared_eligibility) ... ok
+test_api_contract_session_scoping (test_joint.JointTests.test_api_contract_session_scoping) ... ok
+test_atomic_stale_concurrent_idempotency (test_joint.JointTests.test_atomic_stale_concurrent_idempotency) ... ok
+test_bundle_rollback_on_second_invalid_assignment (test_joint.JointTests.test_bundle_rollback_on_second_invalid_assignment) ... ok
+test_evidence_and_preservation (test_joint.JointTests.test_evidence_and_preservation) ... ok
+test_future_isolation_and_replay (test_joint.JointTests.test_future_isolation_and_replay) ... ok
+test_partial_rollback_and_stale (test_joint.JointTests.test_partial_rollback_and_stale) ... ok
+test_api_catalog_step_reset_and_invalid (test_progression.ProgressionAPI.test_api_catalog_step_reset_and_invalid) ... ok
+test_evidence_changes_resource_selection_and_stale_proposal (test_progression.ProgressionTests.test_evidence_changes_resource_selection_and_stale_proposal) ... ok
+test_fault_contradiction_missing_stale_and_independent_fields (test_progression.ProgressionTests.test_fault_contradiction_missing_stale_and_independent_fields) ... ok
+test_four_families_bounds_and_oracle (test_progression.ProgressionTests.test_four_families_bounds_and_oracle) ... ok
+test_hidden_progression_isolation_and_pause (test_progression.ProgressionTests.test_hidden_progression_isolation_and_pause) ... ok
+test_invalid_inputs_duplicate_and_step_race (test_progression.ProgressionTests.test_invalid_inputs_duplicate_and_step_race) ... ok
+test_potential_and_fault_only_reduce_without_truth (test_progression.ProgressionTests.test_potential_and_fault_only_reduce_without_truth) ... ok
+test_reservation_retained_when_requirements_change (test_progression.ProgressionTests.test_reservation_retained_when_requirements_change) ... ok
+test_seeded_delivery_order_and_full_replay (test_progression.ProgressionTests.test_seeded_delivery_order_and_full_replay) ... ok
+test_at01_minimal_and_duplicate_alarm (test_vertical_slice.VerticalSlice.test_at01_minimal_and_duplicate_alarm) ... ok
+test_at01_validation (test_vertical_slice.VerticalSlice.test_at01_validation) ... ok
+test_at02_deterministic (test_vertical_slice.VerticalSlice.test_at02_deterministic) ... ok
+test_at03_extent_proxy_from_evidence_only (test_vertical_slice.VerticalSlice.test_at03_extent_proxy_from_evidence_only) ... ok
+test_at03_late_report_does_not_overwrite_newer (test_vertical_slice.VerticalSlice.test_at03_late_report_does_not_overwrite_newer) ... ok
+test_at03_missing_and_contradictory (test_vertical_slice.VerticalSlice.test_at03_missing_and_contradictory) ... ok
+test_at04_truth_isolation (test_vertical_slice.VerticalSlice.test_at04_truth_isolation) ... ok
+test_at05_06_eligible (test_vertical_slice.VerticalSlice.test_at05_06_eligible) ... ok
+test_at05_no_suitable_unit_and_stale (test_vertical_slice.VerticalSlice.test_at05_no_suitable_unit_and_stale) ... ok
+test_at07_shortest_path (test_vertical_slice.VerticalSlice.test_at07_shortest_path) ... ok
+test_at10_concurrent_double_booking (test_vertical_slice.VerticalSlice.test_at10_concurrent_double_booking) ... ok
+test_at10_stale_revision_and_missing_requirements (test_vertical_slice.VerticalSlice.test_at10_stale_revision_and_missing_requirements) ... ok
+test_at10_two_incidents_compete_for_same_unit (test_vertical_slice.VerticalSlice.test_at10_two_incidents_compete_for_same_unit) ... ok
+test_at10_workflow_and_retry (test_vertical_slice.VerticalSlice.test_at10_workflow_and_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 59 tests in 3.181s
+
+OK
