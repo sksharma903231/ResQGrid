@@ -16,7 +16,7 @@ Prior published commit 696c9c1bcbfd1fb0f276d538e98076d84a0e29f2 independently ob
 | node scripts/verify-phase2b-local.cjs with RESQGRID_VERIFY_COVERAGE=1, RESQGRID_VERIFY_HTTP_ONLY=1, ports 8005/3005 | Actual production HTTP PASS for joint and coverage; new comparison D12/Dcov15, covered weights 2/5 and 5/5, one concurrent confirmation 200 and one 409, release, return, later incident, reset and experiments; index=H3 native=AVAILABLE |
 | Same local runner with browser channel msedge, joint+coverage flags, ports 8004/3004 | Production servers ready; first existing browser failed before navigation, named pipe ended; later browser scripts not executed, no PNG. Bundled Chromium absent. |
 | git ls-remote --heads origin | DNS failure: could not resolve host github.com |
- 
+
 Python 3.12.10, H3 4.4.2; generated native cell IDs and six-vertex boundaries in phase3b-h3-runtime.json. Native import success is not guaranteed in separate Windows processes; no security changes made. Strict CI checks must actually run. Captured test/HTTP/browser outputs are adjacent; local file paths, expired synthetic session IDs, and long browser command lines redacted when present. No new measured performance benchmark, real infrastructure or new geographic dataset.
 
 ## Reproduction and remaining gate
