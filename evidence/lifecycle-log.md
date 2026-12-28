@@ -119,3 +119,7 @@ Verified published c3709ed and [run 6](https://github.com/sksharma903231/ResQGri
 ### Mapped station and traffic fidelity — 2026-12-27
 - Checked OpenCity catalog, Telangana Fire Services station identities and OSM coordinates. OpenCity KML returned HTTP 403. Imported dated OSM station and signal points plus tagged road attributes. No authorized proprietary traffic feed was available.
 - Local Chromium captured follow zoom, truck movement, a stop at mapped node 3154080390, all-red clearance, priority passage, resumed movement, and same-input traffic-period replay. Strict H3 regression passed 88 tests before the final speed-cap guard. With the guard, the matched-input example selects U1 overnight and U5 at evening peak (782 s and 1382 s); coverage changes from 5 to 4 zones.
+
+### Route alternatives and building access — 2026-12-28
+- Bounded OSM neighborhood import expanded the graph to 191,912 nodes and 366,988 directed segments. For the verified access pin at 17.401147, 78.456947, the nearest previously modeled road node was 202 m away. Chromium verified alternate dispatch and arrival at the new residential access node 8 m from the pin.
+- Strict H3 backend regression passed all 89 tests. Production Next.js build and the local Chromium walkthrough passed. The road bands use the same simulated cost profile as the solver. Unmapped site access stays visibly separate from truck motion.

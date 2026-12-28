@@ -18,7 +18,7 @@ PROFILES = {
     "weekend-evening": ("Weekend · evening (18:00 IST)", 1.41, 1.17, 48),
 }
 DEFAULT = "weekday-day"
-SPEED_KMH = {"motorway": 86, "trunk": 61, "primary": 48, "secondary": 42, "tertiary": 35}
+SPEED_KMH = {"motorway": 86, "trunk": 61, "primary": 48, "secondary": 42, "tertiary": 35, "residential": 26, "living_street": 16, "unclassified": 28, "service": 17}
 
 
 def numeric_tag(tags, key, direction):

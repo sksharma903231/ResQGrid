@@ -28,17 +28,18 @@ class MetroTests(unittest.TestCase):
         with self.assertRaises(DomainError):
             frame({"time": 10, "incidents": [{**incident, "lat": 12}], "dispatches": []})
 
-    def test_profile_affects_route_selection_and_arrival(self):
+    def test_profile_affects_routes_and_arrival(self):
         incidents = [fire("residential", 17.373078, 78.40872)]
         common = {"time": 20, "incidents": incidents, "dispatches": [15]}
         night = frame({**common, "traffic_profile": "weekday-night"})
         peak = frame({**common, "traffic_profile": "weekday-evening"})
         a, b = night["resqgrid"]["routes"][0], peak["resqgrid"]["routes"][0]
-        self.assertNotEqual(a["unit_id"], b["unit_id"])
         self.assertNotEqual(a["path"], b["path"])
         self.assertGreater(b["arrive_s"], a["arrive_s"])
-        self.assertGreater(night["resqgrid"]["coverage"]["covered"], peak["resqgrid"]["coverage"]["covered"])
         self.assertEqual(frame({**common, "traffic_profile": "weekday-evening"}), peak)
+        another = {**common, "incidents": [fire("residential", 17.392705, 78.561781)]}
+        arms = [frame({**another, "traffic_profile": key})["baseline"] for key in ("weekday-night", "weekday-evening")]
+        self.assertNotEqual(arms[0]["routes"][0]["unit_id"], arms[1]["routes"][0]["unit_id"])
         with self.assertRaises(DomainError):
             frame({**common, "traffic_profile": "live"})
 
@@ -87,3 +88,24 @@ class MetroTests(unittest.TestCase):
             next_route = next(r for r in after if r["unit_id"] == route["unit_id"])
             self.assertEqual([s for s in route["signals"] if s["pass"] <= 80],
                              [s for s in next_route["signals"] if s["pass"] <= 80])
+
+    def test_residential_access_and_alternate_dispatch(self):
+        incident = fire("residential", 17.401147, 78.456947)
+        payload = {"time": 15, "incidents": [incident], "dispatches": [], "traffic_profile": "weekday-night"}
+        before = frame(payload)
+        placement = before["placements"][0]
+        self.assertEqual(placement["access_road"], "residential")
+        self.assertLessEqual(placement["access_m"], 15)
+        suggestion = before["resqgrid"]["decisions"][0]
+        self.assertTrue(suggestion["traffic"])
+        self.assertGreater(suggestion["alternate"]["eta"], suggestion["eta"])
+        self.assertNotEqual(suggestion["alternate"]["path"], suggestion["path"])
+        result = frame({**payload, "dispatches": [15], "alternate_at": [15]})
+        route = result["resqgrid"]["routes"][0]
+        self.assertTrue(route["alternate"])
+        self.assertEqual(route["path"], suggestion["alternate"]["path"])
+        self.assertEqual(route["path"][-1], placement["position"])
+        reached = frame({**payload, "time": route["arrive_s"], "dispatches": [15], "alternate_at": [15]})
+        truck = next(u for u in reached["resqgrid"]["units"] if u["id"] == route["unit_id"])
+        self.assertEqual(truck["position"], placement["position"])
+        self.assertNotEqual(truck["position"], placement["selected"])

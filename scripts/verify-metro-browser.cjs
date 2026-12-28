@@ -101,11 +101,38 @@ async function main() {
     await page.screenshot({path:path.join(out,"metro-mobile.png"),fullPage:true});
     await button("Reset").click();
     assert.equal(await page.getByLabel("Simulation time").textContent(),"00:00");
+    await page.setViewportSize({width:1440,height:1000});
+    await page.getByLabel("Traffic profile").selectOption("weekday-night");
+    const building = await add(17.401147, 78.456947, "residential", 1);
+    assert.equal(building.placements[0].access_road, "residential");
+    assert.ok(building.placements[0].access_m <= 15);
+    await speed(15);
+    await button("Start Simulation").click();
+    await button("Pause").click();
+    const options = await step(15);
+    const option = options.resqgrid.decisions.find(d => d.alternate);
+    assert.ok(option.alternate.eta > option.eta);
+    assert.ok(option.traffic.length);
+    await page.getByRole("checkbox",{name:/Use alternate routes/}).check();
+    await page.screenshot({path:path.join(out,"metro-alternates.png"),fullPage:true});
+    const drive = await command(() => button("Dispatch").click());
+    const selected = drive.resqgrid.routes.find(r => r.unit_id === option.unit);
+    assert.equal(selected.alternate,true);
+    assert.deepEqual(selected.path,option.alternate.path);
+    await button("Follow fire truck " + selected.unit_id).click();
+    await speed(30);
+    await button("Play").click();
+    await page.waitForFunction(({id, stop}) => {
+      const marker = document.querySelector('[data-truck="'+id+'"]');
+      return marker?.dataset.motion === "at_incident" && marker.dataset.position === stop;
+    }, {id:selected.unit_id,stop:building.placements[0].position.join(",")}, {timeout:100000});
+    await button("Pause").click();
+    await page.screenshot({path:path.join(out,"metro-building-access.png"),fullPage:true});
     assert.deepEqual(errors,[]);
     const video = page.video();
     await context.close();
     await video.saveAs(path.join(out,"metro-walkthrough.webm"));
-    console.log("PASS: sourced station map, automatic alarm, followed moving truck, mapped signal hold and priority passage, later dispatch, and same-input peak replay");
+    console.log("PASS: sourced station map, automatic alarm, followed moving truck, mapped signal hold and priority passage, later dispatch, same-input peak replay, selected alternate, and residential access arrival");
   } finally { await browser.close(); }
 }
 main().catch(e => {console.error(e); process.exitCode=1;});

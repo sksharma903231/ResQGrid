@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "services/core"))
 from resqgrid.hyderabad import access_ok, directions
 
 BBOX = (17.18, 78.21, 17.65, 78.72)
-CLASSES = {"motorway", "trunk", "primary", "secondary", "tertiary"}
+CLASSES = {"motorway", "trunk", "primary", "secondary", "tertiary", "residential", "living_street", "unclassified", "service"}
 raw = Path(sys.argv[1]).read_bytes()
 retrieved = sys.argv[2]
 source = sys.argv[3]
@@ -22,6 +22,20 @@ if (len(raw) > 45_000_000 or data.get("remark") or len(data["elements"]) > 500_0
         or datetime.fromisoformat(snapshot) > datetime.fromisoformat(retrieved)):
     raise ValueError("Incomplete or oversized extract")
 elements = data["elements"]
+local_source = None
+if len(sys.argv) > 7:
+    local_bytes = Path(sys.argv[7]).read_bytes()
+    local = json.loads(local_bytes)
+    local_at = local["osm3s"]["timestamp_osm_base"]
+    if (len(local_bytes) > 60_000_000 or local.get("remark")
+            or datetime.fromisoformat(local_at) > datetime.fromisoformat(sys.argv[8])):
+        raise ValueError("Incomplete neighborhood extract")
+    local_source = {"bbox": [17.34, 78.39, 17.48, 78.55], "snapshot_at": local_at,
+                    "retrieved_at": sys.argv[8], "endpoint": sys.argv[9],
+                    "raw_sha256": sha256(local_bytes).hexdigest(), "tiles": local["tiles"]}
+    merged = {(row["type"], row["id"]): row for row in local["elements"]}
+    merged.update({(row["type"], row["id"]): row for row in elements})
+    elements = merged.values()
 restricted = {m["ref"] for e in elements if e["type"] == "relation"
               and e.get("tags", {}).get("type", "").startswith("restriction")
               for m in e["members"] if m["type"] == "way"}
@@ -44,6 +58,7 @@ for e in elements:
     if road == "motorway" and ("Outer Ring Road" in name or ref in {"ORR", "Nehru Outer Ring Road"}):
         orr.append([all_coords[n] for n in e["nodes"] if n in all_coords])
     if (road.removesuffix("_link") not in CLASSES or e["id"] in restricted or not access_ok(tags)
+            or tags.get("service") in {"parking_aisle", "drive-through", "emergency_access"}
             or tags.get("area") == "yes" or tags.get("construction") or tags.get("proposed")):
         continue
     travel = directions(tags)
@@ -74,7 +89,7 @@ def reach(edges, root):
 center = min(outgoing.keys() & incoming.keys(),
              key=lambda n: (nodes[n][0] - 17.42)**2 + (nodes[n][1] - 78.46)**2)
 keep = reach(outgoing, center) & reach(incoming, center)
-if not orr or len(keep) < 2000 or len(keep) > 120_000:
+if not orr or len(keep) < 2000 or len(keep) > 260_000:
     raise ValueError(f"Expected substantial connected graph plus ORR: {len(keep)} nodes, {len(orr)} ORR ways")
 ids = sorted(keep)
 idx = {n: i for i, n in enumerate(ids)}
@@ -82,6 +97,7 @@ result = {"bbox": BBOX, "source": source, "snapshot_at": snapshot, "retrieved_at
           "raw_sha256": sha256(raw).hexdigest(), "license": "ODbL-1.0", "orr": orr,
           "nodes": [[n, *nodes[n]] for n in ids],
           "arcs": [[idx[a], idx[b], w] for (a, b), w in sorted(arcs.items()) if a in keep and b in keep]}
+result["local_source"] = local_source
 used_ways = {str(way) for _, _, way in result["arcs"]}
 result["ways"] = {key: ways[key] for key in sorted(used_ways)}
 result["arc_forward"] = []

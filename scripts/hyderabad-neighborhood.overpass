@@ -1,0 +1,5 @@
+[out:json][timeout:90][maxsize:268435456];
+way["highway"~"^(residential|living_street|unclassified|service)$"](17.34,78.39,17.48,78.55)->.local;
+.local out body;
+rel(bw.local)["type"~"^restriction"];out body;
+node(w.local);out body;

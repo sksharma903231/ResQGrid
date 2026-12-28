@@ -33,6 +33,8 @@ class RoadIndex:
     """Immutable directed road adjacency with bounded cached trees for fleet origins."""
     def __init__(self, nodes, edges):
         self.edges = tuple(edges)
+        self.tree = lru_cache(maxsize=6)(self._tree)
+        self.alternate = lru_cache(maxsize=32)(self._alternate)
         self.costs = {(e.start, e.end): e.cost_s for e in self.edges}
         self.adjacency = {n: [] for n in nodes}
         for edge in self.edges:
@@ -42,8 +44,7 @@ class RoadIndex:
     def __iter__(self):
         return iter(self.edges)
 
-    @lru_cache(maxsize=12)
-    def tree(self, source):
+    def _tree(self, source):
         costs, previous, queue = {source: 0}, {}, [(0, source)]
         while queue:
             cost, node = heappop(queue)
@@ -66,3 +67,35 @@ class RoadIndex:
         while path[-1] != source:
             path.append(previous[path[-1]])
         return costs[target], tuple(reversed(path))
+
+    def _alternate(self, source, target):
+        """Find a materially different directed route and report its unpenalized travel time."""
+        primary = self.route(source, target)
+        if primary is None or len(primary[1]) < 3:
+            return None
+        primary_cost, path = primary
+        primary_edges = set(zip(path, path[1:]))
+        distances, previous, queue = {source: 0}, {}, [(0, source)]
+        while queue:
+            cost, node = heappop(queue)
+            if cost != distances[node]:
+                continue
+            if node == target:
+                break
+            for end, weight in self.adjacency[node]:
+                next_cost = cost + weight * (3 if (node, end) in primary_edges else 1)
+                if next_cost < distances.get(end, float("inf")):
+                    distances[end], previous[end] = next_cost, node
+                    heappush(queue, (next_cost, end))
+        if target not in previous:
+            return None
+        result = [target]
+        while result[-1] != source:
+            result.append(previous[result[-1]])
+        result.reverse()
+        pairs = tuple(zip(result, result[1:]))
+        total = sum(self.costs[pair] for pair in pairs)
+        shared = sum(self.costs[pair] for pair in pairs if pair in primary_edges)
+        if total > primary_cost * 1.6 or shared >= primary_cost * .9:
+            return None
+        return total, tuple(result)

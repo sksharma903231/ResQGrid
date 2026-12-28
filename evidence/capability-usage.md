@@ -55,3 +55,5 @@ Browser inspection of public main and signed-in Actions job logs pinpointed a ma
 - Interactive metro integration, 2026-12-27. Bounded Overpass retrieval, Python importer and replay assertions, Playwright browser verification with real OSM tiles, GitHub Actions and Vercel deployment tooling.
 
 - Mapped station and traffic fidelity, 2026-12-27. Used official source metadata, public OSM exports, Python route assertions, Playwright motion and phase checks, and existing publication tooling.
+
+- Route alternatives and building access, 2026-12-28. Used bounded public Overpass tiles, existing directed route and traffic engines, Python regression, and a real Chromium arrival walkthrough.

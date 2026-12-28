@@ -43,3 +43,10 @@ body:has(.metro)>.command-nav{display:none}
 .metro .fleet-list div{grid-template-columns:24px minmax(48px,auto) minmax(88px,1fr) auto;align-items:center}
 .metro .fleet-list button{padding:3px 6px;font-size:11px}
 .metro .profile-note{margin:-5px 0 10px;font-size:12px}
+
+.map-key{flex-wrap:wrap;max-width:calc(100% - 24px)}
+.map-key span.traffic-light i{background:#168143}.map-key span.traffic-moderate i{background:#dd8700}
+.map-key span.traffic-heavy i{background:#c52c33}.map-key span.traffic-alternate i{background:#6c7585}
+.metro .route-choice{display:flex;align-items:flex-start;gap:6px;font-size:12px}
+.metro .route-choice input{margin:2px 0 0}
+.metro .passport small{display:block;color:#506772}
