@@ -129,3 +129,5 @@ Verified published c3709ed and [run 6](https://github.com/sksharma903231/ResQGri
 - Native H3 regression passed 91 tests. The local production Chromium walkthrough identified Amrutha Ville and its four mapped floors, observed the 25-second simulated preparation window, followed actual route motion, scrubbed through a signal stop and granted priority, and observed finished service in 29.8 real seconds. Compared both policy results and checked mobile fit.
 
 - Public Chromium test on Windows on the initial automatic release completed service and release in 46.8 seconds without a login. Visual capture showed a redraw gap after large map jumps. Added resize observation, intentional large-scrub repositioning, and assertions for visible tiles and correctly anchored map controls.
+
+- Public DOM inspection identified the redraw cause: React rewrote the map container class after leaving placement mode and removed Leaflet's own positioning classes. Kept the container class stable and moved the placement indicator to a data attribute. The browser regression now asserts the Leaflet classes survive scenario start.

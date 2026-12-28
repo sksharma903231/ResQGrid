@@ -26,7 +26,7 @@ async function main() {
         await page.waitForFunction(() => {
           const host = document.querySelector(".city-map");
           const credit = host?.querySelector(".leaflet-control-attribution");
-          if (!host || !credit) return false;
+          if (!host?.classList.contains("leaflet-container") || !credit) return false;
           const view = host.getBoundingClientRect(), label = credit.getBoundingClientRect();
           const ready = [...host.querySelectorAll("img.leaflet-tile-loaded")].filter(tile => {
             const r = tile.getBoundingClientRect();
@@ -59,6 +59,7 @@ async function main() {
     await help.getByRole("button",{name:"Try Quick Demo",exact:true}).click();
     await page.getByText("Amrutha Ville",{exact:true}).waitFor();
     await page.getByText(/4 mapped floors/).waitFor();
+    assert.match(await map.getAttribute("class"), /leaflet-container/);
     const initial = await observed(f => f.time === 0);
     assert.equal(initial.resqgrid.routes.length,0);
     assert.equal(initial.placements[0].building.tags.name,"Amrutha Ville");

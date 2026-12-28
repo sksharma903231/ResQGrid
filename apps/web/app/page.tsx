@@ -304,7 +304,7 @@ function MetroMap({ setup, frame, policy, point, pick, selecting, selectCase, fo
   }, [leaflet, setup, frame, policy, followId, selection, visible.trucks, playback]);
 
   return <div className="city-map-wrap">
-    <div className={`city-map ${selecting ? "picking" : ""}`} ref={host} role="region" aria-label="Interactive Hyderabad basemap" />
+    <div className="city-map" data-picking={selecting} ref={host} role="region" aria-label="Interactive Hyderabad basemap" />
     <details className="map-key"><summary>Map legend</summary>
       <div>{Object.entries(mapLegend).map(([key, label]) => {
         const layer = key as keyof typeof mapLegend;
