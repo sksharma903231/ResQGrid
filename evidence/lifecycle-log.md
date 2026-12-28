@@ -123,3 +123,7 @@ Verified published c3709ed and [run 6](https://github.com/sksharma903231/ResQGri
 ### Route alternatives and building access — 2026-12-28
 - Bounded OSM neighborhood import expanded the graph to 191,912 nodes and 366,988 directed segments. For the verified access pin at 17.401147, 78.456947, the nearest previously modeled road node was 202 m away. Chromium verified alternate dispatch and arrival at the new residential access node 8 m from the pin.
 - Strict H3 backend regression passed all 89 tests. Production Next.js build and the local Chromium walkthrough passed. The road bands use the same simulated cost profile as the solver. Unmapped site access stays visibly separate from truck motion.
+
+### Automatic response and onboarding — 2026-12-28
+- Integrated timestamped automatic assessment, allocation, preparation, movement, service and release with the existing lifecycle. Added OSM building attribution, city road congestion bands, inspectable map features, playback and scrubbing, and first-run guidance.
+- Native H3 regression passed 91 tests. The local production Chromium walkthrough identified Amrutha Ville and its four mapped floors, observed the 25-second simulated preparation window, followed actual route motion, scrubbed through a signal stop and granted priority, and observed finished service in 29.8 real seconds. Compared both policy results and checked mobile fit.

@@ -89,7 +89,7 @@ jobs:
                  coverage-comparison.png coverage-traveling.png coverage-returned.png
                  command-centre.png intersection-priority.png intersection-mobile.png command-traffic-walkthrough.webm
                  unified-recommendation.png unified-dispatch.png unified-priority.png unified-response.png unified-mobile.png unified-walkthrough.webm
-                 metro-map.png metro-signal-stop.png metro-signal-priority.png metro-comparison.png metro-mobile.png metro-building-access.png metro-alternates.png metro-walkthrough.webm)
+                 metro-map.png metro-signal-stop.png metro-signal-priority.png metro-comparison.png metro-mobile.png metro-onboarding.png metro-automatic-release.png metro-walkthrough.webm)
           if test -f "$GITHUB_WORKSPACE/datasets/hyderabad/roads.json"; then
             files+=(hyderabad-released.png)
           fi

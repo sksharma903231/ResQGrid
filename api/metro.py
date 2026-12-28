@@ -3,9 +3,10 @@ from http.server import BaseHTTPRequestHandler
 import json
 from pathlib import Path
 import sys
+from urllib.parse import parse_qsl, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "services/core"))
-from resqgrid.metro import frame, setup
+from resqgrid.metro import frame, query
 from resqgrid.domain import DomainError
 
 
@@ -21,7 +22,13 @@ class handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        self.send_json(200, setup())
+        try:
+            params = dict(parse_qsl(urlsplit(self.path).query, max_num_fields=8))
+            payload = query(params)
+        except ValueError as error:
+            self.send_json(422, {"message": str(error)})
+            return
+        self.send_json(200, payload)
 
     def do_POST(self):
         if self.headers.get_content_type() != "application/json":

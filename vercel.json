@@ -7,7 +7,7 @@
   "cleanUrls": true,
   "functions": {
     "api/metro.py": {
-      "includeFiles": "{services/core/resqgrid/**,datasets/phase2b.json,datasets/hyderabad/metro.json.gz,datasets/hyderabad/stations.json}"
+      "includeFiles": "{services/core/resqgrid/**,datasets/phase2b.json,datasets/hyderabad/metro.json.gz,datasets/hyderabad/stations.json,datasets/hyderabad/buildings.json.gz}"
     },
     "api/traffic_demo.py": {
       "includeFiles": "services/core/resqgrid/**"

@@ -45,3 +45,5 @@ Runtime identity gpt-6.3-astra (GPT-6.3 Astra). Owner requested High for this in
 - Mapped station and traffic fidelity, 2026-12-27. Runtime GPT-6.2 Sol; picker effort unknown.
 
 - Route alternatives and building access, 2026-12-28. Runtime family GPT-6; picker effort unknown.
+
+- Automatic response and onboarding, 2026-12-28. Runtime GPT-6 family. Picker effort unknown.

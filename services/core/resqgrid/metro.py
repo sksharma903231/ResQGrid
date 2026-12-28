@@ -8,6 +8,7 @@ from math import isfinite
 from pathlib import Path
 
 from .allocation import candidate_matrix, solve
+from .buildings import at as building_at
 from .coverage import Geography, Profile, coverage_matrix
 from .coverage_session import CoverageSession
 from .domain import DomainError, Edge, Unit, digest
@@ -20,6 +21,7 @@ from .metro_traffic import DEFAULT, PROFILES, HORIZON, edge_seconds, junction, r
 
 END = 2400
 SNAP_M = 1000
+ALARM_TRANSMISSION_S, ASSESSMENT_S, PREPARATION_S, SERVICE_S = 4, 12, 25, 150
 SOURCE = Path(__file__).resolve().parents[3] / "datasets/hyderabad/metro.json.gz"
 STATIONS = SOURCE.with_name("stations.json")
 BASE = ("CAP_BASE",)
@@ -95,7 +97,7 @@ def setup():
     raw, source, latlon, _, nodes, stations, arcs, mapped = road_data()
     ways = raw["ways"].values()
     return {"bbox": raw["bbox"], "nodes": len(nodes), "arcs": len(arcs), "snapshot_at": raw["snapshot_at"],
-            "orr": raw["orr"], "end": END, "neighborhood_tiles": [tile["bbox"] for tile in (raw.get("local_source") or {}).get("tiles", ())], "scenarios": public_catalog(catalog()),
+            "orr": raw["orr"], "end": END, "neighborhood_tiles": [tile["bbox"] for tile in (raw.get("local_source") or {}).get("tiles", ())], "scenarios": public_catalog(catalog()), "demo": {"lat": 17.42487615, "lon": 78.45767705, "type": "residential", "severity": 1},
             "signals": [[oid, lat, lon] for oid, lat, lon, _, _ in raw["signals"]],
             "routable_signals": len(mapped), "signal_snapshot_at": raw["signal_source"]["snapshot_at"],
             "traffic_profiles": [{"id": key, "label": spec[0]} for key, spec in PROFILES.items()],
@@ -144,11 +146,11 @@ def _snap(lat, lon):
     return node
 
 
-def _incident(row, i, now):
+def _incident(row, i, now, automatic=False):
     if not isinstance(row, dict) or set(row) != {"type", "severity", "sensors", "extent", "lat", "lon", "time"}:
         raise DomainError("INVALID", "Invalid incident configuration")
     t, lat, lon = row["time"], row["lat"], row["lon"]
-    if (type(t) is not int or not 0 <= t <= now or type(row["sensors"]) is not bool
+    if (type(t) is not int or not 0 <= t <= (END if automatic else now) or type(row["sensors"]) is not bool
             or type(row["severity"]) is not int or row["severity"] not in (1, 2, 3)
             or row["extent"] not in ("one reported zone", "multiple reported zones")
             or not isinstance(row["type"], str)
@@ -161,10 +163,11 @@ def _incident(row, i, now):
         raise DomainError("INVALID", "Unknown building type")
     family["initial_activity"] = row["severity"]
     run = generate_run(config, row["type"], 42 + i)
+    delay = ALARM_TRANSMISSION_S if automatic else 0
     reports = tuple(replace(event,
                             value=site if event.field == "location" else row["extent"] if event.field == "scale" else event.value,
-                            received_s=t + event.received_s, occurred_s=t + event.occurred_s)
-                    for event in run.deliveries if t + event.received_s <= END
+                            received_s=t + delay + event.received_s, occurred_s=t + event.occurred_s)
+                    for event in run.deliveries if t + delay + event.received_s <= END
                     and (row["sensors"] or event.source_kind not in ("DETECTOR", "PANEL")))
     return replace(run, deliveries=reports), site
 
@@ -192,6 +195,15 @@ class MetroSession(CoverageSession):
     def snapshot(self):
         return JointSession.snapshot(self)
 
+    def _state(self):
+        cases, pending = super()._state()
+        if getattr(self, "assessments", None):
+            for case in cases:
+                if self.clock_s < self.assessments.get(case["incident_id"], 0):
+                    case["review_reason"] = "Assessment in progress"
+            pending = tuple(row for row in pending if self.clock_s >= self.assessments.get(row.incident_id, 0))
+        return cases, pending
+
     def recommend(self, expected_revision):
         if self.strategy == "Dcov":
             return super().recommend(expected_revision)
@@ -211,8 +223,9 @@ class MetroSession(CoverageSession):
                     cost, path = alternate
                     turnout = route["depart_s"] - route["reserved_s"]
                     route.update(path=list(path), eta_s=turnout + cost, alternate=True)
+        history = tuple(self.completed)
         routes = (*self.reservations.values(), *additions)
-        specs = tuple(sorted((r["assignment_id"], r["depart_s"], tuple(r["path"])) for r in routes))
+        specs = tuple(sorted((r["assignment_id"], r["depart_s"], tuple(r["path"])) for r in (*history, *routes)))
         schedules = _schedule(self.profile, specs)
         previous = {
             route["assignment_id"] for route in self.reservations.values()
@@ -251,11 +264,19 @@ def _motion(route, now, latlon, legs):
     return latlon[route["target"]]
 
 
-def _run(strategy, runs, dispatches, now, profile, alternate_at):
+def _run(strategy, runs, dispatches, now, profile, alternate_at, automatic=False, use_alternates=False):
     world, fleet, _, _ = network(profile)
-    session = MetroSession(world, fleet, runs, horizon_s=END, budget_s=90)
+    if automatic:
+        fleet = tuple(replace(unit, turnout_s=PREPARATION_S) for unit in fleet)
+    session = MetroSession(world, fleet, runs, horizon_s=END, budget_s=90, service_s=SERVICE_S if automatic else 10)
     session.strategy, session.profile = strategy, profile
-    session.use_alternate = False
+    session.use_alternate = use_alternates
+    session.assessments = {}
+    if automatic:
+        session.assessments = {run.incident_id: min(e.received_s for e in run.deliveries if e.field == "alarm") + ASSESSMENT_S
+                               for run in runs if run.deliveries}
+        deliveries = {event.received_s for run in runs for event in run.deliveries}
+        return _automatic(session, deliveries, now)
     for t in dispatches:
         if t > session.clock_s:
             session.advance_to(session.revision, t)
@@ -265,6 +286,39 @@ def _run(strategy, runs, dispatches, now, profile, alternate_at):
             session.confirm(session.revision, rec["recommendation_id"], strategy, f"dispatch-{t}",
                             "Simulated dispatcher approved comparison", True)
     if now > session.clock_s:
+        session.advance_to(session.revision, now)
+    return session
+
+
+def _automatic(session, deliveries, now):
+    assessments = set(session.assessments.values())
+    static = sorted(t for t in deliveries | assessments if 0 < t <= now)
+    strategy = session.strategy
+    while static or any(r["service_possible_s"] <= now for r in session.reservations.values()):
+        releases = [r["service_possible_s"] for r in session.reservations.values()
+                    if session.clock_s < r["service_possible_s"] <= now]
+        t = min((static[0] if static else now + 1, min(releases, default=now + 1)))
+        if t > now:
+            break
+        if static and t == static[0]:
+            static.pop(0)
+        session.advance_to(session.revision, t)
+        for reservation in tuple(session.reservations.values()):
+            if reservation["service_possible_s"] == t:
+                session.complete(session.revision, reservation["assignment_id"], True,
+                                 f"auto-release-{reservation['assignment_id']}", "Synthetic service interval completed")
+        cases, pending = session._state()
+        if t in assessments:
+            for case in cases:
+                if session.assessments.get(case["incident_id"]) == t:
+                    session._record("ASSESSMENT_HELD" if case["review_reason"] else "ASSESSMENT_COMPLETE",
+                                    incident_id=case["incident_id"])
+        if pending and t < END and any(unit.state == "AVAILABLE" for unit in session.units.values()):
+            result = session.recommend(session.revision)
+            if any(d["selected"] for d in result["plans"][strategy]["decisions"]):
+                session.confirm(session.revision, result["recommendation_id"], strategy, f"auto-dispatch-{t}",
+                                "Automatic allocation after assessment", True)
+    if session.clock_s < now:
         session.advance_to(session.revision, now)
     return session
 
@@ -280,14 +334,76 @@ def _outcome_requirements(session, case, routes):
             observed.add("base")
             if support["status"] == "CONFIRMED":
                 observed.add("support")
-    reserved = {r["slot_id"] for r in routes if r["incident_id"] == iid}
-    return [{"slot_id": slot, "state": "RESERVED" if slot in reserved else current.get(slot, "REVIEW")}
-            for slot in sorted(observed | reserved)]
+    reserved = {r["slot_id"]: ("COMPLETED" if "completed_s" in r else "RESERVED")
+                for r in routes if r["incident_id"] == iid}
+    return [{"slot_id": slot, "state": reserved.get(slot, current.get(slot, "REVIEW"))}
+            for slot in sorted(observed | reserved.keys())]
 
 
 @lru_cache(maxsize=1)
 def _road_metadata():
     return {(a, b): (distance, tags, forward) for a, b, distance, tags, forward in road_data()[6]}
+
+
+def _traffic_band(ratio):
+    return "severe" if ratio >= 2 else "heavy" if ratio >= 1.65 else "moderate" if ratio >= 1.23 else "light"
+
+
+@lru_cache(maxsize=1)
+def _mapped_overlay():
+    """Index each physical segment once, preserving directional costs for display."""
+    _, _, points, _, _, _, arcs, _ = road_data()
+    grid = {}
+    for a, b, metres, tags, forward in arcs:
+        p, q = points[a], points[b]
+        center = (p[0]+q[0])/2, (p[1]+q[1])/2
+        bucket = int(center[0]*50), int(center[1]*50)
+        grid.setdefault(bucket, []).append((a, b, center, metres, tags, forward))
+    return grid
+
+
+@lru_cache(maxsize=16)
+def traffic_overlay(profile, south, west, north, east, zoom):
+    box = road_data()[0]["bbox"]
+    south, west = max(box[0], south), max(box[1], west)
+    north, east = min(box[2], north), min(box[3], east)
+    _, _, points, *_ = road_data()
+    grid = _mapped_overlay()
+    rows = {}
+    for lat in range(int(south*50), int(north*50)+1):
+        for lon in range(int(west*50), int(east*50)+1):
+            for a, b, (y, x), metres, tags, forward in grid.get((lat, lon), ()):
+                if not (south <= y <= north and west <= x <= east):
+                    continue
+                if zoom < 13 and tags["highway"].removesuffix("_link") not in {"motorway", "trunk", "primary"}:
+                    continue
+                if zoom < 15 and tags["highway"] in LOCAL_ROADS:
+                    continue
+                key = tuple(sorted((a, b)))
+                ratio = edge_seconds(metres, tags, forward, profile) / edge_seconds(metres, tags, forward, "weekday-night")
+                rows[key] = max(rows.get(key, 0), ratio)
+    interval = max(1, (len(rows)+6999)//7000)
+    bands = {}
+    for i, ((a, b), ratio) in enumerate(rows.items()):
+        if i % interval == 0:
+            bands.setdefault(_traffic_band(ratio), []).append([points[a], points[b]])
+    return {"bands": bands, "sampled": interval > 1}
+
+
+def query(params):
+    try:
+        if "building" in params:
+            return {"building": building_at(float(params["lat"]), float(params["lon"]))}
+        if "traffic" in params:
+            profile = params["traffic"]
+            coordinates = tuple(float(params[k]) for k in ("south", "west", "north", "east"))
+            south, west, north, east = coordinates
+            if (profile not in PROFILES or not -90 <= south < north <= 90 or not -180 <= west < east <= 180):
+                raise ValueError("Invalid traffic viewport")
+            return traffic_overlay(profile, *coordinates, min(19, max(9, int(params["zoom"]))))
+    except (ValueError, KeyError, TypeError) as error:
+        raise DomainError("INVALID", "Invalid map request") from error
+    return setup()
 
 
 def _route_overlay(path, latlon, edges):
@@ -297,7 +413,7 @@ def _route_overlay(path, latlon, edges):
         length, tags, forward = metadata[a, b]
         reference = edge_seconds(length, tags, forward, "weekday-night")
         ratio = edges.costs[a, b] / reference
-        band = "heavy" if ratio >= 1.65 else "moderate" if ratio >= 1.23 else "light"
+        band = _traffic_band(ratio)
         if segments and segments[-1]["band"] == band:
             segments[-1]["path"].append(latlon[b])
         else:
@@ -320,15 +436,29 @@ def _decision(row, session, latlon):
     return out
 
 
+def _route_details(route, legs, now):
+    metadata = _road_metadata()
+    lengths = [metadata[a, b][0] for a, b in zip(route["path"], route["path"][1:])]
+    speed = next((round(length * 3.6 / (end - start), 1)
+                  for length, (start, end) in zip(lengths, legs) if start <= now < end), 0)
+    reason = ("Nearest compatible available unit by modeled road ETA" if route["strategy"] == "B"
+              else "Joint assignment protects required slots, specialist capability and remaining coverage within the ETA budget")
+    if route.get("alternate"):
+        reason += "; alternate route preference applied"
+    return {"distance_m": round(sum(lengths)), "speed_kmh": speed,
+            "signal_delay_s": sum(p-e for _, _, e, p, _ in route["signals"]), "reason": reason}
+
+
 def _view(session, now):
     _, _, latlon, *_unused, mapped = road_data()
     strategy = session.strategy
     cases, _ = session._state()
     rec = session.recommend(session.revision)["plans"][strategy]
-    routes = list(session.reservations.values())
-    by_unit = {r["unit_id"]: r for r in routes}
+    active = list(session.reservations.values())
+    routes = [*session.completed, *active]
+    by_unit = {r["unit_id"]: r for r in active}
     groups = _junctions(routes)
-    legs = {r["unit_id"]: _leg_schedule(session, r) for r in routes}
+    legs = {r["assignment_id"]: _leg_schedule(session, r) for r in routes}
     traffic = []
     waits = {"emergency": 0, "civilian": 0}
     for node, requests in groups.items():
@@ -348,16 +478,18 @@ def _view(session, now):
                                         (v["passage_s"] is None or v["passage_s"] > now) for v in replay["vehicles"])})
     coverage = coverage_matrix(session.world, tuple(session.units.values()), now).metrics()
     decisions = [_decision(row, session, latlon) for row in rec["decisions"]]
-    return {"units": [{"id": u.unit_id, "state": u.state, "specialist": SUPPORT[0] in u.tags,
-                       "position": _motion(by_unit[u.unit_id], now, latlon, legs[u.unit_id]) if u.unit_id in by_unit else latlon[u.node]}
+    return {"units": [{"id": u.unit_id, "state": u.state, "specialist": SUPPORT[0] in u.tags, "tags": u.tags,
+                       "position": _motion(by_unit[u.unit_id], now, latlon, legs[by_unit[u.unit_id]["assignment_id"]]) if u.unit_id in by_unit else latlon[u.node]}
                       for u in session.units.values()],
             "incidents": [{"id": case["incident_id"], "passport": case["passport"],
                            "requirements": _outcome_requirements(session, case, routes), "review": case["review_reason"],
+                           "alarm_s": min((event["received_s"] for event in case["observations"] if event["field"] == "alarm"), default=None),
                            "evidence": sorted(case["observations"], key=lambda e: e["received_s"])[-12:]}
                           for case in cases],
             "decisions": decisions,
             "routes": [{**{k: r[k] for k in ("unit_id", "incident_id", "slot_id", "depart_s", "arrive_s")},
-                        "arrived": now >= r["arrive_s"], "path": [latlon[n] for n in r["path"]], "legs": legs[r["unit_id"]], "alternate": r.get("alternate", False),
+                        **_route_details(r, legs[r["assignment_id"]], now),
+                        "arrived": now >= r["arrive_s"], "released_s": r.get("completed_s"), "release_due_s": r["service_possible_s"], "path": [latlon[n] for n in r["path"]], "legs": legs[r["assignment_id"]], "alternate": r.get("alternate", False),
                         "traffic": _route_overlay(r["path"], latlon, session.edges),
                         "signals": [{"index": i, "id": mapped[n][0], "enter": e, "pass": p, "movement": m}
                                     for i, n, e, p, m in r["signals"]]} for r in routes],
@@ -365,11 +497,21 @@ def _view(session, now):
                          "backup": coverage["backup_weight"], "zones": [{"position": latlon[r["node"]], "count": r["n"]}
                                                                         for r in coverage["rows"]]},
             "waits": waits, "traffic": traffic, "plan_status": rec["status"],
-            "timeline": [e for e in session.audit if e["kind"] in ("BUNDLE_RESERVED", "DEPARTED", "ARRIVED")]}
+            "next_milestone": min((t for t in [*session.assessments.values(), *(e[0] for e in session.events),
+                                   *(event.received_s for run in session.runs.values() for event in run.deliveries if event.field == "alarm"),
+                                   *(when for r in active for _, _, enter, passage, _ in r["signals"] for when in (enter, passage))]
+                                    if now < t <= END), default=None),
+            "next_event": min((t for t in [*(e[0] for e in session.events),
+                                         *session.assessments.values(),
+                                         *(when for r in active for _, _, enter, passage, _ in r["signals"] for when in (enter, passage)),
+                                         *(event.received_s for run in session.runs.values() for event in run.deliveries)]
+                               if now < t <= END), default=None),
+            "timeline": [e for e in session.audit if e["kind"] in ("BUNDLE_RESERVED", "DEPARTED", "ARRIVED",
+                           "ASSESSMENT_HELD", "ASSESSMENT_COMPLETE", "SERVICE_COMPLETED", "RELEASED")]}
 
 
 def frame(payload):
-    if (not isinstance(payload, dict) or set(payload) - {"time", "incidents", "dispatches", "traffic_profile", "alternate_at"}
+    if (not isinstance(payload, dict) or set(payload) - {"time", "incidents", "dispatches", "traffic_profile", "alternate_at", "automatic", "auto_alternate"}
             or not {"time", "incidents", "dispatches"} <= payload.keys()):
         raise DomainError("INVALID", "Invalid metro replay request")
     profile = payload.get("traffic_profile", DEFAULT)
@@ -384,7 +526,10 @@ def frame(payload):
     alternate_at = payload.get("alternate_at", [])
     if (not isinstance(alternate_at, list) or len(alternate_at) > 8 or any(type(t) is not int or t not in dispatches for t in alternate_at)):
         raise DomainError("INVALID", "Alternate route choice has no dispatch")
-    built = [_incident(row, i, now) for i, row in enumerate(incidents)]
+    automatic, auto_alternate = payload.get("automatic", False), payload.get("auto_alternate", False)
+    if type(automatic) is not bool or type(auto_alternate) is not bool:
+        raise DomainError("INVALID", "Invalid automation setting")
+    built = [_incident(row, i, now, automatic) for i, row in enumerate(incidents)]
     if len({site for _, site in built}) != len(built):
         raise DomainError("INVALID", "Choose a different road location for the new incident")
     _, _, latlon, *_ = road_data()
@@ -392,8 +537,8 @@ def frame(payload):
     return {"simulation": True, "time": now,
             "placements": [{"id": run.incident_id, "position": latlon[site],
                             "selected": [row["lat"], row["lon"]], "time": row["time"],
-                            "access_m": round(distance_m((row["lat"], row["lon"]), latlon[site])), "access_road": _access_nodes()[site]}
-                           for (run, site), row in zip(built, incidents)],
+                            "access_m": round(distance_m((row["lat"], row["lon"]), latlon[site])), "access_road": _access_nodes()[site], "building": building_at(row["lat"], row["lon"])}
+                           for (run, site), row in zip(built, incidents) if row["time"] <= now],
             "traffic_profile": profile,
-            "baseline": _view(_run("B", runs, dispatches, now, profile, alternate_at), now),
-            "resqgrid": _view(_run("Dcov", runs, dispatches, now, profile, alternate_at), now)}
+            "baseline": _view(_run("B", runs, dispatches, now, profile, alternate_at, automatic, auto_alternate), now),
+            "resqgrid": _view(_run("Dcov", runs, dispatches, now, profile, alternate_at, automatic, auto_alternate), now)}

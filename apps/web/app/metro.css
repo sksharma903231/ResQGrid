@@ -50,3 +50,21 @@ body:has(.metro)>.command-nav{display:none}
 .metro .route-choice{display:flex;align-items:flex-start;gap:6px;font-size:12px}
 .metro .route-choice input{margin:2px 0 0}
 .metro .passport small{display:block;color:#506772}
+
+.metro .metro-welcome{margin:0 0 10px;padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.metro-welcome p{margin-right:auto}.metro .timeline-range{display:flex;gap:10px;align-items:center;margin:2px 0 12px}
+.metro .timeline-range input{flex:1}.metro .mapped-building{background:#eff6f5;padding:6px 9px;margin:7px 0;border-radius:6px}
+.metro .mapped-building a{font-size:12px}.metro .mapped-building p{margin:2px 0}
+.metro-help{width:min(620px,calc(100vw - 28px));max-height:90vh;border:1px solid #aec4cb;border-radius:12px;color:#18353f;padding:22px}
+.metro-help::backdrop{background:#102a38a0}.metro-help .help-close{float:right}.metro-help p,.metro-help li{margin:7px 0}
+.metro-help .help-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.metro .map-key{display:block;max-width:min(295px,calc(100% - 24px));padding:6px 9px}
+.map-key summary{cursor:pointer;font-weight:700}.map-key label{display:flex;align-items:center;gap:5px;font-size:12px}
+.map-key label input{margin:2px 0}.map-key .band-key{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
+.metro .map-inspection{background:#f1f9fa;padding:7px 12px;border-top:1px solid #c4d9de}
+
+.response-workflow{display:flex;flex-wrap:wrap;gap:5px;list-style:none;padding:0;margin:0 0 12px}
+.response-workflow li{border-radius:5px;background:#e0eaec;color:#44646d;padding:4px 7px;font-size:12px}
+.response-workflow li[data-complete=true]{background:#d2eee4;color:#065b48}
+.response-workflow li[aria-current=step]{font-weight:750;outline:2px solid #127b76;color:#134c47}

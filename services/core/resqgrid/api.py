@@ -2,7 +2,7 @@
 from dataclasses import asdict
 from threading import Lock
 from uuid import uuid4
-from fastapi import FastAPI, HTTPException
+from fastapi import Request, FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel, ConfigDict, Field
@@ -10,7 +10,7 @@ from .domain import Observation, DomainError
 from .simulation import load_fixture, observations, public_config
 from .application import Session
 from .traffic_demo import traffic_demo
-from .metro import frame as metro_frame, setup as metro_setup
+from .metro import frame as metro_frame, query as metro_query
 from .command_centre import frame as command_frame, setup as command_setup
 from .progression import load_scenarios, public_catalog, generate_run
 
@@ -233,8 +233,8 @@ def simulator_frame(payload: dict):
     return command_frame(payload)
 
 @app.get("/api/metro")
-def metro_catalog():
-    return metro_setup()
+def metro_catalog(request: Request):
+    return metro_query(request.query_params)
 
 
 @app.post("/api/metro")

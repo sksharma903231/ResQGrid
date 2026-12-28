@@ -109,3 +109,34 @@ class MetroTests(unittest.TestCase):
         truck = next(u for u in reached["resqgrid"]["units"] if u["id"] == route["unit_id"])
         self.assertEqual(truck["position"], placement["position"])
         self.assertNotEqual(truck["position"], placement["selected"])
+
+    def test_automatic_assessment_preparation_and_exact_release(self):
+        from resqgrid.metro import setup
+        from resqgrid.buildings import at
+        demo = setup()["demo"]
+        building = at(demo["lat"], demo["lon"])
+        self.assertEqual(building["tags"]["name"], "Amrutha Ville")
+        self.assertEqual(building["tags"]["building:levels"], "4")
+        self.assertNotIn("height", building["tags"])
+        row = {**demo, "time": 0, "sensors": True, "extent": "one reported zone"}
+        params = {"incidents": [row], "dispatches": [], "automatic": True, "traffic_profile": "weekday-night"}
+        self.assertEqual(frame({**params, "time": 0})["resqgrid"]["routes"], [])
+        early = frame({**params, "time": 15})["resqgrid"]
+        self.assertEqual(early["routes"], [])
+        allocated = frame({**params, "time": 16})["resqgrid"]
+        route = allocated["routes"][0]
+        self.assertEqual(route["depart_s"], 41)
+        self.assertEqual(allocated["units"][int(route["unit_id"][1:])-1]["state"], "RESERVED")
+        release = frame({**params, "time": route["release_due_s"]})["resqgrid"]
+        historic = release["routes"][0]
+        self.assertEqual(historic["released_s"]-historic["arrive_s"], 150)
+        self.assertEqual(release["units"][int(route["unit_id"][1:])-1]["state"], "AVAILABLE")
+
+    def test_scrub_keeps_future_alarm_out_of_earlier_frame(self):
+        future = fire("residential", 17.423, 78.465, time=65)
+        params = {"incidents": [future], "dispatches": [], "automatic": True, "traffic_profile": "weekday-night"}
+        before = frame({**params, "time": 0})
+        self.assertEqual(before["placements"], [])
+        self.assertEqual(before["resqgrid"]["incidents"], [])
+        alarm = frame({**params, "time": 69})
+        self.assertEqual(alarm["resqgrid"]["incidents"][0]["alarm_s"], 69)

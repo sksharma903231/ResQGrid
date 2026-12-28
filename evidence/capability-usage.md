@@ -57,3 +57,5 @@ Browser inspection of public main and signed-in Actions job logs pinpointed a ma
 - Mapped station and traffic fidelity, 2026-12-27. Used official source metadata, public OSM exports, Python route assertions, Playwright motion and phase checks, and existing publication tooling.
 
 - Route alternatives and building access, 2026-12-28. Used bounded public Overpass tiles, existing directed route and traffic engines, Python regression, and a real Chromium arrival walkthrough.
+
+- Automatic response and onboarding, 2026-12-28. Imported bounded OSM building geometry, verified domain timestamps and replay with Python, and recorded/inspected the actual browser walkthrough with Playwright.
