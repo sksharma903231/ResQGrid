@@ -20,6 +20,23 @@ async function main() {
       }
     });
     const button = name => page.getByRole("button",{name,exact:true});
+    async function captureMap(name) {
+      await page.locator(".operations").scrollIntoViewIfNeeded();
+      if (process.env.RESQGRID_REQUIRE_MAP_TILES === "1") {
+        await page.waitForFunction(() => {
+          const host = document.querySelector(".city-map");
+          const credit = host?.querySelector(".leaflet-control-attribution");
+          if (!host || !credit) return false;
+          const view = host.getBoundingClientRect(), label = credit.getBoundingClientRect();
+          const ready = [...host.querySelectorAll("img.leaflet-tile-loaded")].filter(tile => {
+            const r = tile.getBoundingClientRect();
+            return r.bottom > view.top && r.top < view.bottom && r.right > view.left && r.left < view.right;
+          });
+          return ready.length >= 4 && label.bottom > view.bottom - 12 && label.bottom < view.bottom + 12;
+        }, undefined, {timeout:20000});
+      }
+      await page.screenshot({path:path.join(out,name),animations:"disabled"});
+    }
     async function observed(predicate, timeout=30000) {
       const start = Date.now();
       while (Date.now() - start < timeout) {
@@ -63,14 +80,14 @@ async function main() {
     },{id:route.unit_id,pos:before},{timeout:30000});
     await map.locator('[data-truck="'+route.unit_id+'"]').hover();
     await page.getByRole("tooltip").filter({hasText:"Fire truck "+route.unit_id}).waitFor();
-    await page.screenshot({path:path.join(out,"metro-map.png"),fullPage:true});
+    await captureMap("metro-map.png");
     const finished = await observed(f => f.resqgrid.routes.length > 0 && f.resqgrid.routes.every(r => r.released_s !== null),110000);
     const demoSeconds = ((Date.now()-wallStart)/1000).toFixed(1);
     assert.ok(Number(demoSeconds) < 120);
     console.log("Automatic demo reached release in "+demoSeconds+"s");
     for (const outcome of finished.resqgrid.routes) assert.equal(outcome.released_s-outcome.arrive_s,150);
     await page.getByText(/Released to reserve fleet/).first().waitFor();
-    await page.screenshot({path:path.join(out,"metro-automatic-release.png"),fullPage:true});
+    await captureMap("metro-automatic-release.png");
     await button("Compare").click();
     await page.getByRole("heading",{name:"Compare dispatch outcomes"}).waitFor();
     const fulfilled = page.getByRole("row").filter({hasText:"Requirements fulfilled on scene"});
@@ -87,10 +104,10 @@ async function main() {
     await truck.and(map.locator('[data-motion="waiting"]')).waitFor();
     const held=await truck.getAttribute("data-position");
     assert.equal(held,route.path[stopped.index].join(","));
-    await page.screenshot({path:path.join(out,"metro-signal-stop.png"),fullPage:true});
+    await captureMap("metro-signal-stop.png");
     await scrub(stopped.pass);
     await page.getByTestId("signal-phase").and(page.locator('[data-phase="PRIORITY"]')).waitFor();
-    await page.screenshot({path:path.join(out,"metro-signal-priority.png"),fullPage:true});
+    await captureMap("metro-signal-priority.png");
     await page.getByText("Map legend",{exact:true}).click();
     await page.getByRole("checkbox",{name:"Road congestion"}).uncheck();
     await page.getByRole("checkbox",{name:"Road congestion"}).check();

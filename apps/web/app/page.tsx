@@ -93,6 +93,7 @@ function MetroMap({ setup, frame, policy, point, pick, selecting, selectCase, fo
   useEffect(() => {
     if (!host.current) return;
     let cancelled = false;
+    let mapResize: ResizeObserver | undefined;
     import("leaflet").then(L => {
       if (cancelled || !host.current) return;
       const bounds = L.latLngBounds([setup.bbox[0], setup.bbox[1]], [setup.bbox[2], setup.bbox[3]]);
@@ -100,7 +101,7 @@ function MetroMap({ setup, frame, policy, point, pick, selecting, selectCase, fo
       instance.fitBounds(bounds, { padding: [12, 12] });
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-        maxZoom: 19,
+        maxZoom: 19, keepBuffer: 4, updateWhenIdle: true,
       }).addTo(instance);
       L.rectangle(bounds, { color: "#066c77", weight: 2, dashArray: "5 6", fill: false, interactive: false }).addTo(instance);
       setup.neighborhood_tiles.forEach(([south, west, north, east]) =>
@@ -112,12 +113,14 @@ function MetroMap({ setup, frame, policy, point, pick, selecting, selectCase, fo
         if (actions.current.selecting) actions.current.pick([event.latlng.lat, event.latlng.lng]);
       });
       map.current = instance;
+      mapResize = new ResizeObserver(() => instance.invalidateSize({pan: false, debounceMoveend: true}));
+      mapResize.observe(host.current);
       congestionLayer.current = L.layerGroup().addTo(instance);
       layers.current = L.layerGroup().addTo(instance);
       signalLayer.current = L.layerGroup().addTo(instance);
       setLeaflet(L);
     });
-    return () => { cancelled = true; map.current?.remove(); map.current = null; layers.current = null; signalLayer.current = null; congestionLayer.current = null; trucks.current.clear(); };
+    return () => { cancelled = true; mapResize?.disconnect(); map.current?.remove(); map.current = null; layers.current = null; signalLayer.current = null; congestionLayer.current = null; trucks.current.clear(); };
   }, [setup]);
 
   useEffect(() => {
@@ -246,7 +249,8 @@ function MetroMap({ setup, frame, policy, point, pick, selecting, selectCase, fo
     const L = leaflet, instance = map.current, arm = frame?.[policy];
     const vehicles = arm?.units ?? setup.stations.map(s => ({id: s.id, position: s.staging, state: "AVAILABLE", specialist: s.specialist}));
     const target = frame?.time ?? 0;
-    const initial = lastPolicy.current === policy && (renderedTime.current ?? target) <= target ? renderedTime.current ?? target : target;
+    const previousTime = renderedTime.current ?? target;
+    const initial = lastPolicy.current === policy && target >= previousTime && target - previousTime <= playback * 2 ? previousTime : target;
     lastPolicy.current = policy;
     const animationStart = performance.now();
     const duration = initial === target ? 0 : Math.min(850, Math.max(160, 1000 * (target-initial) / playback));
@@ -282,6 +286,7 @@ function MetroMap({ setup, frame, policy, point, pick, selecting, selectCase, fo
         }
         if (unit.id === followId) {
           if (follow.current !== followId) {
+            instance.invalidateSize({pan: false});
             instance.setView(position, Math.max(instance.getZoom(), 15), {animate: false});
           } else {
             const pixel = instance.latLngToContainerPoint(position);
